@@ -1,0 +1,302 @@
+/** @OnlyCurrentDoc */
+/**
+ * 小學生也能 Vibe Coding｜六堂課 Google 試算表後端（Google Apps Script）
+ *
+ * 安全設計原則：
+ * 1. 容器繫結指令碼＋@OnlyCurrentDoc＋spreadsheets.currentonly，僅可存取本份試算表，絕不存取其他試算表或 DriveApp。
+ * 2. 僅記錄「年級-班級-座號」，絕不蒐集真實姓名與身分證字號。
+ * 3. 學生 4 碼暗號以 SHA-256 雜湊保存於試算表（不存明文）；若學生忘記暗號，
+ *    老師只要將「總進度總覽」該生列的 PIN_Hash 儲存格清空，學生即可重設新暗號。
+ * 4. 後端強制二次驗證所有欄位型態、數值範圍與 payload 長度上限，並用 LockService 防止併發寫入覆蓋。
+ */
+
+const VALID_LESSONS = ['L01', 'L02', 'L03', 'L04', 'L05', 'L06'];
+const OVERVIEW_SHEET = '總進度總覽';
+const MAX_PAYLOAD_LEN = 25000;
+const MAX_SUMMARY_LEN = 2000;
+
+/**
+ * 試算表開啟時自動建立教師管理選單
+ */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('🎮 Vibe Coding 課堂管理')
+    .addItem('1. 初始化 7 張課程工作表', 'setupSheets')
+    .addItem('2. 設定／修改班級通關密語（選配）', 'promptSetPasscode')
+    .addToUi();
+}
+
+/**
+ * 初始化「總進度總覽」與 L01~L06 工作表
+ */
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let overview = ss.getSheetByName(OVERVIEW_SHEET);
+  if (!overview) {
+    overview = ss.insertSheet(OVERVIEW_SHEET);
+  }
+  if (overview.getLastRow() === 0) {
+    overview.appendRow([
+      '學生代號', '年級', '班級', '座號', 'PIN_Hash',
+      'L01', 'L02', 'L03', 'L04', 'L05', 'L06',
+      '遊戲名稱', '個人網站網址', '最後更新時間'
+    ]);
+    overview.setFrozenRows(1);
+  }
+
+  VALID_LESSONS.forEach(function (lid) {
+    let sh = ss.getSheetByName(lid);
+    if (!sh) {
+      sh = ss.insertSheet(lid);
+    }
+    if (sh.getLastRow() === 0) {
+      sh.appendRow([
+        '學生代號', '年級', '班級', '座號',
+        '狀態', '集星數', '重點摘要(JSON)', '完整作答(JSON)', '更新時間'
+      ]);
+      sh.setFrozenRows(1);
+    }
+  });
+}
+
+/**
+ * 選配：透過 PropertiesService 設定班級通關密語（嚴禁寫死在程式碼中）
+ */
+function promptSetPasscode() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt(
+    '設定班級通關密語（選配）',
+    '輸入通關密語後，請將相同字串填入 shared/config.js 的 CLASS_PASSCODE。\n（留空並按確定代表關閉通關密語檢查）',
+    ui.ButtonSet.OK_CANCEL
+  );
+  if (res.getSelectedButton() === ui.Button.OK) {
+    const code = String(res.getResponseText() || '').trim();
+    PropertiesService.getScriptProperties().setProperty('CLASS_PASSCODE', code);
+    ui.alert(code ? '已啟用班級通關密語。' : '已關閉班級通關密語。');
+  }
+}
+
+/* ======================== 安全檢核與工具函式 ======================== */
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSalt() {
+  const props = PropertiesService.getScriptProperties();
+  let salt = props.getProperty('PIN_SALT');
+  if (!salt) {
+    salt = Utilities.getUuid();
+    props.setProperty('PIN_SALT', salt);
+  }
+  return salt;
+}
+
+function hashPin(studentKey, pin) {
+  const raw = studentKey + ':' + pin + ':' + getSalt();
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, raw, Utilities.Charset.UTF_8);
+  return bytes.map(function (b) {
+    const v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
+function checkPasscode(incoming) {
+  const expected = PropertiesService.getScriptProperties().getProperty('CLASS_PASSCODE') || '';
+  if (!expected) return true;
+  return String(incoming || '').trim() === expected;
+}
+
+function validateIdentity(studentKey, grade, cls, seat, pin) {
+  if (!/^\d{1,2}-\d{1,2}-\d{1,2}$/.test(String(studentKey || ''))) {
+    return '學生代號格式不正確。';
+  }
+  const g = parseInt(grade, 10);
+  const c = parseInt(cls, 10);
+  const s = parseInt(seat, 10);
+  if (isNaN(g) || g < 1 || g > 9) return '年級數字超出合理範圍。';
+  if (isNaN(c) || c < 1 || c > 30) return '班級數字超出合理範圍。';
+  if (isNaN(s) || s < 1 || s > 50) return '座號數字超出合理範圍。';
+  if (studentKey !== (g + '-' + c + '-' + s)) return '學生代號與年級班級座號不一致。';
+  if (!/^\d{4}$/.test(String(pin || ''))) return '4 碼暗號必須為 4 位數字。';
+  return '';
+}
+
+function findRowByKey(sheet, key) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return -1;
+  const colA = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  for (let i = 0; i < colA.length; i++) {
+    if (String(colA[i][0]) === String(key)) {
+      return i + 2;
+    }
+  }
+  return -1;
+}
+
+function nowTaipeiString() {
+  return Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss');
+}
+
+/* ======================== Web App API 入口 ======================== */
+
+/**
+ * GET: 依「學生代號 + 4 碼暗號」一次取回 L01~L06 所有已存進度
+ */
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) ? e.parameter : {};
+    if (!checkPasscode(params.passcode)) {
+      return jsonResponse({ ok: false, error: '班級通關密語不符。' });
+    }
+    if (params.action !== 'loadAll') {
+      return jsonResponse({ ok: true, status: 'Vibe Coding GAS Ready' });
+    }
+
+    const studentKey = String(params.studentKey || '').trim();
+    const pin = String(params.pin || '').trim();
+    const parts = studentKey.split('-');
+    if (parts.length !== 3) {
+      return jsonResponse({ ok: false, error: '學生代號格式不正確。' });
+    }
+    const idErr = validateIdentity(studentKey, parts[0], parts[1], parts[2], pin);
+    if (idErr) {
+      return jsonResponse({ ok: false, error: idErr });
+    }
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const overview = ss.getSheetByName(OVERVIEW_SHEET);
+    if (!overview) {
+      return jsonResponse({ ok: true, lessons: {} });
+    }
+
+    const ovRow = findRowByKey(overview, studentKey);
+    if (ovRow === -1) {
+      return jsonResponse({ ok: true, lessons: {} });
+    }
+
+    const savedHash = String(overview.getRange(ovRow, 5).getValue() || '').trim();
+    if (savedHash && savedHash !== hashPin(studentKey, pin)) {
+      return jsonResponse({ ok: false, error: '4 碼暗號不正確喔！請確認數字，或請老師協助重設。' });
+    }
+
+    const lessons = {};
+    VALID_LESSONS.forEach(function (lid) {
+      const sh = ss.getSheetByName(lid);
+      if (!sh) return;
+      const r = findRowByKey(sh, studentKey);
+      if (r !== -1) {
+        const rawPayload = String(sh.getRange(r, 8).getValue() || '').trim();
+        if (rawPayload) lessons[lid] = rawPayload;
+      }
+    });
+
+    return jsonResponse({ ok: true, lessons: lessons });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: '伺服器讀取異常，請稍後再試。' });
+  }
+}
+
+/**
+ * POST: 暫存（checkpoint）或繳交（submit）單堂課進度，並同步更新總進度總覽
+ */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    const bodyText = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    const data = JSON.parse(bodyText);
+
+    if (!checkPasscode(data.passcode)) {
+      return jsonResponse({ ok: false, error: '班級通關密語不符。' });
+    }
+    if (data.action !== 'save') {
+      return jsonResponse({ ok: false, error: '不支援的操作類型。' });
+    }
+
+    const lessonId = String(data.lessonId || '').trim();
+    if (VALID_LESSONS.indexOf(lessonId) === -1) {
+      return jsonResponse({ ok: false, error: '無效的課程編號。' });
+    }
+
+    const studentKey = String(data.studentKey || '').trim();
+    const idErr = validateIdentity(studentKey, data.grade, data.cls, data.seat, data.pin);
+    if (idErr) {
+      return jsonResponse({ ok: false, error: idErr });
+    }
+
+    const payloadStr = String(data.payload || '');
+    if (!payloadStr || payloadStr.length > MAX_PAYLOAD_LEN) {
+      return jsonResponse({ ok: false, error: '作答資料長度超出安全上限。' });
+    }
+
+    const summaryStr = JSON.stringify(data.summary || {}).slice(0, MAX_SUMMARY_LEN);
+    const modeLabel = data.mode === 'submit' ? '已繳交' : '暫存中';
+    const stars = Math.max(0, Math.min(10, parseInt(data.stars, 10) || 0));
+    const maxStars = Math.max(1, Math.min(10, parseInt(data.maxStars, 10) || 4));
+    const starText = stars + '/' + maxStars;
+    const nowStr = nowTaipeiString();
+
+    setupSheets();
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const overview = ss.getSheetByName(OVERVIEW_SHEET);
+    const lessonSheet = ss.getSheetByName(lessonId);
+
+    // 1. 檢查或建立「總進度總覽」列並核對 4 碼暗號
+    const pinHash = hashPin(studentKey, String(data.pin));
+    let ovRow = findRowByKey(overview, studentKey);
+    if (ovRow === -1) {
+      overview.appendRow([
+        studentKey, Number(data.grade), Number(data.cls), Number(data.seat), pinHash,
+        '', '', '', '', '', '', '', '', nowStr
+      ]);
+      ovRow = overview.getLastRow();
+    } else {
+      const existingHash = String(overview.getRange(ovRow, 5).getValue() || '').trim();
+      if (existingHash && existingHash !== pinHash) {
+        return jsonResponse({
+          ok: false,
+          error: '這組年級、班級、座號已經設定過另一組 4 碼暗號！請輸入原本的暗號，或請老師協助重設。'
+        });
+      }
+      if (!existingHash) {
+        overview.getRange(ovRow, 5).setValue(pinHash);
+      }
+    }
+
+    // 2. 更新該堂課工作表（同學生覆寫同一列，避免重複爆列）
+    const lessonRowVals = [
+      studentKey, Number(data.grade), Number(data.cls), Number(data.seat),
+      modeLabel, starText, summaryStr, payloadStr, nowStr
+    ];
+    const lRow = findRowByKey(lessonSheet, studentKey);
+    if (lRow === -1) {
+      lessonSheet.appendRow(lessonRowVals);
+    } else {
+      lessonSheet.getRange(lRow, 1, 1, lessonRowVals.length).setValues([lessonRowVals]);
+    }
+
+    // 3. 同步更新總進度總覽欄位（L01=第6欄 ... L06=第11欄）
+    const lessonCol = 6 + VALID_LESSONS.indexOf(lessonId);
+    overview.getRange(ovRow, lessonCol).setValue(modeLabel + ' ★' + starText);
+    if (data.summary && data.summary.gameTitle) {
+      overview.getRange(ovRow, 12).setValue(String(data.summary.gameTitle).slice(0, 60));
+    }
+    if (data.summary && data.summary.pubTitle) {
+      overview.getRange(ovRow, 12).setValue(String(data.summary.pubTitle).slice(0, 60));
+    }
+    if (data.summary && data.summary.siteUrl && /^https:\/\/[^\s]+$/i.test(String(data.summary.siteUrl))) {
+      overview.getRange(ovRow, 13).setValue(String(data.summary.siteUrl).slice(0, 300));
+    }
+    overview.getRange(ovRow, 14).setValue(nowStr);
+
+    return jsonResponse({ ok: true, updatedAt: nowStr, stars: stars });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: '存檔時發生錯誤，請稍後再試一次。' });
+  } finally {
+    lock.releaseLock();
+  }
+}

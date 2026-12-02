@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 3 課：美術圖咒語與 Canva 去背｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 3 課（40–80 分鐘）· 第三階段：把文字想像變成專屬遊戲美術圖</div>
+    <h1 class="cute">🎨 美術圖咒語 ＋ <span>Canva 去背</span></h1>
+    <p class="hero-sub">想把遊戲裡的方塊換成自己設計的超帥主角嗎？學會寫清楚外觀、配件、表情與風格，再用 Canva 去掉討厭的白底！</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 回顧你的遊戲角色</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">今天我們要當「遊戲美術設計師」！</h2>
+        <p class="card-lead">先填好上方「我是誰」，如果換了電腦就點下面把第 1 課寫好的主角與道具帶回來參考！</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 從雲端拿回進度</button>
+          <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔</button>
+        </div>
+        <div id="resumeMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div class="carry-box">
+        <div class="carry-head"><span>📦 你在第 1 課設計的主角與道具清單</span></div>
+        <div id="l1ArtCarry" style="font-size:0.95rem; font-weight:700; color:var(--ink-deep);"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 暖身題 -->
+    <section class="step" data-step="2">
+      <div class="card card-sky">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 2 · 美術咒語暖身題</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">說得越清楚，AI 畫得越像你腦中的樣子！</h2>
+        <p class="card-lead">同樣是畫一隻貓，看看下面哪一句咒語畫出來的圖最能直接放進遊戲裡？</p>
+
+        <div class="quiz-box" data-quiz="q3_art">
+          <p class="quiz-q">❓ 如果你想畫「遊戲主角貓咪」，哪一句描述最棒？</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="只說「一隻貓」，AI 不知道要畫真貓還是卡通貓，背景還會畫一堆雜物很難去背！">A. 「畫一隻貓。」</button>
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="可愛太模糊了，而且沒有指定「純白背景」，等一下在 Canva 去背會很辛苦喔！">B. 「畫一隻很可愛的遊戲貓。」</button>
+            <button type="button" class="quiz-opt" data-ok="true" data-msg="滿分！寫出穿著、配件、表情、遊戲視角和純白背景，畫出來的圖馬上就能去背放進遊戲！">C. 「一隻穿著太空衣、背著噴射背包、表情有點緊張的橘色貓咪，可愛卡通風格，適合橫版冒險遊戲，純白背景方便去背。」</button>
+          </div>
+          <div class="quiz-fb hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★1 拼出主角咒語 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 設計主角咒語</span>
+          <span class="starbadge" data-star-badge="heroArt">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">用積木拼出你的《主角美術咒語》</h2>
+        <p class="card-lead">記住 4 個魔法元素：<strong>① 風格視角 ＋ ② 外觀配件 ＋ ③ 動作表情 ＋ ④ 純白背景（方便去背）</strong>！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="3">
+        <div class="sec-tag amber">👀 看老師怎麼做：細節越多越不會畫歪</div>
+        <div class="compare-grid">
+          <div class="cmp-box cmp-bad">
+            <div class="cmp-head">✕ 缺少細節</div>
+            <p style="margin:0;">「綠色恐龍」</p>
+          </div>
+          <div class="cmp-box cmp-good">
+            <div class="cmp-head">✓ 細節完整</div>
+            <p style="margin:0;">「一隻<span class="hl">戴著紅色護目鏡、背著小水壺的綠色小恐龍</span>，正在<span class="hl">往前跳躍、表情很勇敢</span>，<span class="hl">可愛卡通扁平風，側面視角，純白背景</span>。」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="3">
+        <button type="button" class="btn btn-teal opennext" data-open="3">我看懂了，開始拼主角咒語 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="3">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：主角外觀與畫風</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="3">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 選擇畫風與去背必備選項（建議一定要點「純白背景」！）</div>
+          <div class="chips" data-chips="artStyles" data-multi="true">
+            <button type="button" class="chip" data-val="可愛卡通扁平風">🎨 可愛卡通扁平風</button>
+            <button type="button" class="chip" data-val="復古像素風（Pixel Art）">👾 復古像素風</button>
+            <button type="button" class="chip" data-val="童書手繪插畫風">🖍️ 童書手繪風</button>
+            <button type="button" class="chip" data-val="樂高積木立體風">🧱 積木立體風</button>
+            <button type="button" class="chip" data-val="橫版冒險側面全身視角">➡️ 側面全身視角</button>
+            <button type="button" class="chip" data-val="純白單色背景，角色周圍乾淨無雜物，方便去背">⬜ 純白背景（超好去背！）</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="f_heroLook">2. 主角的顏色、衣服與配件（至少 10 個字）</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_heroLook" data-text="一隻穿著＿＿、背著＿＿的＿＿色＿＿">＋ 插入句型</button>
+            </div>
+            <textarea id="f_heroLook" class="txt-area" maxlength="250" placeholder="例如：一隻穿著白色太空衣、背著藍色噴射背包的橘色小貓咪" data-k="heroLook"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f_heroPose">3. 主角的動作與表情（至少 6 個字）</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_heroPose" data-text="正在往前奔跑，表情很勇敢又開心">＋ 往前奔跑</button>
+              <button type="button" class="insbtn" data-ins="f_heroPose" data-text="雙手張開正在跳躍，表情有點緊張">＋ 緊張跳躍</button>
+            </div>
+            <textarea id="f_heroPose" class="txt-area" maxlength="200" placeholder="例如：正在往前奔跑、眼睛睜得大大的、表情有點緊張但很可愛" data-k="heroPose"></textarea>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_heroArt"></ul>
+      </div>
+
+      <div class="card card-prompt">
+        <div class="sec-tag indigo">✨ 自動拼好：你的《主角生圖咒語》</div>
+        <div id="heroArtPrompt" class="prompt-pre"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="copyHeroArtBtn" class="btn btn-indigo btn-sm">📋 一鍵複製主角咒語</button>
+          <a data-link="artGem" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">🖌️ 開啟 AI 美術助教畫圖 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: ★2 下載主角圖 -->
+    <section class="step" data-step="4">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 生成並把圖片存到電腦</span>
+          <span class="starbadge" data-star-badge="saveImg">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">一步一步：把 AI 畫好的主角存到電腦裡！</h2>
+        <p class="card-lead">畫好後千萬不要直接關掉分頁！照著下面步驟把圖片存進電腦的「下載」資料夾。</p>
+      </div>
+
+      <div class="card card-demo" data-demo="4">
+        <div class="sec-tag amber">👀 看老師一步一步做：怎麼存圖才不會找不到</div>
+        <ol class="howlist">
+          <li>把剛剛複製的主角咒語貼到 AI 美術助教（按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 再按 <kbd>Enter</kbd>）。</li>
+          <li>如果第一張圖不滿意，可以跟 AI 說：「請把背景改成純白色，角色畫全身不要切到腳！」再畫一次。</li>
+          <li>看到滿意的圖片後，點圖片右上角的<strong>「下載箭頭 ↓」</strong>（或在圖片上按滑鼠<strong>右鍵 → 另存圖片</strong>）。</li>
+          <li>記住圖片會自動存進電腦的<strong>「下載（Downloads）」</strong>資料夾裡喔！</li>
+        </ol>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 完成度確認（點選已完成的動作）</div>
+          <div class="chips" data-chips="saveHeroChecks" data-multi="true">
+            <button type="button" class="chip" data-val="AI 畫出我喜歡的主角了">✓ AI 畫出我喜歡的主角了</button>
+            <button type="button" class="chip" data-val="主角全身完整沒有被切掉">✓ 主角全身完整沒被切掉</button>
+            <button type="button" class="chip" data-val="已下載存到電腦的下載資料夾">✓ 已下載存到電腦裡</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f_artAdjust">2. 你畫了幾次才滿意？有沒有改了什麼描述？（至少 6 個字）</label>
+          <input id="f_artAdjust" class="txt-input" type="text" maxlength="200" placeholder="例如：畫了兩次，第二次我加上「側面全身、純白背景」就超像的！" data-k="artAdjust" />
+        </div>
+        <ul class="checks" id="ck_saveImg"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★3 再做道具或敵人圖 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 畫出同風格的道具或敵人</span>
+          <span class="starbadge" data-star-badge="itemArt">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">再幫遊戲畫 1 個「道具」或「敵人」！</h2>
+        <p class="card-lead">秘密小技巧：使用和主角<strong>一樣的畫風</strong>，放進遊戲裡才會像同一套專業作品喔！（網頁已經自動沿用你剛選的畫風！）</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 這張要畫什麼？（單選）</div>
+          <div class="chips" data-chips="itemKind" data-multi="false">
+            <button type="button" class="chip" data-val="加分或加速道具">🍎 加分／幫忙道具</button>
+            <button type="button" class="chip" data-val="障礙物或敵人">🪨 障礙物／敵人</button>
+            <button type="button" class="chip" data-val="遊戲背景場景">🌄 遊戲背景</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_itemLook">2. 描述它的顏色、形狀與特色（至少 8 個字）</label>
+          <textarea id="f_itemLook" class="txt-area" maxlength="240" placeholder="例如：一顆發著金光的紅色能量蘋果，上面有一片綠色小葉子，看起來很好吃。" data-k="itemLook"></textarea>
+        </div>
+
+        <div class="card card-prompt" style="margin: 14px 0;">
+          <div class="sec-tag indigo" style="font-size:1rem;">✨ 自動拼好：第 2 張素材咒語（自動保持同畫風！）</div>
+          <div id="itemArtPrompt" class="prompt-pre"></div>
+          <button type="button" id="copyItemArtBtn" class="btn btn-indigo btn-sm">📋 複製第 2 張素材咒語</button>
+        </div>
+
+        <div class="field-group">
+          <div class="chips" data-chips="itemDone" data-multi="true">
+            <button type="button" class="chip" data-val="已生成並下載第 2 張素材圖">✓ 我已經生成並下載第 2 張圖到電腦了！</button>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_itemArt"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 6: ★4 Canva 去背與裁切 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · Canva 去背與裁切</span>
+          <span class="starbadge" data-star-badge="canva">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">把討厭的白色方塊變透明！Canva 去背 5 步驟</h2>
+        <p class="card-lead">直接把有白底的圖放進遊戲，主角外面會多一塊白色框框！用 Canva 去背裁切後存成「透明背景 PNG」，放進遊戲瞬間變專業！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="6">
+        <div class="sec-tag amber">👀 看老師一步一步做：Canva 去背裁切教學</div>
+        <ol class="howlist">
+          <li>點下面按鈕開啟 <strong>Canva</strong>，用學校教育帳號登入，按右上角「建立設計 → 自訂尺寸 → 輸入 <span class="hl">500 × 500</span>」。</li>
+          <li>點左邊選單的「上傳 → 上傳檔案」，從電腦的「下載」資料夾挑出你的主角圖片，再點一下放到畫布上。</li>
+          <li>點選圖片後，按上方工具列的<strong>「編輯」→「背景移除工具（去背）」</strong>，把白色背景變不見！</li>
+          <li>把角色拉大到剛好填滿中間（不要留太多透明空白，不然遊戲裡還沒撞到就扣血！）。</li>
+          <li>按右上角<strong>「分享 → 下載」</strong>，檔案類型選 <span class="hl">PNG</span>，<strong>一定要勾選「透明背景」</strong>，再按下載！</li>
+        </ol>
+        <div style="margin-top:12px;">
+          <a data-link="canva" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">✂️ 開啟 Canva 開始去背 ↗</a>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="6">
+        <button type="button" class="btn btn-teal opennext" data-open="6">我開始用 Canva 去背了，來檢核 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="6">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：去背與後製檢核</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="6">↑ 再看一次 Canva 5 步驟</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 勾選你完成的去背後製步驟（至少完成 2 項）</div>
+          <div class="chips" data-chips="canvaChecks" data-multi="true">
+            <button type="button" class="chip" data-val="已上傳主角圖到 Canva">✓ 已上傳圖片到 Canva</button>
+            <button type="button" class="chip" data-val="已成功去掉背景並把角色拉大裁好">✓ 已去背並把角色放大裁切好</button>
+            <button type="button" class="chip" data-val="已勾選透明背景下載 PNG">✓ 已勾選「透明背景」下載成 PNG</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_canvaCount">2. 你今天總共準備了幾張去背好的素材圖？有哪幾張？</label>
+          <input id="f_canvaCount" class="txt-input" type="text" maxlength="160" placeholder="例如：我做好了 2 張！有太空橘貓主角跟紅色能量蘋果。" data-k="canvaCount" />
+        </div>
+
+        <ul class="checks" id="ck_canva"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 7: 本課總覽與繳交 -->
+    <section class="step" data-step="7">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 7 · 第 3 課完成檢查與繳交</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">太酷了！你的專屬美術素材準備好了！</h2>
+        <p class="card-lead">記得把下載好的透明 PNG 圖片存進自己的 Google 雲端硬碟或隨身碟（避免電腦教室重開機還原清掉），下週第 4 課我們要把它們放進遊戲裡！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 3 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🚀 繳交第 3 課學習單</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 3 課給老師</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載進度檔 (.json)</button>
+          <a href="L04-assets-cloud.html" class="btn btn-indigo">前往第 4 課：素材整理與雲端整合 →</a>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+
+      <div class="card card-help">
+        <div class="sec-tag sky">🆘 第 3 課卡關急救箱</div>
+        <div class="faq-list">
+          <details>
+            <summary>Canva 的「背景移除工具」出現皇冠標誌不能按怎麼辦？</summary>
+            <p>確認自己是用「學校教育版帳號（Canva for Education）」登入喔！如果沒有皇冠權限，也可以請老師提供免費去背工具（如 remove.bg）去背後再下載 PNG。</p>
+          </details>
+          <details>
+            <summary>為什麼去背時要把角色拉大到貼近邊緣？</summary>
+            <p>如果圖片周圍留了很大一圈透明空白，遊戲程式會把那圈空白當成主角的身體，玩起來就會「明明還沒碰到石頭就扣血」喔！</p>
+          </details>
+          <details>
+            <summary>下課電腦重開機會不會把我的 PNG 圖片洗掉？</summary>
+            <p>會！許多學校電腦有還原卡，下課前一定要把下載的 PNG 圖片上傳到自己的 Google 雲端硬碟，或直接在第 4 課上傳到雲端圖庫拿網址存下來！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 3 課：美術圖咒語與 Canva 去背 · 僅記錄班級座號 · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      function buildHeroArtPrompt(d) {
+        const styles = (d.artStyles || []).length ? d.artStyles.join('、') : '可愛卡通扁平風、純白背景方便去背';
+        return [
+          '請幫我畫一張用於國小生 2D 網頁小遊戲的「遊戲主角」美術素材圖：',
+          `・外觀、顏色與配件：${d.heroLook || '（請先填寫主角外觀）'}`,
+          `・動作與表情：${d.heroPose || '（請先填寫動作與表情）'}`,
+          `・畫風與規格：${styles}`,
+          '・特別要求：單一角色全身完整不要裁切、不要有任何文字或浮水印、邊緣線條清楚！'
+        ].join('\n');
+      }
+
+      function buildItemArtPrompt(d) {
+        const styles = (d.artStyles || []).length ? d.artStyles.join('、') : '可愛卡通扁平風、純白背景方便去背';
+        return [
+          `請幫我畫一張用於 2D 網頁小遊戲的「${d.itemKind || '遊戲道具'}」美術圖（請保持與主角一致的畫風）：`,
+          `・外觀描述：${d.itemLook || '（請先填寫道具或敵人外觀）'}`,
+          `・畫風與規格：${styles}`,
+          '・特別要求：物品完整居中、無文字浮水印、背景乾淨好去背！'
+        ].join('\n');
+      }
+
+      window.VCEngine.initLesson({
+        lessonId: 'L03',
+        defaultData: {
+          artStyles: [],
+          heroLook: '',
+          heroPose: '',
+          saveHeroChecks: [],
+          artAdjust: '',
+          itemKind: '',
+          itemLook: '',
+          itemDone: [],
+          canvaChecks: [],
+          canvaCount: ''
+        },
+        stars: [
+          { key: 'heroArt', step: 3, label: '主角咒語', preview: d => d.heroLook ? d.heroLook.slice(0, 34) : '尚未填寫主角美術咒語' },
+          { key: 'saveImg', step: 4, label: '生圖並存檔', preview: d => d.artAdjust || '尚未確認下載主角圖' },
+          { key: 'itemArt', step: 5, label: '第 2 張素材', preview: d => d.itemLook ? `${d.itemKind || '素材'}：${d.itemLook.slice(0, 26)}` : '尚未製作道具或敵人圖' },
+          { key: 'canva', step: 6, label: 'Canva 去背', preview: d => d.canvaCount || '尚未完成去背後製' }
+        ],
+        stepDoneCheck: (step, st) => step === 2 && st.quizzes.q3_art === 2,
+        evaluate: d => ({
+          heroArt: [
+            { ok: d.artStyles.length >= 1, text: '選擇至少 1 種畫風或去背視角' },
+            { ok: d.heroLook.trim().length >= 10, text: '具體描述主角外觀、顏色與配件（至少 10 個字）' },
+            { ok: d.heroPose.trim().length >= 6, text: '寫出主角的動作與表情（至少 6 個字）' }
+          ],
+          saveImg: [
+            { ok: d.saveHeroChecks.length >= 2, text: '完成至少 2 項生成與下載存檔確認' },
+            { ok: d.artAdjust.trim().length >= 6, text: '記錄畫圖次數或修改心得（至少 6 個字）' }
+          ],
+          itemArt: [
+            { ok: Boolean(d.itemKind), text: '選擇第 2 張素材的類型（道具／敵人／背景）' },
+            { ok: d.itemLook.trim().length >= 8, text: '描述第 2 張素材的外觀細節（至少 8 個字）' }
+          ],
+          canva: [
+            { ok: d.canvaChecks.length >= 2, text: '完成至少 2 項 Canva 去背與下載透明 PNG 步驟' },
+            { ok: d.canvaCount.trim().length >= 4, text: '記錄你總共準備好幾張去背圖片' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          heroLook: d.heroLook.slice(0, 70),
+          itemKind: d.itemKind,
+          canvaCount: d.canvaCount.slice(0, 70)
+        }),
+        onRender: (st, api) => {
+          const l1 = api.getOtherLesson('L01');
+          const el = document.getElementById('l1ArtCarry');
+          if (l1 && l1.data && l1.data.gameTitle) {
+            el.textContent = `遊戲《${l1.data.gameTitle}》｜主角：${l1.data.heroDesc || '（未填）'}｜障礙：${l1.data.obstacles || '（未填）'}｜道具：${l1.data.powerups || '（未填）'}`;
+          } else {
+            el.textContent = '還沒看到第 1 課紀錄，可以直接開始設計，或先按上方「從雲端拿回進度」！';
+          }
+          document.getElementById('heroArtPrompt').textContent = buildHeroArtPrompt(st.data);
+          document.getElementById('itemArtPrompt').textContent = buildItemArtPrompt(st.data);
+        },
+        onInit: api => {
+          document.getElementById('copyHeroArtBtn').addEventListener('click', () => {
+            api.copyText(buildHeroArtPrompt(api.getState().data), '📋 已複製主角咒語！快去請 AI 畫圖吧！');
+          });
+          document.getElementById('copyItemArtBtn').addEventListener('click', () => {
+            api.copyText(buildItemArtPrompt(api.getState().data), '📋 已複製第 2 張素材咒語！');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 4 課：素材整理與雲端整合｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 4 課（40–80 分鐘）· 第四階段：數位素養、檔案命名與素材整合進遊戲</div>
+    <h1 class="cute">☁️ 素材整理與 <span>雲端整合</span></h1>
+    <p class="hero-sub">把第 3 課做好的圖片取上清楚的英文名字、上傳到雲端拿到公開網址，再請 AI 幫你把漂亮主角放進遊戲裡動起來！</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 準備好第 3 課的透明 PNG 圖片</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">先填「我是誰」，並確認圖片檔案在哪裡！</h2>
+        <p class="card-lead">先打開電腦裡的「下載」資料夾（或你的 Google 雲端硬碟），確認第 3 課去背好的 PNG 圖片都在手上囉！</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 從雲端拿回進度</button>
+          <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔</button>
+        </div>
+        <div id="resumeMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div class="carry-box">
+        <div class="carry-head"><span>📦 第 3 課準備的素材紀錄</span></div>
+        <div id="l3Carry" style="font-size:0.95rem; font-weight:700; color:var(--ink-deep);"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 暖身觀念題 -->
+    <section class="step" data-step="2">
+      <div class="card card-sky">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 2 · 數位素養暖身題</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">為什麼存在電腦裡的圖，同學的網頁看不到？</h2>
+        <p class="card-lead">這是今天最重要的一個電腦知識！先猜猜看再往下做：</p>
+
+        <div class="quiz-box" data-quiz="q4_cloud">
+          <p class="quiz-q">❓ 小明把主角圖片存在教室電腦桌面，網頁裡直接寫「桌面\貓咪.png」，結果別的同學打開遊戲網頁看不到圖，為什麼？</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="不是圖片畫不好看，是因為別人的電腦連不到你這台電腦的桌面喔！">A. 因為 AI 畫的圖片不夠可愛。</button>
+            <button type="button" class="quiz-opt" data-ok="true" data-msg="完全正確！網頁要顯示圖片，必須把圖放到網路上的雲端圖庫，並使用 https:// 開頭的公開網址！">B. 因為檔案只留在自己這台電腦裡，網頁需要「公開的雲端圖片網址（https://...）」大家才看得到！</button>
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="檔名改英文是好習慣，但最關鍵的還是圖片必須上傳到網路雲端！">C. 因為忘記把圖片放大。</button>
+          </div>
+          <div class="quiz-fb hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★1 檔案整理與英文命名 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 整理與重新命名檔案</span>
+          <span class="starbadge" data-star-badge="naming">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">幫圖片取「清楚的英文名字」，不要再叫未命名(1)！</h2>
+        <p class="card-lead">好的數位創作者會整理檔案！用「英文小寫 ＋ 連字號 `-` ＋ `.png`」，不會亂碼、上傳網址也超清楚。</p>
+      </div>
+
+      <div class="card card-demo" data-demo="3">
+        <div class="sec-tag amber">👀 看老師一步一步做：怎麼幫檔案改名</div>
+        <div class="compare-grid" style="margin-bottom:12px;">
+          <div class="cmp-box cmp-bad">
+            <div class="cmp-head">✕ 容易搞混的壞檔名</div>
+            <p class="mono" style="margin:0;">未命名設計 (3).png<br>下載.png</p>
+          </div>
+          <div class="cmp-box cmp-good">
+            <div class="cmp-head">✓ 一看就懂的好檔名（英文小寫、無空格）</div>
+            <p class="mono" style="margin:0;"><span class="hl">hero-cat.png</span>（主角）<br><span class="hl">item-apple.png</span>（道具）</p>
+          </div>
+        </div>
+        <ol class="howlist">
+          <li>在電腦的「下載」資料夾找到你的透明 PNG 圖片。</li>
+          <li>用滑鼠點一下該檔案，按鍵盤最上排的 <kbd>F2</kbd>（或按滑鼠<strong>右鍵 → 重新命名</strong>）。</li>
+          <li>輸入清楚的英文名字（例如 <code>hero-dino.png</code>），按 <kbd>Enter</kbd> 就改好了！</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="3">
+        <button type="button" class="btn btn-teal opennext" data-open="3">我看懂了，幫我的檔案取好英文名字 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="3">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：輸入你改好的兩個檔名</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="3">↑ 再看一次改名步驟</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="f_fileHero">1. 主角圖片檔名（英文小寫、不可有空格、結尾 .png）</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_fileHero" data-text="hero-player.png">＋ 範例：hero-player.png</button>
+            </div>
+            <input id="f_fileHero" class="txt-input mono" type="text" maxlength="60" placeholder="例如：hero-cat.png" data-k="fileHero" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f_fileItem">2. 道具或敵人圖片檔名（英文小寫、結尾 .png）</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_fileItem" data-text="item-star.png">＋ 範例：item-star.png</button>
+            </div>
+            <input id="f_fileItem" class="txt-input mono" type="text" maxlength="60" placeholder="例如：item-apple.png" data-k="fileItem" />
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_naming"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 4: ★2 上傳雲端圖庫與測試主角圖 -->
+    <section class="step" data-step="4">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 上傳雲端圖庫並測試圖片網址</span>
+          <span class="starbadge" data-star-badge="upload1">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">把主角圖上傳到雲端，並用「測圖機」驗證！</h2>
+        <p class="card-lead">照著步驟上傳圖片取得「直接連結（Direct Link）」，貼到下面按測試，只要圖片真的顯示出來就代表成功了！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="4">
+        <div class="sec-tag amber">👀 看老師一步一步做：拿到「圖片直連網址」</div>
+        <ol class="howlist">
+          <li>打開老師指定的免費雲端圖庫網站（或點下方按鈕開啟 Postimages）。</li>
+          <li>點<strong>「選擇圖片（Choose images）」</strong>，從電腦選取剛改好名字的主角圖（例如 <code>hero-cat.png</code>）。</li>
+          <li>上傳完成後會出現很多行網址，找到寫著<strong>「直接連結（Direct link）」</strong>的那一行（結尾通常會是 <span class="hl">.png</span> 或 <span class="hl">.jpg</span>），點旁邊的「複製」按鈕！</li>
+          <li>回到這頁，點下面輸入框按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上，再按<strong>「🖼️ 測試圖片能不能顯示」</strong>！</li>
+        </ol>
+        <div style="margin-top:12px;">
+          <a data-link="imageHost" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">☁️ 開啟免費雲端圖庫 ↗</a>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="4">
+        <button type="button" class="btn btn-teal opennext" data-open="4">我上傳好了，來貼上並測試主角圖片網址 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="4">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：貼上主角圖片網址並測試</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="4">↑ 再看一次上傳步驟</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_heroUrl">主角雲端圖片網址（必須是 https:// 開頭的直連網址）</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="f_heroUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://i.postimg.cc/.../hero-cat.png" data-k="heroUrl" />
+            <button type="button" id="testHeroImgBtn" class="btn btn-indigo btn-sm">🖼️ 測試圖片能不能顯示</button>
+          </div>
+          <div id="heroImgBox" class="img-test-box hidden"></div>
+        </div>
+
+        <ul class="checks" id="ck_upload1"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★3 上傳第 2 張圖並產生整合指令 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 把圖片整合進遊戲程式碼！</span>
+          <span class="starbadge" data-star-badge="integrate">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">貼上第 2 張圖網址，讓 AI 幫你換掉遊戲圖案！</h2>
+        <p class="card-lead">把道具或敵人的圖片也上傳並貼上網址，下方會自動組裝成一段「換圖指令」，複製給第 2 課的遊戲 AI 就能把圖全部換上！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <label class="field-label" for="f_itemUrl">1. 道具或敵人的雲端圖片網址（選填或貼上第 2 張圖）</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="f_itemUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://i.postimg.cc/.../item-apple.png" data-k="itemUrl" />
+            <button type="button" id="testItemImgBtn" class="btn btn-indigo btn-sm">🖼️ 測試第 2 張圖</button>
+          </div>
+          <div id="itemImgBox" class="img-test-box hidden"></div>
+        </div>
+
+        <div class="card card-prompt" style="margin:14px 0;">
+          <div class="sec-tag indigo" style="font-size:1rem;">🔗 自動幫你組好：《把圖片放進遊戲的 AI 指令》</div>
+          <div id="integratePromptBox" class="prompt-pre"></div>
+          <button type="button" id="copyIntegrateBtn" class="btn btn-indigo btn-sm">📋 一鍵複製換圖指令貼給 AI</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">2. 貼給 AI 後的執行確認</div>
+          <div class="chips" data-chips="intChecks" data-multi="true">
+            <button type="button" class="chip" data-val="已把換圖指令貼給遊戲 AI">✓ 1. 已把換圖指令貼給 AI</button>
+            <button type="button" class="chip" data-val="AI 已幫我把新圖片放進遊戲裡">✓ 2. 遊戲裡真的出現我的圖片了！</button>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_integrate"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 6: ★4 視覺驗收與微調 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · 換圖後視覺驗收</span>
+          <span class="starbadge" data-star-badge="polish">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">最後檢查：圖片大小、方向和去背完美嗎？</h2>
+        <p class="card-lead">換完圖片後常會遇到「主角太大隻、太小隻，或面朝反方向」，檢查一下如果怪怪的，順手請 AI 調整尺寸！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 換圖後的畫面驗收（可複選）</div>
+          <div class="chips" data-chips="polishChecks" data-multi="true">
+            <button type="button" class="chip" data-val="主角圖片清楚顯示，沒有破圖">✓ 主角圖片清楚沒破圖</button>
+            <button type="button" class="chip" data-val="圖片周圍透明乾淨，沒有白色方塊">✓ 去背乾淨沒白框</button>
+            <button type="button" class="chip" data-val="主角跟道具的大小比例剛剛好">✓ 角色大小剛剛好</button>
+            <button type="button" class="chip" data-val="已經請 AI 微調好尺寸或方向">✓ 已請 AI 微調尺寸／方向</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_polishNote">2. 看到自己畫的角色真的在遊戲裡跑起來，寫一句心得或調整紀錄！（至少 8 個字）</label>
+          <textarea id="f_polishNote" class="txt-area" maxlength="250" placeholder="例如：一開始貓咪太大隻，我請 AI 把寬度調小成 60px，現在跳起來超可愛！" data-k="polishNote"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_polish"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 7: 總覽與繳交 -->
+    <section class="step" data-step="7">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 7 · 第 4 課完成檢查與繳交</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">太強了！你的遊戲現在既有玩法又有專屬美術！</h2>
+        <p class="card-lead">下週第 5 課我們要把這款超棒的遊戲放上你的個人網站，讓全班同學都能點進來玩！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 4 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🚀 繳交第 4 課學習單</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 4 課給老師</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載進度檔 (.json)</button>
+          <a href="L05-publish-site.html" class="btn btn-indigo">前往第 5 課：上架個人作品網站 →</a>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+
+      <div class="card card-help">
+        <div class="sec-tag sky">🆘 第 4 課卡關急救箱</div>
+        <div class="faq-list">
+          <details>
+            <summary>點「測試圖片能不能顯示」一直出現紅色叉叉怎麼辦？</summary>
+            <p>最常見原因是複製錯行了！請回到圖庫網站找「<strong>直接連結（Direct link）</strong>」，網址最後面應該看得到 <code>.png</code> 或 <code>.jpg</code> 喔。</p>
+          </details>
+          <details>
+            <summary>把圖片網址貼給 AI 後，遊戲畫面還是原本的小方塊怎麼辦？</summary>
+            <p>有些免費圖庫會擋跨域，或 AI 忘記呼叫圖片。跟 AI 說：「請確認程式碼真的有載入我給你的圖片網址，並且如果圖片載入中先顯示載入提示」。</p>
+          </details>
+          <details>
+            <summary>主角圖片面向左邊，但我遊戲是往右邊跑怎麼辦？</summary>
+            <p>不用重畫！直接跟 AI 說：「請幫我把主角圖片水平翻轉（面向右邊）」一行程式就解決了！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 4 課：素材整理與雲端整合 · 僅記錄班級座號 · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      const goodNameRe = /^[a-z0-9][a-z0-9_-]{2,}\.(png|jpg|jpeg|webp|gif|svg)$/i;
+      const httpsRe = /^https:\/\/[^\s]+$/i;
+
+      function testImg(inputId, boxId, api, flagKey) {
+        const url = (document.getElementById(inputId).value || '').trim();
+        const box = document.getElementById(boxId);
+        box.textContent = '';
+        box.classList.remove('hidden');
+
+        if (!api.isSafeHttpUrl(url)) {
+          const p = document.createElement('p');
+          p.style.cssText = 'margin:0; font-weight:800; color:#e11d48;';
+          p.textContent = '✕ 請貼上以 https:// 開頭的正確網址！';
+          box.appendChild(p);
+          return;
+        }
+        const status = document.createElement('p');
+        status.style.cssText = 'margin:0; font-weight:800; color:#4338ca;';
+        status.textContent = '⏳ 正在測試圖片載入中…';
+        const img = document.createElement('img');
+        img.alt = '測試載入圖片';
+        img.addEventListener('load', () => {
+          status.style.color = '#0f766e';
+          status.textContent = '✓ 太棒了！圖片載入成功，這是一個有效的公開圖片網址！';
+          if (flagKey) api.setField(flagKey, 'ok');
+        });
+        img.addEventListener('error', () => {
+          status.style.color = '#e11d48';
+          status.textContent = '✕ 圖片載入失敗！請確認複製的是「直接連結（Direct link）」，且權限有公開！';
+          img.remove();
+        });
+        img.src = url;
+        box.append(status, img);
+      }
+
+      function buildIntegratePrompt(d) {
+        const lines = [
+          '你好！我做好遊戲的透明 PNG 圖片並上傳到雲端圖庫了，請幫我把這些圖片整合進原本的遊戲程式裡：',
+          `1. 主角圖片網址（${d.fileHero || 'hero.png'}）：${d.heroUrl || '（請先在 Step 4 貼上主角圖片網址）'}`
+        ];
+        if (d.itemUrl && d.itemUrl.trim()) {
+          lines.push(`2. 道具／敵人圖片網址（${d.fileItem || 'item.png'}）：${d.itemUrl.trim()}`);
+        }
+        lines.push('3. 請幫我調整成適合遊戲畫面的尺寸比例，如果圖片還沒載入完成時先用原本形狀備用，不要讓遊戲當機，並給我最新完整版！');
+        return lines.join('\n');
+      }
+
+      window.VCEngine.initLesson({
+        lessonId: 'L04',
+        defaultData: {
+          fileHero: '',
+          fileItem: '',
+          heroUrl: '',
+          heroUrlTested: '',
+          itemUrl: '',
+          intChecks: [],
+          polishChecks: [],
+          polishNote: ''
+        },
+        stars: [
+          { key: 'naming', step: 3, label: '英文檔名整理', preview: d => d.fileHero ? `${d.fileHero}、${d.fileItem || ''}` : '尚未練習英文命名' },
+          { key: 'upload1', step: 4, label: '雲端圖片網址', preview: d => d.heroUrl ? d.heroUrl.slice(0, 38) : '尚未貼上主角圖片網址' },
+          { key: 'integrate', step: 5, label: '整合進遊戲', preview: d => d.intChecks.length ? d.intChecks.join('、') : '尚未將圖片放進遊戲' },
+          { key: 'polish', step: 6, label: '畫面驗收微調', preview: d => d.polishNote ? d.polishNote.slice(0, 36) : '尚未完成換圖驗收' }
+        ],
+        stepDoneCheck: (step, st) => step === 2 && st.quizzes.q4_cloud === 1,
+        evaluate: d => ({
+          naming: [
+            { ok: goodNameRe.test(d.fileHero.trim()), text: '主角檔名為英文＋連字號且以 .png/.jpg 結尾（例如 hero-cat.png）' },
+            { ok: goodNameRe.test(d.fileItem.trim()), text: '第 2 個素材檔名也符合英文規範（例如 item-apple.png）' }
+          ],
+          upload1: [
+            { ok: httpsRe.test(d.heroUrl.trim()), text: '貼上 https:// 開頭的主角雲端圖片網址' }
+          ],
+          integrate: [
+            { ok: d.intChecks.length >= 1, text: '勾選至少 1 項「貼換圖指令 → 遊戲中看到圖片」確認' }
+          ],
+          polish: [
+            { ok: d.polishChecks.length >= 2, text: '完成至少 2 項畫面與尺寸驗收確認' },
+            { ok: d.polishNote.trim().length >= 8, text: '寫下換圖後的心得或調整紀錄（至少 8 個字）' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          fileHero: d.fileHero,
+          heroUrl: d.heroUrl.slice(0, 120),
+          polishNote: d.polishNote.slice(0, 80)
+        }),
+        onRender: (st, api) => {
+          const l3 = api.getOtherLesson('L03');
+          const el = document.getElementById('l3Carry');
+          if (l3 && l3.data && (l3.data.heroLook || l3.data.canvaCount)) {
+            el.textContent = `主角素材：${l3.data.heroLook || '已製作'} ｜ 第 3 課完成紀錄：${l3.data.canvaCount || '已完成去背'}`;
+          } else {
+            el.textContent = '還沒看到第 3 課紀錄，可以直接進行第 4 課，或先點上方「從雲端拿回進度」！';
+          }
+          document.getElementById('integratePromptBox').textContent = buildIntegratePrompt(st.data);
+        },
+        onInit: api => {
+          document.getElementById('testHeroImgBtn').addEventListener('click', () => testImg('f_heroUrl', 'heroImgBox', api, 'heroUrlTested'));
+          document.getElementById('testItemImgBtn').addEventListener('click', () => testImg('f_itemUrl', 'itemImgBox', api, ''));
+          document.getElementById('copyIntegrateBtn').addEventListener('click', () => {
+            api.copyText(buildIntegratePrompt(api.getState().data), '📋 已複製換圖指令！快貼給第 2 課的遊戲 AI！');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

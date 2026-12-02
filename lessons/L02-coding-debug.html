@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 2 課：AI 寫程式與實戰除錯｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 2 課（40–80 分鐘）· 第二階段：讓 AI 寫出第一版並學會除錯</div>
+    <h1 class="cute">🛠️ AI 寫程式 ＋ <span>實戰除錯</span></h1>
+    <p class="hero-sub">把第 1 課寫好的藍圖交給 AI，生出你的第一版遊戲！如果跑起來怪怪的，不要慌，練習「看見問題 → 說清楚 → 叫 AI 改」就是最棒的除錯高手！</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 拿回上週的第 1 課藍圖</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">先檢查你的遊戲藍圖有沒有帶過來！</h2>
+        <p class="card-lead">如果你今天換了一台電腦，請先在最上面填入上週的<strong>年級、班級、座號與 4 碼暗號</strong>，點下面按鈕把第 1 課的藍圖抓回來。</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+          <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 從雲端拿回第 1、2 課進度</button>
+          <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔 (.json)</button>
+        </div>
+        <div id="resumeMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div class="carry-box">
+        <div class="carry-head">
+          <span>📦 第 1 課帶過來的《我的遊戲藍圖》</span>
+          <a href="L01-blueprint.html" class="btn btn-ghost btn-sm">回第 1 課補寫</a>
+        </div>
+        <div id="carryStatus" style="font-size:0.94rem; font-weight:700; color:var(--ink-deep);"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ★1 產生第一版遊戲 -->
+    <section class="step" data-step="2">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 把藍圖交給 AI</span>
+          <span class="starbadge" data-star-badge="gen">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">一步一步：把藍圖貼給「遊戲設計師 AI」</h2>
+        <p class="card-lead">不用自己打長長的字！網頁已經幫你把第 1 課的藍圖整理好了，照著下面 5 個小步驟操作就能生出遊戲！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="2">
+        <div class="sec-tag amber">👀 看老師一步一步做（超詳細操作教學）</div>
+        <ol class="howlist">
+          <li>先按下面藍紫色的<strong>「📋 一鍵複製我的遊戲藍圖」</strong>按鈕（畫面底部會出現「已複製」黑字提示）。</li>
+          <li>按橘色的<strong>「🛠️ 開啟 AI 遊戲設計師」</strong>按鈕，會打開一個新分頁。</li>
+          <li>用滑鼠點一下 AI 網頁下方的「輸入文字格子」。</li>
+          <li>左手按住鍵盤左下角的 <kbd>Ctrl</kbd> 不放，右手輕按一下 <kbd>V</kbd>（把剛剛複製的藍圖貼上去！）。</li>
+          <li>按一下 <kbd>Enter</kbd> 送出，耐心等 AI 寫完程式（大概 20–40 秒），再按「預覽／執行」就能試玩囉！</li>
+        </ol>
+      </div>
+
+      <div class="card card-prompt">
+        <div class="sec-tag indigo">📜 你的第 1 課遊戲藍圖（點按鈕就能複製）</div>
+        <div id="l1PromptBox" class="prompt-pre"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="copyL1Btn" class="btn btn-indigo btn-sm">📋 一鍵複製我的遊戲藍圖</button>
+          <a data-link="designerGem" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">🛠️ 開啟 AI 遊戲設計師 ↗</a>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="2">
+        <button type="button" class="btn btn-teal opennext" data-open="2">我貼給 AI 了，來打勾確認 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="2">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：第一版生成進度確認</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="2">↑ 再看一次步驟</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 你完成了哪幾個動作？（全部點完才算成功生出第一版喔！）</div>
+          <div class="chips" data-chips="genSteps" data-multi="true">
+            <button type="button" class="chip" data-val="已複製藍圖並貼給 AI">✓ 1. 已貼上藍圖給 AI</button>
+            <button type="button" class="chip" data-val="AI 已產出遊戲畫面">✓ 2. 看到遊戲畫面跑出來了</button>
+            <button type="button" class="chip" data-val="我自己試玩了至少一次">✓ 3. 我自己試玩了至少一次</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_firstFeel">2. 第一次看到自己的遊戲動起來，感覺怎麼樣？（至少 6 個字）</label>
+          <input id="f_firstFeel" class="txt-input" type="text" maxlength="160" placeholder="例如：好神奇！真的出現小恐龍和火山了，只是跳起來有點怪怪的。" data-k="firstFeel" />
+        </div>
+
+        <ul class="checks" id="ck_gen"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★2 遊戲體檢表 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 當個眼尖的遊戲測試員</span>
+          <span class="starbadge" data-star-badge="test">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">試玩第一版：幫你的遊戲做「全身健康檢查」</h2>
+        <p class="card-lead">工程師做出第一版遊戲後，一定會先一項一項測試，找出哪裡正常、哪裡出包（Bug）！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="3">
+        <div class="sec-tag amber">👀 看老師怎麼做：測試遊戲 4 大重點</div>
+        <ol class="howlist">
+          <li><strong>按鍵靈不靈</strong>：按方向鍵或空白鍵，主角會不會乖乖動？會不會飛出畫面外面？</li>
+          <li><strong>速度好不好玩</strong>：敵人是不是跑太快，根本來不及閃？</li>
+          <li><strong>分數有沒有加</strong>：吃到道具的時候，分數真的有變多嗎？</li>
+          <li><strong>能不能重來</strong>：愛心扣完或過關時，按「再玩一次」真的能重玩嗎？</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="3">
+        <button type="button" class="btn btn-teal opennext" data-open="3">開始填我的遊戲體檢表 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="3">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你檢查：勾出「正常」跟「怪怪的」地方</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="3">↑ 再看一次重點</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 哪些功能「已經正常」？（點選已經會動的功能）</div>
+          <div class="chips" data-chips="okItems" data-multi="true">
+            <button type="button" class="chip" data-val="開始畫面正常">開始畫面正常</button>
+            <button type="button" class="chip" data-val="主角可以移動或跳躍">主角會動／會跳</button>
+            <button type="button" class="chip" data-val="有敵人或障礙物出現">有敵人或障礙物</button>
+            <button type="button" class="chip" data-val="吃到道具有加分">吃到道具有加分</button>
+            <button type="button" class="chip" data-val="過關或失敗可以重來">可以重新開始</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">2. 你找到了哪個「怪怪的地方（Bug）」或「想變更好的地方」？（可複選，至少選 1 個）</div>
+          <div class="chips" data-chips="bugTypes" data-multi="true">
+            <button type="button" class="chip" data-val="主角不會跳或跳太低">主角不會跳／跳太低</button>
+            <button type="button" class="chip" data-val="主角跑太慢或滑太遠">主角移動速度怪怪的</button>
+            <button type="button" class="chip" data-val="敵人太快或太多閃不掉">敵人太快閃不掉</button>
+            <button type="button" class="chip" data-val="吃到道具沒有加分">吃到道具沒有加分</button>
+            <button type="button" class="chip" data-val="碰到敵人沒有扣愛心">碰到敵人沒反應</button>
+            <button type="button" class="chip" data-val="按鈕點不動或畫面太小">畫面跑版／點不動</button>
+            <button type="button" class="chip" data-val="我想幫遊戲加新功能">都正常，我想加新功能！</button>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_test"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 4: 除錯暖身概念題 -->
+    <section class="step" data-step="4">
+      <div class="card card-sky">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 4 · 除錯前暖身挑戰</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">發現 Bug 不是失敗！怎麼跟 AI 說才改得好？</h2>
+        <p class="card-lead">記住除錯三步驟：<strong>① 我做了什麼動作 → ② 發生什麼怪事 → ③ 我想改成怎樣</strong>。</p>
+
+        <div class="quiz-box" data-quiz="q2_debug">
+          <p class="quiz-q">❓ 試玩時發現「恐龍一直撞到岩石，因為跳不夠高」，你應該跟 AI 說哪一句？</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="AI 不知道哪裡壞了，可能會把原本好的地方也改亂喔！">A. 「遊戲壞掉了，不好玩，全部重寫！」</button>
+            <button type="button" class="quiz-opt" data-ok="true" data-msg="太棒了！說清楚現象＋具體修改目標＋保留其他功能，AI 一次就能改準！">B. 「按空白鍵時小恐龍跳得太低，跳不過岩石。請把跳躍高度調高 30%，並加上二段跳，原本的計分功能不要改掉。」</button>
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="只說「好難」AI 不知道要調慢敵人、減少數量，還是調高跳躍喔。">C. 「太難了啦，弄簡單一點。」</button>
+          </div>
+          <div class="quiz-fb hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★3 除錯第 1 回合 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 除錯實戰第 1 回合</span>
+          <span class="starbadge" data-star-badge="debug1">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">寫出你的第一句「除錯修改指令」！</h2>
+        <p class="card-lead">照著三步驟填完下面兩格，下方會自動幫你組出超清楚的除錯指令，一鍵複製貼給 AI 馬上測試！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="5">
+        <div class="sec-tag amber">👀 看老師怎麼做：照著填空就會寫</div>
+        <div class="compare-grid">
+          <div class="cmp-box cmp-bad">
+            <div class="cmp-head">✕ 這樣講 AI 會猜錯</div>
+            <p style="margin:0;">「果實壞掉了！」</p>
+          </div>
+          <div class="cmp-box cmp-good">
+            <div class="cmp-head">✓ 這樣講 AI 秒懂</div>
+            <p style="margin:0;">現象：<span class="hl">主角碰到紅色果實時，果實不見了但分數還是 0 分</span>。<br>修改：<span class="hl">請幫我讓吃到紅色果實時分數加 10 分，而且加速 3 秒</span>。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="5">
+        <button type="button" class="btn btn-teal opennext" data-open="5">我看懂了，開始寫除錯指令 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="5">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：除錯紀錄第 1 回合</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="5">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_bugWhat">1. 看見問題：你玩的時候發生什麼怪事？（至少 10 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_bugWhat" data-text="當我按下＿＿鍵的時候，主角竟然＿＿。">＋ 插入句型：按下…竟然…</button>
+            <button type="button" class="insbtn" data-ins="f_bugWhat" data-text="當主角碰到＿＿的時候，沒有發生＿＿。">＋ 插入句型：碰到…沒有…</button>
+          </div>
+          <textarea id="f_bugWhat" class="txt-area" maxlength="280" placeholder="例如：當我按空白鍵的時候，小恐龍跳得太低，每次都會撞到石頭。" data-k="bugWhat"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_bugFix">2. 提出修改方向：你想請 AI 怎麼修改？（至少 12 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_bugFix" data-text="請幫我把＿＿改成＿＿，讓遊戲更好操作！">＋ 插入句型：請把…改成…</button>
+          </div>
+          <textarea id="f_bugFix" class="txt-area" maxlength="280" placeholder="例如：請幫我把小恐龍跳躍高度調高 30%，並且讓敵人的速度一開始慢一點。" data-k="bugFix"></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">3. 貼給 AI 改完重玩後，成功了嗎？（單選）</div>
+          <div class="chips" data-chips="bugResult" data-multi="false">
+            <button type="button" class="chip" data-val="改一次就成功了！">✅ 改一次就成功！</button>
+            <button type="button" class="chip" data-val="多討論了幾次終於成功！">🔁 改了兩三次成功！</button>
+            <button type="button" class="chip" data-val="還在繼續跟 AI 調整中">🔧 還在調整中</button>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_debug1"></ul>
+      </div>
+
+      <div class="card card-prompt">
+        <div class="sec-tag indigo">🔧 自動幫你拼好：《除錯指令》</div>
+        <div id="debugPromptBox" class="prompt-pre"></div>
+        <button type="button" id="copyDebugBtn" class="btn btn-indigo btn-sm">📋 一鍵複製這段除錯指令</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: ★4 遊戲升級大改造 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · 讓遊戲變得更好玩！</span>
+          <span class="starbadge" data-star-badge="upgrade">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">幫遊戲加 1 個「好玩升級功能」</h2>
+        <p class="card-lead">基本玩法能動之後，挑 1 個小功能請 AI 幫你加進去，再記錄一下你的第二版變得有多好玩！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 你想幫遊戲升級什麼功能？（可複選，點選後下面自動幫你寫指令！）</div>
+          <div class="chips" data-chips="upgrades" data-multi="true">
+            <button type="button" class="chip" data-val="加上跳躍與得分的有趣音效">🔊 加上跳躍／得分音效</button>
+            <button type="button" class="chip" data-val="隨著分數越高，速度慢慢變快增加挑戰">⚡ 越玩越刺激（漸進加速）</button>
+            <button type="button" class="chip" data-val="加上最高分紀錄排行榜">🏆 最高分紀錄</button>
+            <button type="button" class="chip" data-val="加上可愛的無敵護盾道具">🛡️ 無敵護盾道具</button>
+            <button type="button" class="chip" data-val="加上手機／平板也能按的螢幕方向鍵">📱 螢幕觸控按鈕</button>
+            <button type="button" class="chip" data-val="過關時放慶祝彩帶動畫">🎉 過關彩帶特效</button>
+          </div>
+        </div>
+
+        <div class="card card-prompt" style="margin: 14px 0;">
+          <div class="sec-tag indigo" style="font-size:1rem;">✨ 升級指令（點按鈕複製貼給 AI！）</div>
+          <div id="upgradePromptBox" class="prompt-pre"></div>
+          <button type="button" id="copyUpgradeBtn" class="btn btn-indigo btn-sm">📋 複製升級指令</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_v2Note">2. 升級完成後，寫一句話介紹你現在的「第二版遊戲」！（至少 10 個字）</label>
+          <textarea id="f_v2Note" class="txt-area" maxlength="250" placeholder="例如：現在我的恐龍遊戲有跳躍音效，而且跳得剛剛好，玩起來超有成就感！" data-k="v2Note"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_upgrade"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 7: 本課總覽與繳交 -->
+    <section class="step" data-step="7">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 7 · 第 2 課完成檢查與繳交</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">讚喔！你已經學會指揮 AI 寫程式和除錯了！</h2>
+        <p class="card-lead">記得把剛剛 AI 寫好的遊戲對話視窗留著（或把程式碼存好），下週第 3 課我們要幫遊戲畫出專屬的漂亮角色圖片！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 2 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🚀 繳交第 2 課學習單</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 2 課給老師</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載進度檔 (.json)</button>
+          <a href="L03-art-studio.html" class="btn btn-indigo">前往第 3 課：美術圖咒語 ＋ Canva 去背 →</a>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+
+      <div class="card card-help">
+        <div class="sec-tag sky">🆘 第 2 課卡關急救箱</div>
+        <div class="faq-list">
+          <details>
+            <summary>AI 跑出一大堆英文程式碼，但沒看到遊戲畫面怎麼辦？</summary>
+            <p>找找看對話框右上角或下方有沒有「預覽（Preview）」或「開啟 Canvas」按鈕！如果沒有，直接打字跟 AI 說：「請把遊戲用可以直接在這裡預覽遊玩的方式重新輸出給我」。</p>
+          </details>
+          <details>
+            <summary>AI 幫我改完一個問題，結果原本好的地方壞掉了怎麼辦？</summary>
+            <p>這在寫程式時很常見！跟 AI 說：「剛剛改完後，＿＿功能變怪怪的了，請幫我恢復＿＿功能，並保留新的＿＿修改。」</p>
+          </details>
+          <details>
+            <summary>我還沒寫第 1 課，這裡藍圖是空的怎麼辦？</summary>
+            <p>如果上次有存檔，回 Step 1 填好座號與 4 碼暗號按「從雲端拿回進度」；如果真的還沒寫，點「回第 1 課補寫」只要 10 分鐘就能完成藍圖！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 2 課：AI 寫程式與實戰除錯 · 僅記錄班級座號 · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      function formatL1Prompt(l1) {
+        if (!l1 || !l1.data || !l1.data.gameTitle) {
+          return '（尚未偵測到第 1 課的藍圖資料。請先回 Step 1 點「從雲端拿回進度」，或先回第 1 課完成遊戲藍圖！）';
+        }
+        const d = l1.data;
+        const ctrls = (d.controls || []).join('、') || '空白鍵與方向鍵';
+        return [
+          '你好！請當我的「遊戲設計師 AI 助教」，幫我用單一 HTML 檔案（HTML + CSS + JavaScript）寫出一款適合小學生在瀏覽器玩的網頁小遊戲：',
+          `【遊戲名稱】${d.gameTitle}`,
+          `【主角與特色】${d.heroDesc || '可愛主角'}`,
+          `【背景場景】${d.scene || ''} — ${d.worldGoal || ''}`,
+          `【操作方式】${ctrls}`,
+          `【障礙或敵人】${d.obstacles || '障礙物'}`,
+          `【幫忙道具】${d.powerups || '加分道具'}`,
+          `【過關條件】${d.winCond || '達成目標'}`,
+          `【失敗條件】${d.loseCond || '愛心扣完'}`,
+          '請加上繁體中文介面、開始畫面、計分板、愛心生命與重來按鈕，並在程式碼上方預留角色與道具圖片網址變數！'
+        ].join('\n');
+      }
+
+      function buildDebugPrompt(d) {
+        return [
+          '你好！我在試玩你剛剛做的遊戲時，發現有一個地方需要修改：',
+          `1. 我觀察到的問題現象：${d.bugWhat || '（請先在上面第 1 格填寫現象）'}`,
+          `2. 我希望修改成：${d.bugFix || '（請先在上面第 2 格填寫修改方向）'}`,
+          '3. 請幫我只修正這個地方，原本正常運作的其他功能不要弄壞，並輸出完整的最新 HTML 程式碼讓我再試玩！'
+        ].join('\n');
+      }
+
+      function buildUpgradePrompt(d) {
+        const list = d.upgrades && d.upgrades.length ? d.upgrades.join('、') : '（請先在上方勾選至少 1 個升級功能）';
+        return `我的遊戲現在基本玩法都成功了！請幫我在原本的遊戲裡再升級加入：${list}。請保留原本所有正常功能，並給我最新完整版讓我試玩！`;
+      }
+
+      window.VCEngine.initLesson({
+        lessonId: 'L02',
+        defaultData: {
+          genSteps: [],
+          firstFeel: '',
+          okItems: [],
+          bugTypes: [],
+          bugWhat: '',
+          bugFix: '',
+          bugResult: '',
+          upgrades: [],
+          v2Note: ''
+        },
+        stars: [
+          { key: 'gen', step: 2, label: '生出第一版', preview: d => d.firstFeel || '尚未確認生成第一版遊戲' },
+          { key: 'test', step: 3, label: '遊戲體檢表', preview: d => d.bugTypes.length ? `找到問題：${d.bugTypes.join('、')}` : '尚未填寫試玩體檢表' },
+          { key: 'debug1', step: 5, label: '實戰除錯', preview: d => d.bugWhat ? d.bugWhat.slice(0, 36) : '尚未記錄除錯指令' },
+          { key: 'upgrade', step: 6, label: '好玩升級版', preview: d => d.v2Note ? d.v2Note.slice(0, 36) : '尚未記錄升級成果' }
+        ],
+        stepDoneCheck: (step, st) => step === 4 && st.quizzes.q2_debug === 1,
+        evaluate: d => ({
+          gen: [
+            { ok: d.genSteps.length >= 2, text: '完成至少 2 項「貼上藍圖 → 看到畫面 → 試玩」步驟' },
+            { ok: d.firstFeel.trim().length >= 6, text: '寫下第一次看到自己遊戲動起來的感想（至少 6 個字）' }
+          ],
+          test: [
+            { ok: d.okItems.length >= 1, text: '勾選至少 1 個已經正常運作的功能' },
+            { ok: d.bugTypes.length >= 1, text: '找出至少 1 個想修正或想加強的地方' }
+          ],
+          debug1: [
+            { ok: d.bugWhat.trim().length >= 10, text: '說清楚試玩時看到的怪事（至少 10 個字）' },
+            { ok: d.bugFix.trim().length >= 12, text: '寫出給 AI 的具體修改指令（至少 12 個字）' },
+            { ok: Boolean(d.bugResult), text: '勾選修改後的測試結果' }
+          ],
+          upgrade: [
+            { ok: d.upgrades.length >= 1, text: '選擇至少 1 個遊戲升級功能' },
+            { ok: d.v2Note.trim().length >= 10, text: '用一句話介紹升級後的第二版遊戲（至少 10 個字）' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          bugTypes: (d.bugTypes || []).join('、'),
+          bugWhat: d.bugWhat.slice(0, 80),
+          bugResult: d.bugResult,
+          v2Note: d.v2Note.slice(0, 80)
+        }),
+        onRender: (st, api) => {
+          const l1 = api.getOtherLesson('L01');
+          const statusEl = document.getElementById('carryStatus');
+          if (l1 && l1.data && l1.data.gameTitle) {
+            statusEl.textContent = `✓ 已自動帶入第 1 課作品：《${l1.data.gameTitle}》（主角：${l1.data.heroDesc || '已填寫'}）`;
+          } else {
+            statusEl.textContent = '目前這台電腦還沒有第 1 課藍圖。如果上週在別台電腦寫，請點上方「從雲端拿回進度」！';
+          }
+          document.getElementById('l1PromptBox').textContent = formatL1Prompt(l1);
+          document.getElementById('debugPromptBox').textContent = buildDebugPrompt(st.data);
+          document.getElementById('upgradePromptBox').textContent = buildUpgradePrompt(st.data);
+        },
+        onInit: api => {
+          document.getElementById('copyL1Btn').addEventListener('click', () => {
+            api.copyText(formatL1Prompt(api.getOtherLesson('L01')), '📋 已複製第 1 課藍圖！快按 Ctrl+V 貼給 AI！');
+          });
+          document.getElementById('copyDebugBtn').addEventListener('click', () => {
+            api.copyText(buildDebugPrompt(api.getState().data), '🔧 已複製除錯指令！快貼給 AI 修改吧！');
+          });
+          document.getElementById('copyUpgradeBtn').addEventListener('click', () => {
+            api.copyText(buildUpgradePrompt(api.getState().data), '✨ 已複製升級指令！');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

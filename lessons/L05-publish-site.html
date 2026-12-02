@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 5 課：上架個人作品網站｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 5 課（40–80 分鐘）· 第五階段：上架到個人網站，讓作品被看見</div>
+    <h1 class="cute">🌐 上架 <span>個人作品網站</span></h1>
+    <p class="hero-sub">好的遊戲要讓別人「看得懂、玩得到、感受得到」！用 Google Sites 幫自己蓋一間專屬遊戲展示館吧！</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 準備好你的最終版遊戲</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">今天要把你的遊戲「正式發佈上架」！</h2>
+        <p class="card-lead">請先填好上方「我是誰」，若換電腦先點下面拿回前面 4 課寫好的遊戲名稱與操作方式，等一下可以直接複製貼到網站上！</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 從雲端拿回進度</button>
+          <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔</button>
+        </div>
+        <div id="resumeMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div class="carry-box">
+        <div class="carry-head"><span>📦 自動帶入你的遊戲基本資料</span></div>
+        <div id="l1Carry" style="font-size:0.95rem; font-weight:700; color:var(--ink-deep);"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 暖身觀念題 -->
+    <section class="step" data-step="2">
+      <div class="card card-sky">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 2 · 上架前觀念暖身題</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">小陷阱！哪一個網址別人才打得開？</h2>
+        <p class="card-lead">很多同學做完 Google Sites 忘了按「發佈」，把編輯頁網址傳給同學，結果大家全部看到「需要權限」喔！</p>
+
+        <div class="quiz-box" data-quiz="q5_publish">
+          <p class="quiz-q">❓ 在 Google Sites 做好網站後，應該複製哪一個網址交給老師和同學玩？</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="網址裡有 /edit 的是編輯後台，只有你自己能進去改，同學打不開喔！">A. 瀏覽器上方有寫 <code>/edit</code> 的編輯頁面網址。</button>
+            <button type="button" class="quiz-opt" data-ok="true" data-msg="沒錯！先按右上角藍色「發佈」，確認權限設成公開，再點上方「複製已發佈的網站連結」才是大家看得到的網址！">B. 按下「發佈」並設好公開權限後，點「複製已發佈的網站連結（<code>https://sites.google.com/view/...</code>）」。</button>
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="截圖只能看照片，沒辦法讓同學真的動手玩你的遊戲喔！">C. 直接截圖傳圖片就好。</button>
+          </div>
+          <div class="quiz-fb hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★1 寫好網站文案＋預覽宣傳卡 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 準備網站上的介紹與操作說明</span>
+          <span class="starbadge" data-star-badge="copy">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">先把遊戲介紹與玩法寫好，等一下一鍵複製貼上！</h2>
+        <p class="card-lead">先在這裡把文案寫漂亮，下面還會即時幫你預覽成一張超帥的「遊戲展示卡」，寫完按一鍵複製直接貼到 Google Sites！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <label class="field-label" for="f_pubTitle">1. 網站上要顯示的遊戲名稱（不需寫自己的真實姓名，可寫「5 年 3 班 12 號創作」）</label>
+          <input id="f_pubTitle" class="txt-input" type="text" maxlength="50" placeholder="例如：小恐龍逃離火山大冒險" data-k="pubTitle" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_siteIntro">2. 遊戲故事簡介（讓同學看了就想玩！至少 15 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_siteIntro" data-text="快來挑戰我的遊戲！故事發生在＿＿，你要幫助主角＿＿成功過關！">＋ 插入吸引人開頭</button>
+          </div>
+          <textarea id="f_siteIntro" class="txt-area" maxlength="300" placeholder="例如：火山就要爆發了！快幫小恐龍跳過滾石和翼龍，吃下加速果實衝進安全山洞吧！" data-k="siteIntro"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_siteHow">3. 玩家操作方式（寫清楚按哪個鍵、怎樣贏！至少 12 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_siteHow" data-text="按「空白鍵」跳躍（連按兩下二段跳），吃到道具加分，愛心扣完就重來！">＋ 插入操作說明範本</button>
+          </div>
+          <textarea id="f_siteHow" class="txt-area" maxlength="260" placeholder="例如：按左右方向鍵移動、空白鍵跳躍，收集滿 100 分就過關，碰到敵人扣 1 顆愛心！" data-k="siteHow"></textarea>
+        </div>
+
+        <div class="showcase-card">
+          <span class="showcase-tag">即時預覽 · 你的網站展示卡</span>
+          <h3 id="pvTitle" class="showcase-title">（你的遊戲名稱）</h3>
+          <p id="pvIntro" class="showcase-body">填寫上面的遊戲故事簡介，立刻看效果！</p>
+          <div id="pvHow" class="showcase-how">🎮 操作方式：尚未填寫</div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" id="copySiteCopyBtn" class="btn btn-indigo btn-sm">📋 一鍵複製這段介紹與操作說明（貼到 Google Sites 用）</button>
+        </div>
+
+        <ul class="checks" id="ck_copy"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 4: ★2 建立 Google Sites 並放入遊戲 -->
+    <section class="step" data-step="4">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 建立 Google Sites 並嵌入遊戲</span>
+          <span class="starbadge" data-star-badge="build">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">一步一步：蓋出你的個人遊戲網站！</h2>
+        <p class="card-lead">不用害怕！照著下面 5 個大步驟做，每做好一步就回來下面點一顆勾勾確認！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="4">
+        <div class="sec-tag amber">👀 看老師一步一步做：Google Sites 建站 5 步驟</div>
+        <ol class="howlist">
+          <li>點下面按鈕開啟 <strong>Google Sites</strong>，按左上角「＋ 空白網站」。</li>
+          <li>把最上面的大標題改成你的遊戲名稱（例如《小恐龍逃離火山》）。</li>
+          <li>點右邊選單的<strong>「插入 → 文字方塊」</strong>，把剛在 Step 3 複製好的「遊戲介紹＋操作方式」按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上！</li>
+          <li><strong>放上你的遊戲</strong>（二選一）：
+            <br>・方法 A（最推薦）：點右邊「<strong>嵌入 → 嵌入程式碼</strong>」，把 AI 寫好的完整 HTML 程式碼貼進去再按「下一步 → 插入」，並把方框拉大拉高！
+            <br>・方法 B：如果遊戲已有獨立網址（如 EdgeOne／GitHub Pages／Gemini 分享連結），點「按鈕」放上大大的「開始玩遊戲」按鈕！
+          </li>
+          <li>點上方「預覽（電腦＋手機圖示）」測試看看在網站裡能不能順暢玩遊戲！</li>
+        </ol>
+        <div style="margin-top:12px;">
+          <a data-link="googleSites" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">🌐 開啟 Google Sites 開始建站 ↗</a>
+        </div>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="4">
+        <button type="button" class="btn btn-teal opennext" data-open="4">我建好網站並放上遊戲了，來打勾確認 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="4">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你確認：建站步驟清單</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="4">↑ 再看一次 5 步驟</button>
+        </div>
+
+        <div class="field-group">
+          <div class="chips" data-chips="buildChecks" data-multi="true">
+            <button type="button" class="chip" data-val="已建立 Google Sites 並填好標題">✓ 1. 已建立網站並寫好遊戲大標題</button>
+            <button type="button" class="chip" data-val="已放上遊戲簡介與操作說明">✓ 2. 已貼上遊戲簡介與操作說明</button>
+            <button type="button" class="chip" data-val="已成功嵌入遊戲程式碼或放上遊玩連結">✓ 3. 已放上遊戲並拉大好遊玩</button>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_build"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★3 發佈網站並貼上公開連結 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 發佈並貼上公開網址</span>
+          <span class="starbadge" data-star-badge="url">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">按下「發佈」，把你的作品網址交出來！</h2>
+        <p class="card-lead">做完一定要按「發佈」並設公開，貼在下面點「開開看」測試能不能打開！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="5">
+        <div class="sec-tag amber">👀 看老師一步一步做：發佈與設公開 3 步驟</div>
+        <ol class="howlist">
+          <li>按 Google Sites 右上角藍色<strong>「發佈」</strong>按鈕，自訂一個英文網址尾端（例如 <code>g5-dino-01</code>），按下發佈。</li>
+          <li>點右上角「小人＋加號（與他人共用）」圖示，確認「已發佈的網站」權限是<strong>「公開（知道連結的任何人）」</strong>，按完成！</li>
+          <li>點右上角「迴紋針🔗（複製已發佈的網站連結）」，回到這裡按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼進下方網址欄！</li>
+        </ol>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <label class="field-label" for="f_siteUrl">我的個人作品網站公開網址（必須是 https:// 開頭，不可含 /edit）</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input id="f_siteUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://sites.google.com/view/..." data-k="siteUrl" />
+            <a id="testSiteLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-sm hidden">🔗 測試連結：開開看 ↗</a>
+          </div>
+        </div>
+        <ul class="checks" id="ck_url"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 6: ★4 無痕視窗自我測試 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · 無痕視窗最終檢驗</span>
+          <span class="starbadge" data-star-badge="verify">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">假裝自己是同學：用「無痕視窗」測一次！</h2>
+        <p class="card-lead">自己電腦有登入帳號所以一定看得到，要開一個沒登入的「無痕視窗」才算真正測試通過！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="6">
+        <div class="sec-tag amber">👀 看老師一步一步做：開無痕視窗超簡單</div>
+        <ol class="howlist">
+          <li>同時按鍵盤上的 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>，會跳出一個黑色背景的「無痕視窗」。</li>
+          <li>把剛剛你的作品網址貼到無痕視窗最上方的網址列，按 <kbd>Enter</kbd>。</li>
+          <li>確認：<strong>① 不用登入就能看得到網站 ② 圖片沒有破圖 ③ 遊戲真的能按開始玩！</strong></li>
+        </ol>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 無痕視窗檢驗結果（請誠實勾選）</div>
+          <div class="chips" data-chips="verifyChecks" data-multi="true">
+            <button type="button" class="chip" data-val="無痕視窗不用登入就能打開網站">✓ 不用登入就打得開網站</button>
+            <button type="button" class="chip" data-val="遊戲圖片全部正常顯示">✓ 圖片全部看得到</button>
+            <button type="button" class="chip" data-val="可以實際操作遊玩與重來">✓ 遊戲可以正常玩</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f_readyMsg">2. 用一句話邀請全班同學下週來玩你的遊戲！（至少 8 個字）</label>
+          <input id="f_readyMsg" class="txt-input" type="text" maxlength="160" placeholder="例如：歡迎大家來挑戰我的恐龍遊戲，看誰能撐過 60 秒拿滿分！" data-k="readyMsg" />
+        </div>
+        <ul class="checks" id="ck_verify"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 7: 總覽與繳交 -->
+    <section class="step" data-step="7">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 7 · 第 5 課完成檢查與繳交</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">恭喜上架！你有自己的個人遊戲網站了！</h2>
+        <p class="card-lead">繳交第 5 課後，老師的 Google 試算表就會自動收集好全班的遊戲網址，下週第 6 課我們就能開一場超好玩的「班級遊戲試玩發表會」！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 5 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🚀 繳交第 5 課學習單（將網址回報給老師）</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 5 課給老師</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載進度檔 (.json)</button>
+          <a href="L06-share-reflect.html" class="btn btn-indigo">前往第 6 課：遊戲試玩會與上台發表 →</a>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+
+      <div class="card card-help">
+        <div class="sec-tag sky">🆘 第 5 課卡關急救箱</div>
+        <div class="faq-list">
+          <details>
+            <summary>在 Google Sites 裡嵌入遊戲，畫面太矮一直出現捲軸怎麼辦？</summary>
+            <p>點一下嵌入的遊戲方框，把底部的藍色小圓點往下拉長，讓整個遊戲畫面可以完整顯示，再按一次右上角「發佈」更新喔！</p>
+          </details>
+          <details>
+            <summary>修改完網站內容，為什麼同學開舊網址還是看到舊版？</summary>
+            <p>Google Sites 每次修改完，都要再按一次右上角藍色的「<strong>發佈</strong>」按鈕，新修改才會正式公開上線！</p>
+          </details>
+          <details>
+            <summary>無痕視窗打開顯示「404 找不到頁面」或「需要權限」怎麼辦？</summary>
+            <p>回 Google Sites 編輯頁 → 點「與他人共用」→ 把「已發佈的網站」改成「公開」→ 再按一次「發佈」即可解決！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 5 課：上架個人作品網站 · 僅記錄班級座號 · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      const httpsRe = /^https:\/\/[^\s]+$/i;
+
+      window.VCEngine.initLesson({
+        lessonId: 'L05',
+        defaultData: {
+          pubTitle: '',
+          siteIntro: '',
+          siteHow: '',
+          buildChecks: [],
+          siteUrl: '',
+          verifyChecks: [],
+          readyMsg: ''
+        },
+        stars: [
+          { key: 'copy', step: 3, label: '簡介與操作文案', preview: d => d.pubTitle ? `《${d.pubTitle}》— ${d.siteIntro.slice(0, 26)}` : '尚未寫遊戲介紹' },
+          { key: 'build', step: 4, label: '建好個人網站', preview: d => d.buildChecks.length ? `已完成 ${d.buildChecks.length} 項建站步驟` : '尚未確認建站' },
+          { key: 'url', step: 5, label: '發佈公開網址', preview: d => d.siteUrl || '尚未貼上公開網址' },
+          { key: 'verify', step: 6, label: '無痕視窗驗收', preview: d => d.readyMsg || '尚未完成無痕測試' }
+        ],
+        stepDoneCheck: (step, st) => step === 2 && st.quizzes.q5_publish === 1,
+        evaluate: d => ({
+          copy: [
+            { ok: d.pubTitle.trim().length >= 2, text: '填寫網站上要顯示的遊戲名稱' },
+            { ok: d.siteIntro.trim().length >= 15, text: '寫出讓同學想點進來玩的遊戲簡介（至少 15 個字）' },
+            { ok: d.siteHow.trim().length >= 12, text: '寫清楚操作方式與過關方法（至少 12 個字）' }
+          ],
+          build: [
+            { ok: d.buildChecks.length >= 2, text: '完成至少 2 項 Google Sites 建站與放上遊戲步驟' }
+          ],
+          url: [
+            { ok: httpsRe.test(d.siteUrl.trim()), text: '網址以 https:// 開頭' },
+            { ok: httpsRe.test(d.siteUrl.trim()) && !/\/edit(\b|\/|\?|#)/i.test(d.siteUrl.trim()), text: '確認不是編輯後台（網址不含 /edit）' }
+          ],
+          verify: [
+            { ok: d.verifyChecks.length >= 2, text: '完成至少 2 項無痕視窗自我測試確認' },
+            { ok: d.readyMsg.trim().length >= 8, text: '寫一句話邀請同學來玩你的遊戲（至少 8 個字）' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          pubTitle: d.pubTitle,
+          siteUrl: d.siteUrl,
+          readyMsg: d.readyMsg.slice(0, 80)
+        }),
+        onRender: (st, api) => {
+          const l1 = api.getOtherLesson('L01');
+          const el = document.getElementById('l1Carry');
+          if (l1 && l1.data && l1.data.gameTitle) {
+            el.textContent = `遊戲名稱：《${l1.data.gameTitle}》｜操作：${(l1.data.controls || []).join('、') || '自訂'}｜過關：${l1.data.winCond || ''}`;
+            if (!st.data.pubTitle) {
+              document.getElementById('f_pubTitle').placeholder = `建議填入：${l1.data.gameTitle}`;
+            }
+          } else {
+            el.textContent = '還沒看到第 1 課資料，可以直接填寫下面的網站文案，或按上方「從雲端拿回進度」！';
+          }
+
+          const d = st.data;
+          document.getElementById('pvTitle').textContent = d.pubTitle.trim() || (l1 && l1.data && l1.data.gameTitle) || '（你的遊戲名稱）';
+          document.getElementById('pvIntro').textContent = d.siteIntro.trim() || '填寫上面的遊戲故事簡介，立刻看效果！';
+          document.getElementById('pvHow').textContent = '🎮 操作方式：' + (d.siteHow.trim() || '尚未填寫');
+
+          const link = document.getElementById('testSiteLink');
+          if (api.isSafeHttpUrl(d.siteUrl)) {
+            link.setAttribute('href', d.siteUrl.trim());
+            link.classList.remove('hidden');
+          } else {
+            link.classList.add('hidden');
+            link.setAttribute('href', '#');
+          }
+        },
+        onInit: api => {
+          document.getElementById('copySiteCopyBtn').addEventListener('click', () => {
+            const d = api.getState().data;
+            const txt = `【${d.pubTitle || '我的遊戲'}】\n\n📖 遊戲介紹：\n${d.siteIntro || ''}\n\n🎮 操作方式：\n${d.siteHow || ''}`;
+            api.copyText(txt, '📋 已複製網站文案！快去 Google Sites 按 Ctrl+V 貼上！');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

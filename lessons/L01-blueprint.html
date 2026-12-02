@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 1 課：遊戲藍圖小規劃師｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 1 課（40–80 分鐘）· 第一階段：先設計藍圖，不急著寫程式</div>
+    <h1 class="cute">🗺️ 遊戲藍圖 <span>小規劃師</span></h1>
+    <p class="hero-sub">做出好玩的遊戲，第一步不是寫程式，而是把想法「說清楚」！完成 4 顆任務星，就能拿到專屬的《AI 遊戲設計藍圖》。</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 課堂開始與身分確認</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">先填「我是誰」，再看看同學做出的成品！</h2>
+        <p class="card-lead">請先在最上面的「我是誰」填入你的<strong>年級、班級、座號</strong>，並自己想一組好記的 <strong>4 碼數字暗號</strong>（寫在聯絡簿或記在心裡，下節課才拿得回自己的作品喔！）。</p>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div style="background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px;">
+            <div style="font-weight: 900; color: var(--ink-deep); margin-bottom: 6px;">之前寫過一半嗎？</div>
+            <p style="margin: 0 0 10px; font-size: 0.92rem; color: var(--ink-muted);">填好上方年級、班級、座號與 4 碼暗號後，點按鈕把進度拿回來。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 拿回我上次存的進度</button>
+              <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔</button>
+            </div>
+            <div id="resumeMsg" style="margin-top: 8px; font-size: 0.88rem; font-weight: 700;"></div>
+          </div>
+
+          <div style="background: #fff7ed; border: 2px solid #fed7aa; border-radius: 16px; padding: 14px 16px;">
+            <div style="font-weight: 900; color: #9a3412; margin-bottom: 6px;">🎮 暖身試玩（2 分鐘）</div>
+            <p style="margin: 0 0 10px; font-size: 0.92rem; color: #7c2d12;">點下面按鈕玩玩看小學生跟 AI 一起做出來的遊戲！玩的時候觀察：主角是誰？怎麼操作？怎樣算贏？</p>
+            <a data-link="sampleGame" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">試玩小學生作品 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" data-step="2">
+      <div class="card card-sky">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 2 · 暖身觀念題 ＋ 挑選遊戲類型</span>
+          <span id="pickBadge" class="starbadge">尚未選類型</span>
+        </div>
+        <h2 class="card-title">暖身挑戰：哪一句話 AI 才聽得懂？</h2>
+        <p class="card-lead">AI 很聰明，但它不會猜心。先答對這題小測驗，再挑選你想做的遊戲類型！</p>
+
+        <div class="quiz-box" data-quiz="q1_clear">
+          <p class="quiz-q">❓ 如果你想請 AI 幫你做恐龍遊戲，哪一種說法比較容易成功？</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="「很好玩」太模糊了，AI 不知道主角要做什麼、怎麼操作、怎樣過關喔！">A. 「幫我做一個很好玩的恐龍遊戲，越酷越好！」</button>
+            <button type="button" class="quiz-opt" data-ok="true" data-msg="你講清楚了主角、場景、障礙、道具與過關條件，AI 馬上就知道怎麼設計！">B. 「主角是小恐龍，要在火山爆發前逃出森林，按空白鍵跳過岩石、吃紅色果實加速，跑到山洞就過關。」</button>
+            <button type="button" class="quiz-opt" data-ok="false" data-msg="只說「有怪物」還不夠，必須說明碰到怪物會扣血還是失敗重來。">C. 「我要恐龍和怪物，按鍵盤可以玩。」</button>
+          </div>
+          <div class="quiz-fb hidden"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">🕹️ 選一個你最想挑戰的遊戲類型（點卡片即可選擇）</div>
+        <div id="genreGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★1 主角設定 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 設計主角</span>
+          <span class="starbadge" data-star-badge="hero">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">你的遊戲叫什麼名字？主角是誰？</h2>
+        <p class="card-lead">打字比較慢沒關係！可以先點下面的「主角超能力膠囊」和「句型插入鈕」，再換成自己的創意！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="3">
+        <div class="sec-tag amber">👀 看老師怎麼做：把主角講得有畫面</div>
+        <div class="compare-grid">
+          <div class="cmp-box cmp-bad">
+            <div class="cmp-head">✕ 寫太短</div>
+            <p style="margin:0;">「主角是一隻恐龍。」</p>
+          </div>
+          <div class="cmp-box cmp-good">
+            <div class="cmp-head">✓ 有特色又有能力</div>
+            <p style="margin:0;">「我的主角是一隻<span class="hl">戴著紅色護目鏡的綠色小恐龍</span>，牠跑得很快而且<span class="hl">可以二段跳</span>。」</p>
+          </div>
+        </div>
+        <p id="genreTip" style="margin: 12px 0 0; font-weight: 700; color: #92400e;"></p>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="3">
+        <button type="button" class="btn btn-teal opennext" data-open="3">我看懂了，開始設計我的主角 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="3">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：遊戲名稱與主角</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="3">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_gameTitle">1. 幫遊戲取名字（至少 2 個字）</label>
+          <input id="f_gameTitle" class="txt-input" type="text" maxlength="40" placeholder="例如：小恐龍逃離火山、太空橘貓大冒險" data-k="gameTitle" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">2. 點選主角擁有的超能力或特色（可複選，幫你增加靈感！）</div>
+          <div class="chips" data-chips="heroTraits" data-multi="true">
+            <button type="button" class="chip" data-val="會跳得很高">🦘 會跳得很高</button>
+            <button type="button" class="chip" data-val="跑得飛快">⚡ 跑得飛快</button>
+            <button type="button" class="chip" data-val="可以發射能量球">🔥 可以發射能量球</button>
+            <button type="button" class="chip" data-val="有保護罩不怕撞一次">🛡️ 有保護罩</button>
+            <button type="button" class="chip" data-val="可以短暫飛行">🪽 可以短暫飛行</button>
+            <button type="button" class="chip" data-val="穿著可愛裝備">🎒 穿著酷炫裝備</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_heroDesc">3. 用 1–2 句話介紹你的主角（至少 10 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_heroDesc" data-text="我的主角是一隻＿＿，牠的特色是＿＿。">＋ 插入句型：我的主角是一隻…</button>
+            <button type="button" class="insbtn" data-ins="f_heroDesc" data-text="玩家要扮演一位＿＿，身上帶著＿＿，">＋ 插入句型：玩家要扮演…</button>
+          </div>
+          <textarea id="f_heroDesc" class="txt-area" maxlength="260" placeholder="例如：我的主角是一隻穿著太空衣的橘色貓咪，背著噴射背包可以飛過隕石。" data-k="heroDesc"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_hero"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 4: ★2 場景與任務 -->
+    <section class="step" data-step="4">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 設計場景與故事目標</span>
+          <span class="starbadge" data-star-badge="world">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">故事發生在哪裡？主角要完成什麼任務？</h2>
+        <p class="card-lead">有了場景和目標，遊戲玩起來才會有故事感！先選一個舞台，再寫出主角要忙什麼。</p>
+      </div>
+
+      <div class="card card-demo" data-demo="4">
+        <div class="sec-tag amber">👀 看老師怎麼做：地點 ＋ 任務 ＝ 好故事</div>
+        <ol class="howlist">
+          <li><strong>地點</strong>：在快要爆發的<span class="hl">史前火山森林</span>裡（背景有冒煙的火山和綠色大樹）。</li>
+          <li><strong>任務</strong>：主角要一路向前跑，在時間結束前<span class="hl">安全躲進山洞</span>！</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="4">
+        <button type="button" class="btn btn-teal opennext" data-open="4">我看懂了，設計故事舞台 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="4">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：背景舞台與任務</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="4">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 故事發生在哪裡？（單選，或自己在下面補充）</div>
+          <div class="chips" data-chips="scene" data-multi="false">
+            <button type="button" class="chip" data-val="火山冒煙的史前森林">🌋 火山史前森林</button>
+            <button type="button" class="chip" data-val="星星閃耀的外太空">🌌 外太空</button>
+            <button type="button" class="chip" data-val="神秘的古堡迷宮">🏰 神秘古堡迷宮</button>
+            <button type="button" class="chip" data-val="熱鬧的台灣夜市">🏮 台灣夜市</button>
+            <button type="button" class="chip" data-val="藍藍的海底世界">🐠 海底世界</button>
+            <button type="button" class="chip" data-val="充滿陷阱的雲端天空">☁️ 雲端天空</button>
+            <button type="button" class="chip" data-val="我自訂的特別世界">✨ 自訂場景</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_worldGoal">2. 玩家要在這裡完成什麼任務？（至少 12 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_worldGoal" data-text="故事發生在＿＿，玩家要在時間結束前收集＿＿並到達＿＿。">＋ 插入句型：收集並到達…</button>
+            <button type="button" class="insbtn" data-ins="f_worldGoal" data-text="主角必須躲開所有危險，一路衝到終點救出＿＿！">＋ 插入句型：躲開危險救出…</button>
+          </div>
+          <textarea id="f_worldGoal" class="txt-area" maxlength="300" placeholder="例如：故事發生在火山快爆發的森林裡，玩家要幫小恐龍躲過落石並平安逃進山洞。" data-k="worldGoal"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_world"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★3 操作、障礙與道具 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 操控、障礙與道具</span>
+          <span class="starbadge" data-star-badge="play">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">玩家怎麼操作？會遇到什麼困難與幫忙道具？</h2>
+        <p class="card-lead">別只說「可以跳、有怪物」，要告訴 AI「按哪個鍵、碰到敵人會怎樣、吃到道具會變怎樣」！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="5">
+        <div class="sec-tag amber">👀 看老師怎麼做：把動作講具體</div>
+        <ol class="howlist">
+          <li><strong>怎麼操作</strong>：按 <kbd>空白鍵</kbd> 跳躍，按兩下可以<span class="hl">二段跳</span>；按 <kbd>←</kbd> <kbd>→</kbd> 左右移動。</li>
+          <li><strong>敵人／障礙</strong>：滾動的岩石、俯衝的翼龍，<span class="hl">碰到會扣 1 顆愛心</span>。</li>
+          <li><strong>幫忙道具</strong>：吃到<span class="hl">紅色果實</span>會加 10 分而且加速 3 秒！</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="5">
+        <button type="button" class="btn btn-teal opennext" data-open="5">我看懂了，設定操作與道具 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="5">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：操作按鍵、障礙與道具</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="5">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">1. 玩家怎麼控制主角？（可複選，至少選 1 個）</div>
+          <div class="chips" data-chips="controls" data-multi="true">
+            <button type="button" class="chip" data-val="左右方向鍵移動">⬅️➡️ 左右方向鍵</button>
+            <button type="button" class="chip" data-val="上下左右四方向移動">⬆️⬇️⬅️➡️ 上下左右鍵</button>
+            <button type="button" class="chip" data-val="空白鍵跳躍">⎵ 空白鍵跳躍</button>
+            <button type="button" class="chip" data-val="連按兩下空白鍵可以二段跳">✨ 支援二段跳</button>
+            <button type="button" class="chip" data-val="滑鼠移動或點擊">🖱️ 滑鼠點擊／移動</button>
+            <button type="button" class="chip" data-val="空白鍵發射攻擊">💥 空白鍵發射</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="f_obstacles">2. 有哪些障礙物或敵人？碰到會怎樣？</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_obstacles" data-text="路上有＿＿，如果不小心碰到會扣 1 顆愛心。">＋ 插入句型</button>
+            </div>
+            <textarea id="f_obstacles" class="txt-area" maxlength="250" placeholder="例如：地上有滾動的岩石、天上有翼龍，碰到會扣 1 顆愛心。" data-k="obstacles"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f_powerups">3. 有哪些加分或幫忙的道具？</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_powerups" data-text="吃到＿＿可以加 10 分，吃到＿＿可以加速或補血。">＋ 插入句型</button>
+            </div>
+            <textarea id="f_powerups" class="txt-area" maxlength="250" placeholder="例如：吃到紅色果實可以加速 3 秒，撿到金幣加 10 分。" data-k="powerups"></textarea>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_play"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 6: ★4 勝負規則與藍圖成品 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · 勝負規則與完成藍圖</span>
+          <span class="starbadge" data-star-badge="rules">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">怎樣算「過關」？怎樣算「失敗」？</h2>
+        <p class="card-lead">補完最後兩條規則，網頁就會自動幫你組裝出一份超專業的《AI 遊戲設計藍圖》！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="6">
+        <div class="sec-tag amber">👀 看老師怎麼做：先用「遊戲設計小工具」聊一聊</div>
+        <ol class="howlist">
+          <li>寫完下方的過關與失敗條件後，往下滑就會看到<strong>自動幫你拼好的《遊戲藍圖 Prompt》</strong>。</li>
+          <li>按一下藍紫色的「📋 一鍵複製藍圖」按鈕。</li>
+          <li>如果想讓藍圖更精彩，可以點「🤖 開啟遊戲設計小工具」，貼上去讓 AI 助教幫你檢查有沒有漏掉的地方！</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="6">
+        <button type="button" class="btn btn-teal opennext" data-open="6">我看懂了，寫下勝負規則 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="6">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：勝利與失敗條件</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="6">↑ 再看一次示範</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="f_winCond">1. 怎樣算「過關勝利」？</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_winCond" data-text="撐過 60 秒到達終點就過關">＋ 撐過 60 秒</button>
+              <button type="button" class="insbtn" data-ins="f_winCond" data-text="分數達到 100 分就過關">＋ 滿 100 分</button>
+            </div>
+            <input id="f_winCond" class="txt-input" type="text" maxlength="160" placeholder="例如：收集滿 100 分或撐過 60 秒跑到山洞" data-k="winCond" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f_loseCond">2. 怎樣算「失敗重來」？</label>
+            <div class="ins-bar">
+              <button type="button" class="insbtn" data-ins="f_loseCond" data-text="3 顆愛心全部扣光就失敗重來">＋ 3 顆愛心扣光</button>
+              <button type="button" class="insbtn" data-ins="f_loseCond" data-text="時間歸零前沒完成任務就失敗">＋ 時間歸零</button>
+            </div>
+            <input id="f_loseCond" class="txt-input" type="text" maxlength="160" placeholder="例如：3 顆愛心扣完，或掉下懸崖就失敗重來" data-k="loseCond" />
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_rules"></ul>
+      </div>
+
+      <div class="card card-prompt">
+        <div class="sec-tag indigo">✨ 自動組裝完成：你的《遊戲設計藍圖 Prompt》</div>
+        <p style="margin:0 0 6px; font-size:0.93rem; color:var(--ink-muted);">下週第 2 課會自動把這份藍圖帶過去，不用重打喔！現在也可以先複製，點右邊小工具請 AI 助教幫你檢查看看。</p>
+        <div id="blueprintPrompt" class="prompt-pre"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="copyBpBtn" class="btn btn-indigo btn-sm">📋 一鍵複製遊戲藍圖</button>
+          <a data-link="plannerGem" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">🤖 開啟遊戲設計小工具 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 7: 本課總覽與繳交 -->
+    <section class="step" data-step="7">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 7 · 第 1 課完成檢查與繳交</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">太棒了！檢查第 1 課的 4 顆星星</h2>
+        <p class="card-lead">確認都收集完成後，記得按「繳交第 1 課給老師」，這樣下週第 2 課就能直接把你的遊戲藍圖拿回來寫程式囉！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 1 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🚀 繳交第 1 課學習單</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 1 課給老師</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載進度檔 (.json)</button>
+          <a href="L02-coding-debug.html" class="btn btn-indigo">前往第 2 課：AI 寫程式與除錯 →</a>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+
+      <div class="card card-help">
+        <div class="sec-tag sky">🆘 第 1 課卡關急救箱</div>
+        <div class="faq-list">
+          <details>
+            <summary>我想不到要做什麼遊戲怎麼辦？</summary>
+            <p>先回 Step 2 選「橫向跑酷躲避」或「限時接物大作戰」這兩個最容易上手的類型，再把主角換成你最喜歡的動物或食物（例如：逃跑的珍珠奶茶、接壽司的小狗）就會超有趣！</p>
+          </details>
+          <details>
+            <summary>我打字很慢，寫不完怎麼辦？</summary>
+            <p>盡量多用每頁裡面的「紫色膠囊選項」和「＋插入句型」按鈕，只要把空白「＿＿」換掉就能很快寫完！下課前一定要按黃色「先存檔交一次」喔。</p>
+          </details>
+          <details>
+            <summary>我忘記剛剛設的 4 碼暗號怎麼辦？</summary>
+            <p>如果還在原本這台電腦上，看最上面「4 碼暗號」格子裡面的數字再抄下來！如果真的忘了，舉手請老師在 Google 試算表幫你查或重設。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 1 課：遊戲藍圖小規劃師 · 僅記錄班級座號（不蒐集真實姓名） · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      const GENRES = [
+        { id: 'runner', icon: '🦖', name: '橫向跑酷躲避', diff: '★ 新手最推', desc: '主角一路往前跑，跳過障礙物、吃道具加速衝到終點！', tip: '💡 跑酷靈感：主角為什麼要一直跑？（逃離火山、趕校車、躲開大怪獸？）' },
+        { id: 'catch', icon: '🍡', name: '限時接物大作戰', diff: '★ 最容易做', desc: '左右移動接住天上掉下來的美食或金幣，躲開炸彈！', tip: '💡 接物靈感：接住哪種東西加最多分？接到什麼會扣分或扣時間？' },
+        { id: 'space', icon: '🚀', name: '太空射擊冒險', diff: '★★ 熱門好玩', desc: '開飛船或穿太空衣閃隕石、發射能量球收集星星！', tip: '💡 太空靈感：主角的武器或能量球長什麼樣子？有沒有大魔王？' },
+        { id: 'maze', icon: '🧭', name: '迷宮尋寶解謎', diff: '★★ 腦力挑戰', desc: '在迷宮裡找鑰匙、閃避巡邏怪、打開寶箱逃出出口！', tip: '💡 迷宮靈感：要找幾把鑰匙才能開門？迷宮裡有沒有加速鞋？' },
+        { id: 'platform', icon: '🏰', name: '跳台闖關冒險', diff: '★★★ 進階挑戰', desc: '一關一關跳上高台、踩彈簧、越過斷崖拿到獎盃！', tip: '💡 跳台靈感：有沒有會移動的雲朵平台？掉下去會怎麼辦？' },
+        { id: 'custom', icon: '✨', name: '我的原創玩法', diff: '自由發揮', desc: '想把兩種玩法混在一起，或發明全新遊戲就選這張！', tip: '💡 原創靈感：用一句話講清楚玩家在畫面裡要做什麼動作！' }
+      ];
+
+      function buildPrompt(d) {
+        const g = GENRES.find(x => x.id === d.genre);
+        const traits = (d.heroTraits || []).length ? `（特色：${d.heroTraits.join('、')}）` : '';
+        const ctrls = (d.controls || []).length ? d.controls.join('、') : '（尚未勾選操作方式）';
+        return [
+          '你好！請當我的「遊戲設計師 AI 助教」，幫我用單一 HTML 檔案（HTML + CSS + JavaScript）寫出一款適合小學生在瀏覽器直接玩的網頁小遊戲：',
+          '',
+          `【遊戲名稱】${d.gameTitle || '（尚未命名）'}`,
+          `【遊戲類型】${g ? g.name : '（尚未選擇）'}`,
+          `【主角與特色】${d.heroDesc || '（尚未填寫）'}${traits}`,
+          `【背景場景】${d.scene || '（尚未選擇）'}`,
+          `【故事目標】${d.worldGoal || '（尚未填寫）'}`,
+          `【玩家操作方式】${ctrls}`,
+          `【障礙物或敵人】${d.obstacles || '（尚未填寫）'}`,
+          `【加分或幫忙道具】${d.powerups || '（尚未填寫）'}`,
+          `【過關勝利條件】${d.winCond || '（尚未填寫）'}`,
+          `【失敗重來條件】${d.loseCond || '（尚未填寫）'}`,
+          '',
+          '請幫我做到：',
+          '1. 畫面可愛清楚、文字用繁體中文，有「開始遊戲」按鈕、計分板、愛心生命值，以及過關／失敗重來按鈕。',
+          '2. 遊戲一開始就能用圖形或 Emoji 直接玩，並在程式碼最上面幫我預留「主角圖片網址」與「道具圖片網址」的變數，方便我之後換成自己畫的圖片！'
+        ].join('\n');
+      }
+
+      function renderGenreCards(state, api) {
+        const grid = document.getElementById('genreGrid');
+        grid.textContent = '';
+        GENRES.forEach(g => {
+          const on = state.data.genre === g.id;
+          const card = document.createElement('div');
+          card.className = 'pickcard' + (on ? ' on' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+
+          const top = document.createElement('div');
+          top.className = 'pick-top';
+          const ico = document.createElement('div');
+          ico.className = 'pick-ico';
+          ico.textContent = g.icon;
+          const tw = document.createElement('div');
+          const h3 = document.createElement('h3');
+          h3.className = 'pick-name';
+          h3.textContent = g.name;
+          const p = document.createElement('p');
+          p.className = 'pick-desc';
+          p.textContent = g.desc;
+          tw.append(h3, p);
+          top.append(ico, tw);
+
+          const meta = document.createElement('div');
+          meta.className = 'pick-meta';
+          const diff = document.createElement('span');
+          diff.className = 'diff-tag';
+          diff.textContent = g.diff;
+          const btn = document.createElement('span');
+          btn.className = 'pick-btn';
+          btn.textContent = on ? '✓ 我選這種' : '選這一種';
+          meta.append(diff, btn);
+
+          card.append(top, meta);
+          const pick = () => {
+            api.setField('genre', g.id);
+            api.showToast(`已選擇遊戲類型：${g.name}`);
+          };
+          card.addEventListener('click', pick);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+          });
+          grid.appendChild(card);
+        });
+
+        const cur = GENRES.find(x => x.id === state.data.genre);
+        const badge = document.getElementById('pickBadge');
+        badge.textContent = cur ? `✓ 已選：${cur.name}` : '尚未選類型';
+        badge.classList.toggle('got', Boolean(cur));
+        document.getElementById('genreTip').textContent = cur
+          ? cur.tip
+          : '💡 小提醒：先回 Step 2 選一個遊戲類型，這裡就會出現專屬靈感喔！';
+      }
+
+      const engine = window.VCEngine.initLesson({
+        lessonId: 'L01',
+        defaultData: {
+          genre: '',
+          gameTitle: '',
+          heroTraits: [],
+          heroDesc: '',
+          scene: '',
+          worldGoal: '',
+          controls: [],
+          obstacles: '',
+          powerups: '',
+          winCond: '',
+          loseCond: ''
+        },
+        stars: [
+          { key: 'hero', step: 3, label: '主角設定', preview: d => d.gameTitle ? `《${d.gameTitle}》— ${d.heroDesc.slice(0, 30)}` : '尚未寫遊戲名字與主角' },
+          { key: 'world', step: 4, label: '場景與目標', preview: d => d.scene ? `${d.scene}：${d.worldGoal.slice(0, 28)}` : '尚未選擇場景與目標' },
+          { key: 'play', step: 5, label: '操控與道具', preview: d => d.controls.length ? `操控：${d.controls.join('、')}` : '尚未設定操控與道具' },
+          { key: 'rules', step: 6, label: '勝負與藍圖', preview: d => d.winCond ? `過關：${d.winCond}` : '尚未寫過關與失敗條件' }
+        ],
+        stepDoneCheck: (step, st) => step === 2 && Boolean(st.data.genre) && st.quizzes.q1_clear === 1,
+        evaluate: d => ({
+          hero: [
+            { ok: d.gameTitle.trim().length >= 2, text: '幫遊戲取好名字（至少 2 個字）' },
+            { ok: d.heroDesc.trim().length >= 10, text: '具體介紹主角與特色（至少 10 個字）' }
+          ],
+          world: [
+            { ok: Boolean(d.scene), text: '選擇一個故事發生的場景' },
+            { ok: d.worldGoal.trim().length >= 12, text: '寫清楚主角要完成的任務（至少 12 個字）' }
+          ],
+          play: [
+            { ok: d.controls.length >= 1, text: '至少勾選 1 種玩家操作方式' },
+            { ok: d.obstacles.trim().length >= 5, text: '寫出至少 1 種障礙物或敵人' },
+            { ok: d.powerups.trim().length >= 4, text: '寫出至少 1 種加分或幫忙的道具' }
+          ],
+          rules: [
+            { ok: d.winCond.trim().length >= 5, text: '寫清楚「過關勝利」條件' },
+            { ok: d.loseCond.trim().length >= 5, text: '寫清楚「失敗重來」條件' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          gameTitle: d.gameTitle,
+          genre: d.genre,
+          hero: d.heroDesc.slice(0, 80),
+          winCond: d.winCond.slice(0, 80)
+        }),
+        onRender: (st, api) => {
+          renderGenreCards(st, api);
+          document.getElementById('blueprintPrompt').textContent = buildPrompt(st.data);
+        },
+        onInit: api => {
+          document.getElementById('copyBpBtn').addEventListener('click', () => {
+            api.copyText(buildPrompt(api.getState().data), '📋 已複製遊戲藍圖！快貼給 AI 助教吧！');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

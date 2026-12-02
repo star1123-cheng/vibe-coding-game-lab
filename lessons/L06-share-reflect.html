@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 6 課：遊戲試玩會與上台發表｜小學生也能 Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">第 6 課（40–80 分鐘）· 第六階段：分享與討論，讓同儕互學發生</div>
+    <h1 class="cute">🎤 遊戲試玩會與 <span>上台發表</span></h1>
+    <p class="hero-sub">不是每個人都要成為工程師，但你已經學會把想法說清楚、一步一步把作品做出來！今天來互玩遊戲、分享創作故事吧！</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存模式</div>
+  </header>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 1 · 匯集你前面 5 堂課的所有紀錄</span>
+          <span class="starbadge">預計時間：5 分鐘</span>
+        </div>
+        <h2 class="card-title">準備開張！把第 1～5 課的成果一次帶過來</h2>
+        <p class="card-lead">請先填好上方「我是誰」，再按「從雲端拿回全部進度」，網頁會自動把前面 5 堂課的成果全部集合起來，幫你生成上台小抄與創作證書！</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button type="button" id="loadCloudBtn" class="btn btn-indigo btn-sm">☁️ 一次拿回第 1～6 課全部進度</button>
+          <button type="button" data-import-json class="btn btn-ghost btn-sm">📂 讀取備份檔</button>
+        </div>
+        <div id="resumeMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div class="carry-box">
+        <div class="carry-head"><span>🏆 你的 1～5 課創作里程碑總覽</span></div>
+        <div id="allCarry" style="font-size:0.94rem; font-weight:700; color:var(--ink-deep); line-height:1.8;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">★ 本課 4 顆任務星地圖</div>
+        <div id="starGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ★1 創作歷程回顧 -->
+    <section class="step" data-step="2">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 1 顆星／共 4 顆 · 整理我的創作故事</span>
+          <span class="starbadge" data-star-badge="story">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">回頭看看這幾週：你怎麼從零做出一款遊戲？</h2>
+        <p class="card-lead">寫下這三題，等一下按按鈕就會自動變成你的「大字發表小抄」，上台一點也不緊張！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="2">
+        <div class="sec-tag amber">👀 看老師怎麼說：好聽的創作分享 3 要素</div>
+        <ol class="howlist">
+          <li><strong>原本 vs. 後來改了什麼</strong>：原本我只想做恐龍一直跑，後來加上了會飛的翼龍和加速果實，變得更刺激！</li>
+          <li><strong>最難的地方怎麼解決</strong>：一開始去背圖片放不進去，我重新確認雲端直連網址，再跟 AI 講清楚就成功了！</li>
+          <li><strong>最有成就感的地方</strong>：看到自己設計的小恐龍真的會跳、會加分，而且同學玩完還想再玩一次！</li>
+        </ol>
+      </div>
+
+      <div class="opennext-wrap" data-openwrap="2">
+        <button type="button" class="btn btn-teal opennext" data-open="2">我看懂了，開始寫我的創作故事 →</button>
+      </div>
+
+      <div class="card card-fill hidden" data-fill="2">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你寫：創作歷程 3 問</div>
+          <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="2">↑ 再看一次示範</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_change">1. 我原本想做什麼？後來又多了什麼修改或升級？（至少 10 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_change" data-text="我原本只想做＿＿，後來跟 AI 討論後，我又加上了＿＿！">＋ 插入句型</button>
+          </div>
+          <textarea id="f_change" class="txt-area" maxlength="280" placeholder="例如：原本只想做簡單的接星星遊戲，後來我又加上了炸彈、愛心生命和過關音效！" data-k="change"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_hard">2. 哪一個地方最困難？你是怎麼跟 AI 說明或解決的？（至少 12 個字）</label>
+          <div class="ins-bar">
+            <button type="button" class="insbtn" data-ins="f_hard" data-text="我覺得最難的是＿＿，後來我＿＿，最後就成功解決了！">＋ 插入句型</button>
+          </div>
+          <textarea id="f_hard" class="txt-area" maxlength="300" placeholder="例如：我覺得最難的是主角跳不過去岩石，後來我跟 AI 說把跳躍調高 30%，改了兩次終於成功！" data-k="hard"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_proud">3. 整個過程中，哪一個地方讓你最有成就感？（至少 10 個字）</label>
+          <textarea id="f_proud" class="txt-area" maxlength="260" placeholder="例如：把我自己在 Canva 去背好的橘色太空貓放進遊戲裡動起來的那一刻！" data-k="proud"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_story"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 3: ★2 同儕互玩與友善建議 -->
+    <section class="step" data-step="3">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 班級遊戲試玩會</span>
+          <span class="starbadge" data-star-badge="peer">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">去玩 2 位同學的遊戲，送出稱讚與友善建議！</h2>
+        <p class="card-lead">每個人用一樣的 AI 工具，卻能長出完全不同的精彩遊戲！提醒：這裡只寫「<strong>同學座號或遊戲名稱</strong>」，不用寫真實姓名喔！</p>
+      </div>
+
+      <div class="card card-demo" data-demo="3">
+        <div class="sec-tag amber">👀 好回饋三明治法：先稱讚優點 ＋ 再給具體小建議</div>
+        <p style="margin:0; font-weight:700; color:#78350f;">例如：「我玩了 <span class="hl">8 號同學的《太空橘貓》</span>，我覺得<span class="hl">角色畫得超可愛、音效很熱鬧</span>！如果<span class="hl">一開始隕石速度再慢一點點</span>，新手會更容易上手喔！」</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="f_peer1Id">1. 第 1 位同學（座號或遊戲名稱）</label>
+            <input id="f_peer1Id" class="txt-input" type="text" maxlength="40" placeholder="例如：8 號《太空橘貓》" data-k="peer1Id" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="f_peer1Fb">我給第 1 位同學的稱讚與建議（至少 10 字）</label>
+            <textarea id="f_peer1Fb" class="txt-area" maxlength="240" placeholder="稱讚他的優點，再給一個具體小建議！" data-k="peer1Fb"></textarea>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="field-group">
+            <label class="field-label" for="f_peer2Id">2. 第 2 位同學（座號或遊戲名稱）</label>
+            <input id="f_peer2Id" class="txt-input" type="text" maxlength="40" placeholder="例如：15 號《夜市接章魚燒》" data-k="peer2Id" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="f_peer2Fb">我給第 2 位同學的稱讚與建議（至少 10 字）</label>
+            <textarea id="f_peer2Fb" class="txt-area" maxlength="240" placeholder="稱讚他的優點，再給一個具體小建議！" data-k="peer2Fb"></textarea>
+          </div>
+        </div>
+
+        <ul class="checks" id="ck_peer"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 4: ★3 上台大字小抄與發表練習 -->
+    <section class="step" data-step="4">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 3 顆星／共 4 顆 · 上台發表不緊張！</span>
+          <span class="starbadge" data-star-badge="present">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">打開你的「上台發表大字小抄」，練習講一次！</h2>
+        <p class="card-lead">點下面藍紫色按鈕，網頁已經幫你把 6 堂課寫好的重點變成 4 張超大字卡，上台照著講 30 秒就超有架勢！</p>
+      </div>
+
+      <div class="card card-prompt" style="text-align:center;">
+        <button type="button" id="openCueBtn" class="btn btn-indigo opennext">🎤 打開我的全螢幕「上台大字小抄」</button>
+        <p style="margin:10px 0 0; font-size:0.93rem; color:var(--ink-muted); font-weight:700;">提示：練習時看著大字念一次，上台時聲音宏亮、眼睛看著同學就滿分！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">發表進度勾選</div>
+          <div class="chips" data-chips="presentChecks" data-multi="true">
+            <button type="button" class="chip" data-val="我已經打開並看過我的大字小抄">✓ 我打開看過我的大字小抄了</button>
+            <button type="button" class="chip" data-val="我已練習或上台介紹我的遊戲">✓ 我已練習／上台分享我的遊戲！</button>
+          </div>
+        </div>
+        <ul class="checks" id="ck_present"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: ★4 AI 時代創作者自評 -->
+    <section class="step" data-step="5">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">第 4 顆星／共 4 顆 · 我的 AI 協作學習心得</span>
+          <span class="starbadge" data-star-badge="growth">☆ 尚未集星</span>
+        </div>
+        <h2 class="card-title">這 6 堂課，你學到最棒的超能力是什麼？</h2>
+        <p class="card-lead">AI 不是幫我們跳過學習，而是讓我們更懂得「把想法說清楚、看見問題並解決問題」！</p>
+      </div>
+
+      <div class="card card-fill">
+        <div class="field-group">
+          <div class="field-label">1. 你覺得自己在這次課程中進步最多的是？（可複選）</div>
+          <div class="chips" data-chips="skillsGained" data-multi="true">
+            <button type="button" class="chip" data-val="能把模糊的想法說得更具體">🗣️ 把想法說得更具體</button>
+            <button type="button" class="chip" data-val="遇到 Bug 不怕失敗，會找問題改掉">🔧 遇到 Bug 會除錯</button>
+            <button type="button" class="chip" data-val="學會寫詳細的美術描述和去背">🎨 寫美術咒語與去背</button>
+            <button type="button" class="chip" data-val="學會整理英文檔名與公開網址">☁️ 整理檔案與管理網址</button>
+            <button type="button" class="chip" data-val="敢把作品上架並分享給同學玩">🌟 上架網站與大方分享</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="f_futureIdea">2. 如果以後還能用 Vibe Coding 做新作品，你最想做什麼？（至少 8 個字）</label>
+          <textarea id="f_futureIdea" class="txt-area" maxlength="250" placeholder="例如：我想做一個能幫班上練習英文單字的雙人對戰小遊戲！" data-k="futureIdea"></textarea>
+        </div>
+
+        <ul class="checks" id="ck_growth"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 6: 結業總覽、列印完整報告與繳交 -->
+    <section class="step" data-step="6">
+      <div class="card card-goal">
+        <div class="goal-head">
+          <span class="step-kicker">STEP 6 · 恭喜完成全部 6 堂課！</span>
+          <span id="finalStarBadge" class="starbadge">★ 0／4</span>
+        </div>
+        <h2 class="card-title">🎉 恭喜畢業！你正式成為「小小 Vibe Coding 遊戲創作者」！</h2>
+        <p class="card-lead">按下面的按鈕可以繳交第 6 課，還可以一鍵列印或另存 PDF，帶走專屬於你的《六週遊戲創作歷程報告》！</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-tag indigo">📋 第 6 課任務星清單</div>
+        <div id="summaryList"></div>
+      </div>
+
+      <div class="card card-fill">
+        <div class="sec-tag teal">🏆 最終繳交與列印創作歷程報告</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="submitBtn" class="btn btn-coral">🚀 繳交第 6 課給老師</button>
+          <button type="button" id="printAllBtn" class="btn btn-indigo">🖨️ 列印／另存 PDF《6 課完整創作報告》</button>
+          <button type="button" data-export-json class="btn btn-ghost">💾 下載完整備份檔 (.json)</button>
+        </div>
+        <p id="submitStat" style="margin:12px 0 0; font-weight:800; font-size:0.96rem;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    小學生也能 Vibe Coding · 第 6 課：遊戲試玩會與上台發表 · 僅記錄班級座號 · 教師預覽請加 <code>#admin</code>
+  </footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script>
+    (function () {
+      function gatherAll(api) {
+        return {
+          p: api.getProfile(),
+          l1: (api.getOtherLesson('L01') || {}).data || {},
+          l2: (api.getOtherLesson('L02') || {}).data || {},
+          l3: (api.getOtherLesson('L03') || {}).data || {},
+          l4: (api.getOtherLesson('L04') || {}).data || {},
+          l5: (api.getOtherLesson('L05') || {}).data || {},
+          l6: api.getState().data || {}
+        };
+      }
+
+      function buildPrintAll(api) {
+        const { p, l1, l2, l3, l4, l5, l6 } = gatherAll(api);
+        const pr = document.getElementById('printReport');
+        pr.textContent = '';
+
+        const h1 = document.createElement('h1');
+        h1.className = 'pr-title';
+        h1.textContent = '小學生也能 Vibe Coding｜六週遊戲創作歷程報告';
+
+        const meta = document.createElement('div');
+        meta.className = 'pr-meta';
+        const idStr = window.VCEngine.idKeyOf(p) ? window.VCEngine.idReadable(p) : '（未填座號）';
+        meta.textContent = `創作者：${idStr} ｜ 遊戲作品：《${l5.pubTitle || l1.gameTitle || '未命名遊戲'}》 ｜ 個人網站：${l5.siteUrl || '尚未填寫'}`;
+        pr.append(h1, meta);
+
+        const secs = [
+          {
+            h: '第 1 課｜遊戲藍圖設計',
+            lines: [
+              `主角與特色：${l1.heroDesc || '（未填寫）'}`,
+              `場景與目標：${l1.scene || ''} ${l1.worldGoal || '（未填寫）'}`,
+              `操作方式：${(l1.controls || []).join('、') || '（未填寫）'}`,
+              `過關與失敗：過關＝${l1.winCond || '（未填）'} ／ 失敗＝${l1.loseCond || '（未填）'}`
+            ]
+          },
+          {
+            h: '第 2 課｜AI 寫程式與實戰除錯',
+            lines: [
+              `發現的問題：${l2.bugWhat || '（未填寫）'}`,
+              `給 AI 的修改指令：${l2.bugFix || '（未填寫）'}`,
+              `升級成果：${l2.v2Note || '（未填寫）'}`
+            ]
+          },
+          {
+            h: '第 3–4 課｜美術素材與雲端整合',
+            lines: [
+              `主角外觀描述：${l3.heroLook || '（未填寫）'}`,
+              `英文檔案命名：${l4.fileHero || '（未填）'}、${l4.fileItem || '（未填）'}`,
+              `雲端圖片網址：${l4.heroUrl || '（未填寫）'}`
+            ]
+          },
+          {
+            h: '第 5–6 課｜網站上架、反思與同儕互學',
+            lines: [
+              `作品網站簡介：${l5.siteIntro || '（未填寫）'}`,
+              `創作修改歷程：${l6.change || '（未填寫）'}`,
+              `最難與解決方法：${l6.hard || '（未填寫）'}`,
+              `最有成就感的事：${l6.proud || '（未填寫）'}`,
+              `同儕試玩回饋：${l6.peer1Id || ''} ${l6.peer1Fb || ''} ／ ${l6.peer2Id || ''} ${l6.peer2Fb || ''}`,
+              `未來想做的作品：${l6.futureIdea || '（未填寫）'}`
+            ]
+          }
+        ];
+
+        secs.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'pr-sec';
+          const h3 = document.createElement('h3');
+          h3.textContent = s.h;
+          div.appendChild(h3);
+          s.lines.forEach(line => {
+            const pEl = document.createElement('p');
+            pEl.textContent = line;
+            div.appendChild(pEl);
+          });
+          pr.appendChild(div);
+        });
+      }
+
+      window.VCEngine.initLesson({
+        lessonId: 'L06',
+        defaultData: {
+          change: '',
+          hard: '',
+          proud: '',
+          peer1Id: '',
+          peer1Fb: '',
+          peer2Id: '',
+          peer2Fb: '',
+          presentChecks: [],
+          skillsGained: [],
+          futureIdea: ''
+        },
+        stars: [
+          { key: 'story', step: 2, label: '創作故事', preview: d => d.proud ? d.proud.slice(0, 34) : '尚未填寫創作回顧' },
+          { key: 'peer', step: 3, label: '同儕試玩回饋', preview: d => d.peer1Id ? `試玩了 ${d.peer1Id}、${d.peer2Id || ''}` : '尚未記錄試玩同學作品' },
+          { key: 'present', step: 4, label: '上台發表小抄', preview: d => d.presentChecks.length ? '已準備好大字小抄！' : '尚未開啟發表小抄' },
+          { key: 'growth', step: 5, label: 'AI 協作反思', preview: d => d.futureIdea ? d.futureIdea.slice(0, 34) : '尚未寫下未來創作點子' }
+        ],
+        evaluate: d => ({
+          story: [
+            { ok: d.change.trim().length >= 10, text: '寫下原本想做與後來的修改（至少 10 個字）' },
+            { ok: d.hard.trim().length >= 12, text: '分享最困難的地方與解決方法（至少 12 個字）' },
+            { ok: d.proud.trim().length >= 10, text: '分享最有成就感的地方（至少 10 個字）' }
+          ],
+          peer: [
+            { ok: d.peer1Id.trim().length >= 1 && d.peer1Fb.trim().length >= 10, text: '完成第 1 位同學的試玩回饋（至少 10 個字）' },
+            { ok: d.peer2Id.trim().length >= 1 && d.peer2Fb.trim().length >= 10, text: '完成第 2 位同學的試玩回饋（至少 10 個字）' }
+          ],
+          present: [
+            { ok: d.presentChecks.length >= 1, text: '打開上台大字小抄並完成發表準備' }
+          ],
+          growth: [
+            { ok: d.skillsGained.length >= 1, text: '勾選至少 1 個這 6 堂課進步最多的能力' },
+            { ok: d.futureIdea.trim().length >= 8, text: '寫下未來還想用 Vibe Coding 做什麼作品（至少 8 個字）' }
+          ]
+        }),
+        buildCloudSummary: d => ({
+          proud: d.proud.slice(0, 80),
+          peers: `${d.peer1Id}／${d.peer2Id}`,
+          skills: (d.skillsGained || []).join('、'),
+          futureIdea: d.futureIdea.slice(0, 80)
+        }),
+        onRender: (st, api) => {
+          const { l1, l2, l3, l4, l5 } = gatherAll(api);
+          const el = document.getElementById('allCarry');
+          const lines = [
+            `🗺️ 第 1 課藍圖：${l1.gameTitle ? `《${l1.gameTitle}》` : '（尚未同步）'}`,
+            `🛠️ 第 2 課除錯：${l2.bugWhat ? l2.bugWhat.slice(0, 36) : '（尚未同步）'}`,
+            `🎨 第 3 課美術：${l3.canvaCount || l3.heroLook || '（尚未同步）'}`,
+            `☁️ 第 4 課整合：${l4.fileHero ? `${l4.fileHero}（已命名）` : '（尚未同步）'}`,
+            `🌐 第 5 課網站：${l5.siteUrl || '（尚未同步）'}`
+          ];
+          el.textContent = lines.join('\n');
+          el.style.whiteSpace = 'pre-line';
+        },
+        onInit: api => {
+          document.getElementById('openCueBtn').addEventListener('click', () => {
+            const { l1, l2, l5, l6 } = gatherAll(api);
+            api.openCueModal('🎤 我的 30 秒上台發表大字小抄', [
+              {
+                title: '1. 大家好！我要介紹我的遊戲',
+                text: `我做的遊戲叫做《${l5.pubTitle || l1.gameTitle || '（還沒取名）'}》！${l5.siteIntro || l1.heroDesc || '（請回前面補充介紹）'}`
+              },
+              {
+                title: '2. 後來我幫遊戲做了這些升級',
+                text: l6.change || l2.v2Note || '（請先填寫 Step 2 第 1 題）'
+              },
+              {
+                title: '3. 我遇到最難的問題與怎麼解決',
+                text: l6.hard || l2.bugWhat || '（請先填寫 Step 2 第 2 題）'
+              },
+              {
+                title: '4. 我最有成就感的地方，歡迎大家來玩！',
+                text: `${l6.proud || '（請先填寫 Step 2 第 3 題）'} ${l5.readyMsg || ''}`
+              }
+            ]);
+            const cur = api.getState().data.presentChecks || [];
+            if (!cur.includes('我已經打開並看過我的大字小抄')) {
+              api.setField('presentChecks', [...cur, '我已經打開並看過我的大字小抄']);
+            }
+          });
+
+          document.getElementById('printAllBtn').addEventListener('click', () => {
+            buildPrintAll(api);
+            window.print();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
