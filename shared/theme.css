@@ -931,7 +931,7 @@ main {
 footer {
   max-width: 940px;
   margin: 0 auto 36px;
-  padding: 16px;
+  padding: 16px 16px 56px;
   text-align: center;
   color: var(--ink-muted);
   font-size: 0.86rem;
@@ -964,7 +964,7 @@ footer {
 #printReport { display: none; }
 @media print {
   body { background: #fff !important; }
-  .topbar, .hero, main, footer, .modal-backdrop, #toast, #starPop, .admin-banner { display: none !important; }
+  .topbar, .hero, main, footer, .modal-backdrop, #toast, #starPop, .admin-banner, .cw-watermark { display: none !important; }
   #printReport { display: block !important; padding: 10mm; color: #111; }
   .pr-title { font-size: 19pt; font-weight: 900; margin: 0 0 6px; color: #152c4b; }
   .pr-meta { font-size: 11pt; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #152c4b; }
