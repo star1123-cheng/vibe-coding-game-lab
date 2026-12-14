@@ -113,11 +113,23 @@
     const idRow = document.createElement('div');
     idRow.className = 'id-row';
 
+    const navLeft = document.createElement('div');
+    navLeft.style.cssText = 'display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;';
+
     const back = document.createElement('a');
     back.className = 'home-back';
     back.href = '../index.html';
     back.textContent = '🏠 課程目錄';
-    idRow.appendChild(back);
+
+    const gHelp = document.createElement('button');
+    gHelp.type = 'button';
+    gHelp.className = 'home-back';
+    gHelp.id = 'googleLoginHelpBtn';
+    gHelp.style.cssText = 'background:#f0f9ff; border-color:#7dd3fc; color:#0369a1;';
+    gHelp.textContent = '🔑 Google 登入教學';
+
+    navLeft.append(back, gHelp);
+    idRow.appendChild(navLeft);
 
     const idBox = document.createElement('div');
     idBox.id = 'idBox';
@@ -921,6 +933,7 @@
           showToast('無法自動複製，請選取文字後按 Ctrl + C 複製！');
         }
       },
+      openGoogleLoginModal: () => showGoogleLoginGuide(),
       openCueModal: (titleText, sections) => {
         const box = $('#modalBox');
         box.className = 'modal-box cue-card';
@@ -1060,6 +1073,10 @@
       window.location.reload();
     });
 
+    const gHelpBtn = $('#googleLoginHelpBtn');
+    if (gHelpBtn) gHelpBtn.addEventListener('click', showGoogleLoginGuide);
+    $$('[data-open-google-guide]').forEach(b => b.addEventListener('click', showGoogleLoginGuide));
+
     // 連線狀態顯示
     const syncBadge = $('#syncBadge');
     if (syncBadge) {
@@ -1088,6 +1105,115 @@
     return api;
   }
 
+  /* ========================================================================
+   * 共用彈窗：教學生登入 Google 教育雲端帳號（臺南市 OpenID 4 步驟）
+   * ======================================================================== */
+  function showGoogleLoginGuide() {
+    let backdrop = $('#modalBackdrop');
+    let box = $('#modalBox');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'modalBackdrop';
+      backdrop.className = 'modal-backdrop hidden';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      box = document.createElement('div');
+      box.id = 'modalBox';
+      box.className = 'modal-box';
+      backdrop.appendChild(box);
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    }
+
+    box.className = 'modal-box cue-card';
+    box.style.borderColor = '#0284c7';
+    box.textContent = '';
+
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;';
+    const h3 = document.createElement('h3');
+    h3.style.cssText = 'margin:0; font-size:1.38rem; color:#0369a1; font-weight:900;';
+    h3.textContent = '🔑 怎麼登入 Google 教育帳號？（臺南市 OpenID）';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btn btn-ghost btn-sm';
+    closeBtn.textContent = '關閉';
+    closeBtn.addEventListener('click', () => backdrop.classList.add('hidden'));
+    head.append(h3, closeBtn);
+    box.appendChild(head);
+
+    const lead = document.createElement('p');
+    lead.style.cssText = 'margin:0 0 12px; font-size:0.95rem; color:#475569; font-weight:600;';
+    lead.textContent = '要進 Google Classroom、Gemini AI、Google 雲端硬碟或 Google Sites，都可以照下面 4 步驟登入：';
+    box.appendChild(lead);
+
+    const steps = [
+      {
+        title: '步驟 1｜開啟 Google 服務',
+        text: '前往 Gmail、Google 雲端硬碟或 Google Classroom 等服務（也可直接連到「教育體系身分認證服務」入口），點右上角「登入」。'
+      },
+      {
+        title: '步驟 2｜輸入教育雲帳號',
+        text: '輸入你的教育雲帳號（例如「帳號.tn@go.edu.tw」或學校規定的 @go.edu.tw 格式），確認沒有打錯字再按「下一步」。'
+      },
+      {
+        title: '步驟 3｜導向 OpenID 驗證（選臺南市！）',
+        text: '畫面會自動跳轉到「教育體系身分認證服務」，請點選「使用縣市帳號登入」，再選擇「臺南市」。'
+      },
+      {
+        title: '步驟 4｜輸入帳密與完成驗證',
+        text: '輸入你的 OpenID 帳號與密碼完成驗證；若是第一次使用，依畫面提示點選啟用帳號或接受條款就登入成功囉！'
+      },
+      {
+        title: '步驟 5｜加入本課程 Google Classroom 班級',
+        text: `登入成功後，點下方綠色「🚀 直接加入 Google Classroom 班級」按鈕並按「加入課程」即可！若畫面要求輸入課程代碼，請輸入「${(window.VC_CONFIG && window.VC_CONFIG.LINKS && window.VC_CONFIG.LINKS.classroomCode) || 'dm5tdv3p'}」。`
+      }
+    ];
+
+    steps.forEach(s => {
+      const item = document.createElement('div');
+      item.className = 'cue-item';
+      item.style.borderColor = '#bae6fd';
+      const h4 = document.createElement('h4');
+      h4.style.color = '#0369a1';
+      h4.textContent = s.title;
+      const p = document.createElement('p');
+      p.style.cssText = 'margin:0; font-size:1rem; font-weight:700; color:#1e293b; line-height:1.65;';
+      p.textContent = s.text;
+      item.append(h4, p);
+      box.appendChild(item);
+    });
+
+    const tip = document.createElement('div');
+    tip.style.cssText = 'background:#fffbeb; border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-size:0.92rem; font-weight:700; color:#92400e; margin-bottom:14px;';
+    tip.textContent = '💡 小提醒：最常見的失敗原因是忘了加上「.tn@go.edu.tw」，或跳轉後沒有點選「使用縣市帳號登入 → 臺南市」喔！';
+    box.appendChild(tip);
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex; flex-wrap:wrap; gap:10px;';
+    const joinUrl = (window.VC_CONFIG && window.VC_CONFIG.LINKS && window.VC_CONFIG.LINKS.classroomJoin) || 'https://classroom.google.com/';
+    const links = [
+      { label: '🚀 直接加入 Google Classroom 班級 ↗', url: joinUrl, cls: 'btn btn-teal btn-sm' },
+      { label: '📚 開啟 Google Classroom ↗', url: 'https://classroom.google.com/', cls: 'btn btn-indigo btn-sm' },
+      { label: '📁 開啟 Google 雲端硬碟 ↗', url: 'https://drive.google.com/', cls: 'btn btn-ghost btn-sm' },
+      { label: '✉️ 開啟 Gmail ↗', url: 'https://mail.google.com/', cls: 'btn btn-ghost btn-sm' }
+    ];
+    links.forEach(lk => {
+      const a = document.createElement('a');
+      a.className = lk.cls;
+      a.href = lk.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = lk.label;
+      actions.appendChild(a);
+    });
+    box.appendChild(actions);
+
+    backdrop.classList.remove('hidden');
+  }
+
   window.VCEngine = {
     initLesson,
     loadProfile,
@@ -1095,6 +1221,7 @@
     loadLessonRaw,
     idKeyOf,
     idReadable,
-    cleanDigits
+    cleanDigits,
+    showGoogleLoginGuide
   };
 })();

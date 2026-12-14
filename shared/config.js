@@ -21,6 +21,9 @@ window.VC_CONFIG = {
 
   // 4. 課堂使用到的外部工具與 AI 助教（Gem）連結，老師可隨時替換為自己建立的公開 Gem
   LINKS: {
+    googleClassroom: 'https://classroom.google.com/',
+    classroomJoin: 'https://classroom.google.com/c/OTAzMzkwNzU2NTk2?cjc=dm5tdv3p',
+    classroomCode: 'dm5tdv3p',
     sampleGame: 'https://foreign-yellow-sqoneapo.edgeone.app/',
     plannerGem: 'https://gemini.google.com/share/9eb4cf830621',
     designerGem: 'https://gemini.google.com/',

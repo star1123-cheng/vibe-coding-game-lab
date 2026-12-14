@@ -14,11 +14,11 @@
       border: 3px solid #d6d0c0;
       box-shadow: 0 5px 0 #dcd5c5;
       border-radius: 22px;
-      padding: 20px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       text-decoration: none;
       color: inherit;
       transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
@@ -87,6 +87,15 @@
       padding-top: 10px;
       border-top: 1.5px dashed #e2ddd0;
     }
+    .intro-split {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .intro-split { grid-template-columns: 1fr; }
+    }
     .lesson-stat {
       font-size: 0.88rem;
       font-weight: 800;
@@ -118,6 +127,7 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="googleGuideBtn" class="btn btn-ghost btn-sm" style="border-color:#7dd3fc; color:#0369a1; background:#f0f9ff;">🔑 Google 登入教學</button>
           <button type="button" id="syncAllBtn" class="btn btn-indigo btn-sm">☁️ 同步我上次的雲端進度</button>
         </div>
       </div>
@@ -132,21 +142,51 @@
   </header>
 
   <main>
-    <div class="card card-goal">
-      <div class="grid-2">
-        <div>
-          <div class="sec-tag indigo" style="margin-bottom:6px;">🧭 怎麼使用這套課程？</div>
-          <p style="margin:0; font-size:0.96rem; color:var(--ink-muted);">
-            1. 先在最上面填好<strong>年級、班級、座號</strong>與自己想的 <strong>4 碼暗號</strong>。<br>
-            2. 照著老師今天上課的進度，點下方對應的「第 1 課～第 6 課」進入。<br>
-            3. 下課前點「先存檔交一次」或「繳交」，下週換電腦也能把全部紀錄帶過來！
+    <!-- 1. 課前第一步：登入 Google 教育帳號 ＋ 加入 Classroom -->
+    <div class="card card-sky">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+        <div class="sec-tag sky" style="margin:0;">🔑 第一步：登入 Google 教育帳號（臺南市 OpenID 4 步驟）</div>
+        <span style="font-size:0.9rem; color:var(--ink-muted); font-weight:700;">進 Google Classroom、Gemini、Canva、Google Sites 都要先登入喔！</span>
+      </div>
+      <ol class="howlist-grid">
+        <li><strong>開啟 Google 服務</strong><br>前往 <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:800;">Google Classroom</a>、<a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:800;">Google 雲端硬碟</a> 或 Gmail（也可直接連到「教育體系身分認證服務」入口）。</li>
+        <li><strong>輸入教育帳號</strong><br>輸入你的教育雲帳號（例如 <span class="hl mono">帳號.tn@go.edu.tw</span> 或學校規定的 <span class="hl mono">@go.edu.tw</span> 格式），再按「下一步」。</li>
+        <li><strong>導向 OpenID 驗證</strong><br>畫面會跳轉到「教育體系身分認證服務」，點選<strong>「使用縣市帳號登入」</strong>並選擇<strong>「臺南市」</strong>。</li>
+        <li><strong>輸入帳密與完成</strong><br>輸入你的 OpenID 帳號與密碼完成驗證；若是第一次使用，依畫面提示啟用帳號或接受條款即可！</li>
+      </ol>
+
+      <!-- 加入本課程 Google Classroom 班級引導區 -->
+      <div style="margin-top: 20px; padding: 18px 20px; background: #ecfdf5; border: 2.5px solid #6ee7b7; border-radius: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+        <div style="flex: 1 1 360px;">
+          <div style="font-weight: 900; font-size: 1.1rem; color: #0f766e; margin-bottom: 4px;">📚 第二步：登入完成後，加入我們的 Google Classroom 班級！</div>
+          <p style="margin: 0; font-size: 0.95rem; color: #115e59; line-height: 1.65;">
+            點右邊綠色按鈕後按下<strong>「加入課程」</strong>就成功了！如果畫面要你輸入課程代碼，請填入：
+            <span id="classCodeBadge" class="hl mono" style="font-size: 1.05rem; letter-spacing: 0.05em;">dm5tdv3p</span>
           </p>
-          <p id="syncMsg" style="margin:8px 0 0; font-size:0.9rem; font-weight:800;"></p>
         </div>
-        <div style="background:#fff7ed; border:2px solid #fed7aa; border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a id="classroomJoinLink" href="https://classroom.google.com/c/OTAzMzkwNzU2NTk2?cjc=dm5tdv3p" target="_blank" rel="noopener noreferrer" class="btn btn-teal">🚀 直接加入 Google Classroom ↗</a>
+          <button type="button" id="copyClassCodeBtn" class="btn btn-ghost">📋 複製課程代碼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 學習單使用方式 ＋ 試玩成品 -->
+    <div class="card card-goal">
+      <div class="intro-split">
+        <div>
+          <div class="sec-tag indigo" style="margin-bottom:8px;">🧭 怎麼使用這套六堂課學習單？</div>
+          <p style="margin:0; font-size:0.98rem; color:var(--ink-muted); line-height: 1.85;">
+            <strong>①</strong> 在最上面填好「年級、班級、座號」與自己想的「4 碼暗號」（6 堂課都會自動記住）。<br>
+            <strong>②</strong> 跟著老師今天上課進度，點下方對應的「第 1 課～第 6 課」開始創作。<br>
+            <strong>③</strong> 下課前按「先存檔交一次」或「繳交」，下週換電腦也能把紀錄全部拿回來！
+          </p>
+          <p id="syncMsg" style="margin:10px 0 0; font-size:0.92rem; font-weight:800;"></p>
+        </div>
+        <div style="background:#fff7ed; border:2px solid #fed7aa; border-radius:18px; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
           <div>
-            <div style="font-weight:900; color:#9a3412; margin-bottom:4px;">🎮 先看看小學生做出來的成品！</div>
-            <p style="margin:0; font-size:0.92rem; color:#7c2d12;">不知道最後能做出什麼遊戲？點這裡試玩小學生跟 AI 合作完成的作品！</p>
+            <div style="font-weight:900; color:#9a3412; font-size:1.05rem; margin-bottom:4px;">🎮 先玩看看小學生做出來的成品！</div>
+            <p style="margin:0; font-size:0.93rem; color:#7c2d12;">不知道最後能做出什麼遊戲？點這裡試玩小學生跟 AI 合作完成的作品！</p>
           </div>
           <div>
             <a id="sampleLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">試玩小學生遊戲成品 ↗</a>
@@ -155,7 +195,8 @@
       </div>
     </div>
 
-    <div id="lessonGrid" class="grid-2"></div>
+    <!-- 3. 六堂課課程地圖 -->
+    <div id="lessonGrid" class="grid-3"></div>
   </main>
 
   <footer>
@@ -329,6 +370,24 @@
         } catch (err) {
           msgEl.style.color = 'var(--rose)';
           msgEl.textContent = '連線失敗，請稍後再試！';
+        }
+      });
+
+      document.getElementById('googleGuideBtn').addEventListener('click', () => {
+        eng.showGoogleLoginGuide();
+      });
+
+      if (cfg.LINKS.classroomJoin) {
+        document.getElementById('classroomJoinLink').setAttribute('href', cfg.LINKS.classroomJoin);
+      }
+      const classCode = cfg.LINKS.classroomCode || 'dm5tdv3p';
+      document.getElementById('classCodeBadge').textContent = classCode;
+      document.getElementById('copyClassCodeBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(classCode);
+          showToast(`📋 已複製課程代碼：${classCode}`);
+        } catch (e) {
+          showToast(`課程代碼為：${classCode}`);
         }
       });
 
