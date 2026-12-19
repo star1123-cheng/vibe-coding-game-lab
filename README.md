@@ -77,3 +77,11 @@ GAS_URL: 'https://script.google.com/macros/s/您的部署ID/exec',
 1. 部署至 GitHub Pages 前，請先執行 `git status` 確認僅提交本專案前端檔案（切勿上傳 `.env`、`.clasprc.json` 或任何個人憑證檔）。
 2. 全系統落實國小個資最小化原則，**僅使用「年級、班級、座號」**，不蒐集學生真實姓名與身分證字號。
 3. **資料生命週期管理**：學期結束或完成評量後，建議將 Google 試算表匯出離線封存，並清除雲端試算表上的學生作答紀錄。
+
+---
+
+## 五、 課程完整擴充規劃紀錄
+
+* **課前導引（第 0 課，80 分鐘）**：[L00-intro-lesson-plan.md](L00-intro-lesson-plan.md) — 透過簡報、影片、平板自主探索與學習單，建立「好玩、值得玩、玩得久」三原力。
+* **Google Classroom 整合教案包**：[classroom-pack.md](classroom-pack.md) — 含學校 Google 帳號登入教學與規定、第 1～6 課訊息串公告、成果作業說明與評量規準。
+* **第二輪自主實戰專題（備忘）**：[capstone-newyear-math.md](capstone-newyear-math.md) — 完成第一輪完整帶領操作後，由學生自行設計並製作「**新年融合數學**」跨領域遊戲。

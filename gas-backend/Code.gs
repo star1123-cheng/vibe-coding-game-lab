@@ -23,6 +23,7 @@ function onOpen() {
     .createMenu('🎮 Vibe Coding 課堂管理')
     .addItem('1. 初始化 7 張課程工作表', 'setupSheets')
     .addItem('2. 設定／修改班級通關密語（選配）', 'promptSetPasscode')
+    .addItem('3. 修復既有「學生代號」日期格式問題', 'repairStudentKeyFormats')
     .addToUi();
 }
 
@@ -43,6 +44,7 @@ function setupSheets() {
       '遊戲名稱', '個人網站網址', '最後更新時間'
     ]);
     overview.setFrozenRows(1);
+    overview.getRange('A:A').setNumberFormat('@');
   }
 
   VALID_LESSONS.forEach(function (lid) {
@@ -56,8 +58,45 @@ function setupSheets() {
         '狀態', '集星數', '重點摘要(JSON)', '完整作答(JSON)', '更新時間'
       ]);
       sh.setFrozenRows(1);
+      sh.getRange('A:A').setNumberFormat('@');
+      sh.getRange('F:F').setNumberFormat('@');
     }
   });
+}
+
+/**
+ * 修復既有工作表中 A 欄被試算表自動轉成日期（如 2006-2-20）的學生代號（不刪除任何列）
+ */
+function repairStudentKeyFormats() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const names = [OVERVIEW_SHEET].concat(VALID_LESSONS);
+  let fixedCount = 0;
+
+  names.forEach(function (name) {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    sh.getRange('A:A').setNumberFormat('@');
+    if (name !== OVERVIEW_SHEET) {
+      sh.getRange('F:F').setNumberFormat('@');
+    }
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) return;
+    const rows = sh.getRange(2, 1, lastRow - 1, 4).getValues();
+    for (let i = 0; i < rows.length; i++) {
+      const g = parseInt(rows[i][1], 10);
+      const c = parseInt(rows[i][2], 10);
+      const s = parseInt(rows[i][3], 10);
+      if (!isNaN(g) && !isNaN(c) && !isNaN(s)) {
+        const expected = g + '-' + c + '-' + s;
+        if (rows[i][0] instanceof Date || String(rows[i][0]).trim() !== expected) {
+          sh.getRange(i + 2, 1).setNumberFormat('@').setValue(expected);
+          fixedCount++;
+        }
+      }
+    }
+  });
+
+  SpreadsheetApp.getUi().alert('已完成學生代號格式檢查，共修復 ' + fixedCount + ' 格。');
 }
 
 /**
@@ -128,13 +167,33 @@ function validateIdentity(studentKey, grade, cls, seat, pin) {
 function findRowByKey(sheet, key) {
   const lastRow = sheet.getLastRow();
   if (lastRow < 2) return -1;
-  const colA = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-  for (let i = 0; i < colA.length; i++) {
-    if (String(colA[i][0]) === String(key)) {
+  const target = String(key).trim();
+  const rows = sheet.getRange(2, 1, lastRow - 1, 4).getValues();
+  // 由下往上掃描：若有舊資料重複列，一律取最新一筆
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const cellA = rows[i][0];
+    if (!(cellA instanceof Date) && String(cellA).trim() === target) {
+      return i + 2;
+    }
+    // 向下相容：舊資料 A 欄被試算表自動轉成 Date（如 2006-2-20）時，改以 B(年級)-C(班級)-D(座號) 比對
+    const g = parseInt(rows[i][1], 10);
+    const c = parseInt(rows[i][2], 10);
+    const s = parseInt(rows[i][3], 10);
+    if (!isNaN(g) && !isNaN(c) && !isNaN(s) && (g + '-' + c + '-' + s) === target) {
       return i + 2;
     }
   }
   return -1;
+}
+
+/**
+ * 寫入指定列前先將指定欄位設為純文字（@），防止 Google 試算表將 "6-2-20" 或 "4/4" 自動轉成日期
+ */
+function writeRowWithTextCols(sheet, rowIndex, rowVals, textCols) {
+  (textCols || []).forEach(function (col) {
+    sheet.getRange(rowIndex, col).setNumberFormat('@');
+  });
+  sheet.getRange(rowIndex, 1, 1, rowVals.length).setValues([rowVals]);
 }
 
 function nowTaipeiString() {
@@ -249,11 +308,11 @@ function doPost(e) {
     const pinHash = hashPin(studentKey, String(data.pin));
     let ovRow = findRowByKey(overview, studentKey);
     if (ovRow === -1) {
-      overview.appendRow([
+      ovRow = overview.getLastRow() + 1;
+      writeRowWithTextCols(overview, ovRow, [
         studentKey, Number(data.grade), Number(data.cls), Number(data.seat), pinHash,
         '', '', '', '', '', '', '', '', nowStr
-      ]);
-      ovRow = overview.getLastRow();
+      ], [1, 5, 14]);
     } else {
       const existingHash = String(overview.getRange(ovRow, 5).getValue() || '').trim();
       if (existingHash && existingHash !== pinHash) {
@@ -262,8 +321,10 @@ function doPost(e) {
           error: '這組年級、班級、座號已經設定過另一組 4 碼暗號！請輸入原本的暗號，或請老師協助重設。'
         });
       }
+      // 順手把舊資料可能被轉成日期的 A 欄修回純文字
+      overview.getRange(ovRow, 1).setNumberFormat('@').setValue(studentKey);
       if (!existingHash) {
-        overview.getRange(ovRow, 5).setValue(pinHash);
+        overview.getRange(ovRow, 5).setNumberFormat('@').setValue(pinHash);
       }
     }
 
@@ -273,15 +334,12 @@ function doPost(e) {
       modeLabel, starText, summaryStr, payloadStr, nowStr
     ];
     const lRow = findRowByKey(lessonSheet, studentKey);
-    if (lRow === -1) {
-      lessonSheet.appendRow(lessonRowVals);
-    } else {
-      lessonSheet.getRange(lRow, 1, 1, lessonRowVals.length).setValues([lessonRowVals]);
-    }
+    const targetLRow = lRow === -1 ? (lessonSheet.getLastRow() + 1) : lRow;
+    writeRowWithTextCols(lessonSheet, targetLRow, lessonRowVals, [1, 6, 9]);
 
     // 3. 同步更新總進度總覽欄位（L01=第6欄 ... L06=第11欄）
     const lessonCol = 6 + VALID_LESSONS.indexOf(lessonId);
-    overview.getRange(ovRow, lessonCol).setValue(modeLabel + ' ★' + starText);
+    overview.getRange(ovRow, lessonCol).setNumberFormat('@').setValue(modeLabel + ' ★' + starText);
     if (data.summary && data.summary.gameTitle) {
       overview.getRange(ovRow, 12).setValue(String(data.summary.gameTitle).slice(0, 60));
     }
@@ -291,7 +349,7 @@ function doPost(e) {
     if (data.summary && data.summary.siteUrl && /^https:\/\/[^\s]+$/i.test(String(data.summary.siteUrl))) {
       overview.getRange(ovRow, 13).setValue(String(data.summary.siteUrl).slice(0, 300));
     }
-    overview.getRange(ovRow, 14).setValue(nowStr);
+    overview.getRange(ovRow, 14).setNumberFormat('@').setValue(nowStr);
 
     return jsonResponse({ ok: true, updatedAt: nowStr, stars: stars });
   } catch (err) {

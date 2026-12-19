@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 0 課前導簡報｜小小遊戲評鑑師：好玩、值得玩、玩得久</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf7f0;
+      --dot: #dfd8c8;
+      --ink: #1e293b;
+      --deep: #152c4b;
+      --muted: #52637a;
+      --coral: #ff5e3a;
+      --coral-dark: #d9411e;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --teal: #0f766e;
+      --teal-bright: #10b981;
+      --teal-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: var(--ink);
+      background: #152c4b;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+    }
+
+    /* 頂部進度條 */
+    .prog-line {
+      height: 6px;
+      background: #e2ddd0;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--coral), var(--amber), var(--teal-bright));
+      transition: width 0.3s ease;
+    }
+
+    /* 投影片主舞台 */
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(26px, 3.4vh, 44px) clamp(32px, 4vw, 64px) clamp(22px, 2.8vh, 36px);
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+      animation: slideIn 0.28s ease-out;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      border: 2px solid #a5b4fc;
+      color: var(--indigo);
+      font-weight: 900;
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      margin-bottom: 14px;
+    }
+
+    h1.hero-title {
+      margin: 0 0 12px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: clamp(3rem, 5.8vw, 5rem);
+      font-weight: 900;
+      color: var(--deep);
+      line-height: 1.14;
+    }
+    h1.hero-title span { color: var(--coral); }
+
+    h2.slide-title {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+      font-weight: 900;
+      color: var(--deep);
+      line-height: 1.22;
+    }
+    h2.slide-title span { color: var(--coral); }
+
+    .lead {
+      font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 24px;
+      line-height: 1.55;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; flex: 1; align-items: stretch; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; flex: 1; align-items: stretch; min-height: 0; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; flex: initial; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 26px;
+      border: 3px solid #d6d0c0;
+      box-shadow: 0 6px 0 #dcd5c5;
+      padding: clamp(24px, 3vh, 38px) clamp(26px, 2.5vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card.top-align { justify-content: flex-start; }
+    .card.amber { background: var(--amber-soft); border-color: #fcd34d; box-shadow: 0 6px 0 #fde68a; }
+    .card.teal { background: var(--teal-soft); border-color: #6ee7b7; box-shadow: 0 6px 0 #a7f3d0; }
+    .card.indigo { background: var(--indigo-soft); border-color: #a5b4fc; box-shadow: 0 6px 0 #c7d2fe; }
+    .card.rose { background: var(--rose-soft); border-color: #fda4af; box-shadow: 0 6px 0 #fecdd3; }
+    .card.sky { background: var(--sky-soft); border-color: #7dd3fc; box-shadow: 0 6px 0 #bae6fd; }
+    .card.dark { background: var(--deep); color: #fff; border-color: #0f172a; box-shadow: 0 6px 0 #0f172a; }
+
+    .big-ico { font-size: clamp(3rem, 4.8vw, 4.2rem); line-height: 1; margin-bottom: 14px; }
+    .card h3 { margin: 0 0 14px; font-size: clamp(1.45rem, 2.15vw, 1.95rem); font-weight: 900; color: var(--deep); }
+    .card.dark h3 { color: #fde68a; }
+    .card p, .card li { font-size: clamp(1.15rem, 1.55vw, 1.45rem); line-height: 1.65; font-weight: 600; }
+
+    .hl {
+      background: #fef08a;
+      color: #713f12;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-coral { background: var(--coral); color: #fff; border-color: var(--coral-dark); box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-teal { background: var(--teal-bright); color: #fff; border-color: var(--teal); box-shadow: 0 4px 0 var(--teal); }
+    .btn-indigo { background: var(--indigo); color: #fff; border-color: #312e81; box-shadow: 0 4px 0 #312e81; }
+    .btn-amber { background: #fbbf24; color: #451a03; border-color: #d97706; box-shadow: 0 4px 0 #d97706; }
+    .btn-ghost { background: #fff; color: var(--deep); border-color: #cbd5e1; box-shadow: 0 3px 0 #cbd5e1; }
+
+    /* 互動元素：AI 對話模擬、計時器、元素牆 */
+    .chat-bubble {
+      padding: 16px 20px;
+      border-radius: 18px;
+      font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .bubble-stu { background: #eef2ff; border: 2px solid #818cf8; color: var(--deep); }
+    .bubble-ai { background: #fff; border: 2px solid #cbd5e1; color: var(--ink); }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      font-weight: 700;
+      color: var(--deep);
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin: 8px 0 14px;
+    }
+    .timer-display.done { color: var(--rose); animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    .wall-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-height: 120px;
+      align-content: flex-start;
+    }
+    .wall-chip {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wall-chip button {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .wall-chip button:hover { color: var(--rose); }
+
+    .wall-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .wall-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    /* 底部控制列 */
+    .controls {
+      height: 58px;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 2px solid #e5dfd1;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--deep);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: #f1f5f9; border-color: var(--indigo); }
+    .ctrl-btn.primary { background: var(--coral); color: #fff; border-color: var(--coral-dark); }
+    .page-num {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--deep);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* 演講者備忘抽屜 */
+    .notes-bar {
+      background: #1e293b;
+      color: #fde68a;
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.6;
+      border-top: 3px solid var(--amber);
+      display: none;
+      flex-shrink: 0;
+    }
+    .notes-bar.open { display: block; }
+    .notes-bar strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="prog-line"><div id="progFill" class="prog-fill"></div></div>
+
+    <div class="stage" id="stage">
+      <!-- SLIDE 1: 封面 -->
+      <section class="slide active" data-note="破冰 2 分鐘：告訴學生今天資訊課不考試，要邀請大家戴上「遊戲設計師眼鏡」來玩遊戲、找秘密！">
+        <div class="kicker">🎮 第 0 課前導探索（80 分鐘）· 小學生也能 Vibe Coding</div>
+        <h1 class="hero-title">小小遊戲<span>評鑑師</span></h1>
+        <p class="lead">解鎖「⚡好玩、🎯值得玩、🔁玩得久」的 3 個設計秘密</p>
+        <div class="grid-3" style="margin-top: 10px;">
+          <div class="card amber">
+            <div class="big-ico">🎬</div>
+            <h3>看影片抓線索</h3>
+            <p style="margin:0;">拆解神作關卡與特效回饋的魔法</p>
+          </div>
+          <div class="card sky">
+            <div class="big-ico">📱</div>
+            <h3>平板自主試玩</h3>
+            <p style="margin:0;">親自體驗 3 種遊戲並打分數評鑑</p>
+          </div>
+          <div class="card teal">
+            <div class="big-ico">💡</div>
+            <h3>設計師大改版</h3>
+            <p style="margin:0;">提出具體點子，為下週做遊戲暖身！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 破冰互動 AI 對話 -->
+      <section class="slide" data-note="先請 2-3 位學生說自己最喜歡的遊戲和原因（通常會說很好玩）。再點「看看 AI 怎麼回」製造笑果，讓孩子發現「很好玩」太模糊了！">
+        <div class="kicker">STEP 1 · 破冰思考（10 分鐘）</div>
+        <h2 class="slide-title">考考你：這樣跟 AI 說，<span>AI 聽得懂嗎？</span></h2>
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>❌ 模糊的許願</h3>
+            <div class="chat-bubble bubble-stu">🙋 學生：「AI，幫我做一個很好玩、很刺激的遊戲！」</div>
+            <div id="aiBadReply" class="chat-bubble bubble-ai" style="display:none;">
+              🤖 AI 滿頭問號：「呃…主角是恐龍還是貓咪？要按空白鍵還是滑鼠？碰到敵人會扣血還是結束？怎樣才算贏？我猜不出來呀 😵‍💫」
+            </div>
+            <button type="button" class="btn btn-coral" id="showBadBtn">👀 看看 AI 怎麼回</button>
+          </div>
+
+          <div class="card teal">
+            <h3>✅ 戴上「設計師眼鏡」</h3>
+            <div class="chat-bubble bubble-stu">🙋 設計師學生：「主角是綠色小恐龍，按空白鍵二段跳躲開岩石，吃紅色果實加速 3 秒，撐過 60 秒進山洞就過關！」</div>
+            <div id="aiGoodReply" class="chat-bubble bubble-ai" style="display:none;">
+              🤖 AI 眼睛發亮：「太清楚了！主角、按鍵、道具、難度和勝利條件都有，我 30 秒就能幫你做出來！🚀」
+            </div>
+            <button type="button" class="btn btn-teal" id="showGoodBtn">✨ 看看具體說法的效果</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 80 分鐘闖關地圖 -->
+      <section class="slide" data-note="先講清楚兩節課（80 分鐘）的節奏，特別強調「玩遊戲要配學習單紀錄」與蓋平板約定。">
+        <div class="kicker">今天的任務路線圖（80 分鐘）</div>
+        <h2 class="slide-title">成為「小小遊戲評鑑師」的 <span>4 道關卡</span></h2>
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>1️⃣ 看影片找三原力（12 分鐘）</h3>
+            <p style="margin:0;">認識什麼叫做「⚡好玩、🎯值得玩、🔁玩得久」，記在學習單第一關。</p>
+          </div>
+          <div class="card sky">
+            <h3>2️⃣ 平板試玩評鑑 3 款遊戲（28 分鐘）</h3>
+            <p style="margin:0;">每款玩 <strong>6 分鐘</strong>，鐘響蓋平板寫 <strong>2 分鐘</strong>評分表！</p>
+          </div>
+          <div class="card indigo">
+            <h3>3️⃣ 小組討論：設計師急救站（15 分鐘）</h3>
+            <p style="margin:0;">挑 1 款遊戲寫出具體「改版點子」，不准只寫「變好玩一點」！</p>
+          </div>
+          <div class="card teal">
+            <h3>4️⃣ 建立班級「好遊戲元素牆」（15 分鐘）</h3>
+            <p style="margin:0;">大家把發現的秘密貼上大螢幕，當成下週做自己遊戲的超強靈感庫！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 秘密 1 好玩 -->
+      <section class="slide" data-note="可在此頁配合播放『超級瑪利歐 1-1』或『Juice it or lose it』前 1.5 分鐘對比片段，讓孩子直觀感受「即時回饋」有多重要！">
+        <div class="kicker">好遊戲三原力 · 第 1 招</div>
+        <h2 class="slide-title">⚡ 什麼叫做「<span>好玩</span>」？（馬上懂 ＋ 超爽回饋）</h2>
+        <div class="grid-2">
+          <div class="card amber">
+            <div class="big-ico">👆</div>
+            <h3>1. 一打開就知道怎麼玩</h3>
+            <p>不需要看一整頁密密麻麻的文字說明書，按一下方向鍵或空白鍵，主角就乖乖聽話動起來！</p>
+            <p style="margin-bottom:0;"><span class="hl">🎬 影片觀察</span>：瑪利歐 1-1 沒寫半個字，為什麼你自動知道要頂問號磚塊？</p>
+          </div>
+          <div class="card teal">
+            <div class="big-ico">✨</div>
+            <h3>2. 即時回饋（Game Feel）</h3>
+            <p>跳躍時有「啵！」的聲音、吃到金幣會發光跳出「+10」、撞到石頭畫面會震動一下！</p>
+            <p style="margin-bottom:0;"><span class="hl">🎬 對比觀察</span>：規則一模一樣的打磚塊，加了音效和特效後，是不是好玩 10 倍？</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 秘密 2 值得玩 -->
+      <section class="slide" data-note="問學生：如果有一款遊戲站著不動一直按空白鍵就會 100 分，你會想玩嗎？引導孩子說出「要有目標、有挑戰、要動腦做選擇」！">
+        <div class="kicker">好遊戲三原力 · 第 2 招</div>
+        <h2 class="slide-title">🎯 什麼叫做「<span>值得玩</span>」？（有目標 ＋ 要動腦）</h2>
+        <div class="grid-3">
+          <div class="card indigo">
+            <div class="big-ico">🏁</div>
+            <h3>清楚的目標</h3>
+            <p style="margin:0;">玩家一眼就知道自己為了什麼努力（逃離火山、救夥伴、收集 100 分）！</p>
+          </div>
+          <div class="card amber">
+            <div class="big-ico">🧠</div>
+            <h3>需要觀察與選擇</h3>
+            <p style="margin:0;">不能無腦亂按！要決定「現在跳還是等一下？」「先吃加速果實還是躲敵人？」</p>
+          </div>
+          <div class="card rose">
+            <div class="big-ico">⚖️</div>
+            <h3>風險 vs. 獎勵</h3>
+            <p style="margin:0;">越危險的地方藏著越高分的寶物，讓人心跳加速、覺得自己靠實力贏了！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 秘密 3 玩得久 -->
+      <section class="slide" data-note="強調「太簡單會無聊、太難會生氣」，『剛剛好有點難、差一點就破紀錄』才是玩得久的關鍵！">
+        <div class="kicker">好遊戲三原力 · 第 3 招</div>
+        <h2 class="slide-title">🔁 什麼叫做「<span>玩得久</span>」？（想喊：再來一局！）</h2>
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>📈 難度剛剛好（慢慢變刺激）</h3>
+            <ul style="padding-left:22px; margin:0;">
+              <li><strong>太簡單</strong> → 閉著眼睛都能過關，30 秒就膩了 😴</li>
+              <li><strong>太難</strong> → 一秒就死掉，氣到想關掉 😤</li>
+              <li><strong>剛剛好</strong> → 一開始輕鬆上手，分數越高速度越快或出現新敵人！🔥</li>
+            </ul>
+          </div>
+          <div class="card dark">
+            <h3>🏆 讓人「停不下來」的小機關</h3>
+            <ul style="padding-left:22px; margin:0; color:#e2e8f0;">
+              <li><span class="hl">最高分紀錄</span>：差 5 分就打破同學紀錄，好想再試一次！</li>
+              <li><span class="hl">一秒重來按鈕</span>：輸了不會等很久，馬上再戰！</li>
+              <li><span class="hl">驚喜變化</span>：出現稀有道具、新關卡或隱藏大魔王！</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 平板自主探索 ＋ 課堂大計時器 -->
+      <section class="slide" data-note="老師先點『6 分鐘試玩』倒數，時間到喊口令「設計師停手，平板蓋起來！」再切換成『2 分鐘記錄』讓學生寫學習單評鑑表！">
+        <div class="kicker">STEP 3 · 平板自主探索（28 分鐘）</div>
+        <h2 class="slide-title">📱 遊戲評鑑任務：<span>玩 6 分鐘 ＋ 蓋平板寫 2 分鐘</span></h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">🕹️ 3 大探索站（請挑 2～3 款體驗）</h3>
+            <ul style="padding-left:22px; margin:0 0 12px;">
+              <li><strong>探索站 A（反應跑酷）</strong>：Chrome 小恐龍（體驗 1 鍵上手與漸進加速）</li>
+              <li><strong>探索站 B（益智選擇）</strong>：2048 或 Code.org 關卡（體驗動腦與策略）</li>
+              <li><strong>探索站 C（同齡成品）</strong>：<a href="https://foreign-yellow-sqoneapo.edgeone.app/" target="_blank" rel="noopener noreferrer" style="color:var(--coral); font-weight:900;">小學生 Vibe Coding 遊戲成品 ↗</a></li>
+            </ul>
+            <div style="background:#fff1f2; border:2px solid #fda4af; border-radius:12px; padding:10px 14px; font-weight:800; color:#be123c; font-size:0.98rem;">
+              ⚠️ 平板約定：① 音量調至 1–2 格或靜音 ② 鐘聲響立刻「正面蓋平板」寫學習單！
+            </div>
+          </div>
+
+          <div class="card amber" style="text-align:center;">
+            <h3 id="timerLabel">⏱️ 課堂任務倒數計時器</h3>
+            <div id="timerDisplay" class="timer-display">06:00</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+              <button type="button" class="btn btn-coral" id="tStartBtn">▶ 開始計時</button>
+              <button type="button" class="btn btn-ghost" id="tPauseBtn">⏸ 暫停</button>
+              <button type="button" class="btn btn-indigo" id="tPlay6Btn">6 分試玩</button>
+              <button type="button" class="btn btn-teal" id="tWrite2Btn">2 分寫學習單</button>
+            </div>
+            <p id="timerHint" style="margin:0; font-size:0.95rem; color:#92400e;">點按鈕設定「6 分試玩」或「2 分寫學習單」開始倒數！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 小組討論與改版公式 -->
+      <section class="slide" data-note="小組討論 15 分鐘：請學生翻到學習單背面，用具體句型寫出 1 個改版點子。老師巡視時特別攔截只寫『讓它更好玩』的句子，引導改具體！">
+        <div class="kicker">STEP 4 · 設計師急救站（15 分鐘）</div>
+        <h2 class="slide-title">💡 如果你是設計師，<span>要怎麼幫它大改版？</span></h2>
+        <div class="card indigo" style="margin-bottom:18px;">
+          <h3>🗣️ 小組討論 3 問題</h3>
+          <p style="margin:0;">① 哪一款最容易上手（⚡好玩）？　② 哪一款最讓你停不下來（🔁玩得久）？　③ 哪一款玩一下就膩了，為什麼？</p>
+        </div>
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>❌ 這樣寫不及格（太模糊）</h3>
+            <p style="margin:0;">「我覺得這款遊戲太無聊了，我想把它改得好玩一點、漂亮一點。」</p>
+          </div>
+          <div class="card teal">
+            <h3>✅ 設計師改版萬用公式</h3>
+            <p style="margin:0;">「我覺得《＿＿》在<span class="hl">後半段速度都沒變</span>有點單調；如果我幫它加上<span class="hl">每 20 秒加速並出現加速道具</span>，玩家就會更想一直破紀錄！」</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: 現場互動班級元素牆 -->
+      <section class="slide" data-note="請 3-4 位學生發表，老師直接把他們說出的好點子打在下面三欄，現場即時長出本班的《好遊戲黃金元素牆》！下課按複製或截圖貼到 Classroom。">
+        <div class="kicker">STEP 5 · 班級發表共創（10 分鐘）</div>
+        <h2 class="slide-title">🧱 我們的《<span>好遊戲黃金元素牆</span>》（現場即時輸入）</h2>
+        <div class="grid-3">
+          <div class="card amber top-align">
+            <h3>⚡ 讓遊戲「好玩」</h3>
+            <ul class="wall-list" id="wall_fun"></ul>
+            <div class="wall-input-row">
+              <input class="wall-input" id="in_fun" type="text" placeholder="輸入學生點子（如：跳躍音效）" />
+              <button type="button" class="btn btn-amber" style="padding:7px 12px;" data-add-wall="fun">＋</button>
+            </div>
+          </div>
+          <div class="card indigo top-align">
+            <h3>🎯 讓遊戲「值得玩」</h3>
+            <ul class="wall-list" id="wall_worth"></ul>
+            <div class="wall-input-row">
+              <input class="wall-input" id="in_worth" type="text" placeholder="輸入學生點子（如：躲敵人吃寶箱）" />
+              <button type="button" class="btn btn-indigo" style="padding:7px 12px;" data-add-wall="worth">＋</button>
+            </div>
+          </div>
+          <div class="card teal top-align">
+            <h3>🔁 讓遊戲「玩得久」</h3>
+            <ul class="wall-list" id="wall_long"></ul>
+            <div class="wall-input-row">
+              <input class="wall-input" id="in_long" type="text" placeholder="輸入學生點子（如：越跑越快）" />
+              <button type="button" class="btn btn-teal" style="padding:7px 12px;" data-add-wall="long">＋</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" id="copyWallBtn">📋 複製全班元素牆文字（貼 Classroom 用）</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: 下週預告 -->
+      <section class="slide" data-note="最後 5 分鐘：表揚今天發現最多秘密的同學，收學習單、歸還平板充電，預告下週第 1 課要正式開啟 Vibe Coding 學習單網站！">
+        <div class="kicker">STEP 6 · 收斂與預告（5 分鐘）</div>
+        <h2 class="slide-title">🚀 下週正式開工：<span>換你當遊戲創作者！</span></h2>
+        <p class="lead">今天你已經學會用設計師的眼睛看遊戲；接下來的 6 堂課，我們要把你的點子一步一步變成真的網頁小遊戲！</p>
+        <div class="grid-3">
+          <div class="card indigo"><h3>第 1–2 課</h3><p style="margin:0;">🗺️ 寫出清楚遊戲藍圖 → 🛠️ 指揮 AI 寫程式並實戰除錯</p></div>
+          <div class="card amber"><h3>第 3–4 課</h3><p style="margin:0;">🎨 AI 畫專屬主角＋Canva 去背 → ☁️ 上傳雲端放進遊戲</p></div>
+          <div class="card teal"><h3>第 5–6 課</h3><p style="margin:0;">🌐 上架個人網站 → 🎤 班級遊戲試玩發表會！</p></div>
+        </div>
+        <div style="margin-top:20px; text-align:center;">
+          <a href="../index.html" class="btn btn-coral">🏠 前往《小學生也能 Vibe Coding》六堂課入口 →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 教師演講者備忘 -->
+    <div id="notesBar" class="notes-bar"></div>
+
+    <!-- 底部控制列 -->
+    <div class="controls">
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="notesToggleBtn">📝 演講備忘 (N)</button>
+        <button type="button" class="ctrl-btn" id="fsBtn">⛶ 全螢幕 (F)</button>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="prevSlideBtn">← 上一頁</button>
+        <span id="pageNum" class="page-num">1 / 10</span>
+        <button type="button" class="ctrl-btn primary" id="nextSlideBtn">下一頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(total - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+        document.getElementById('pageNum').textContent = `${cur + 1} / ${total}`;
+        document.getElementById('progFill').style.width = `${((cur + 1) / total) * 100}%`;
+        const note = slides[cur].getAttribute('data-note') || '';
+        const bar = document.getElementById('notesBar');
+        bar.textContent = '';
+        const st = document.createElement('strong');
+        st.textContent = `【第 ${cur + 1} 頁教師備忘】`;
+        bar.append(st, document.createTextNode(note));
+      }
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => show(cur - 1));
+      document.getElementById('nextSlideBtn').addEventListener('click', () => show(cur + 1));
+      document.getElementById('notesToggleBtn').addEventListener('click', () => {
+        document.getElementById('notesBar').classList.toggle('open');
+      });
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'n' || e.key === 'N') { document.getElementById('notesBar').classList.toggle('open'); }
+        else if (e.key === 'f' || e.key === 'F') { document.getElementById('fsBtn').click(); }
+      });
+
+      // Slide 2 互動對話揭曉
+      document.getElementById('showBadBtn').addEventListener('click', () => {
+        document.getElementById('aiBadReply').style.display = 'block';
+      });
+      document.getElementById('showGoodBtn').addEventListener('click', () => {
+        document.getElementById('aiGoodReply').style.display = 'block';
+      });
+
+      // Slide 7 課堂倒數計時器
+      let remainSec = 360;
+      let timerId = null;
+      const disp = document.getElementById('timerDisplay');
+      const hint = document.getElementById('timerHint');
+      const label = document.getElementById('timerLabel');
+
+      function renderTimer() {
+        const m = String(Math.floor(remainSec / 60)).padStart(2, '0');
+        const s = String(remainSec % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+        disp.classList.toggle('done', remainSec === 0);
+      }
+
+      function beep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [523, 659, 784].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.value = freq;
+            gain.gain.value = 0.15;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.18);
+            osc.stop(ctx.currentTime + i * 0.18 + 0.15);
+          });
+        } catch (e) {}
+      }
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      document.getElementById('tStartBtn').addEventListener('click', () => {
+        if (timerId || remainSec <= 0) return;
+        hint.textContent = '倒數進行中！專心觀察遊戲的設計秘密～';
+        timerId = setInterval(() => {
+          remainSec = Math.max(0, remainSec - 1);
+          renderTimer();
+          if (remainSec === 0) {
+            stopTimer();
+            beep();
+            hint.textContent = '🔔 時間到！設計師停手，請把平板正面蓋起來！';
+          }
+        }, 1000);
+      });
+      document.getElementById('tPauseBtn').addEventListener('click', () => {
+        stopTimer();
+        hint.textContent = '已暫停計時。';
+      });
+      document.getElementById('tPlay6Btn').addEventListener('click', () => {
+        stopTimer();
+        remainSec = 360;
+        label.textContent = '📱 平板試玩倒數（6 分鐘）';
+        hint.textContent = '按「▶ 開始計時」啟動 6 分鐘試玩！';
+        renderTimer();
+      });
+      document.getElementById('tWrite2Btn').addEventListener('click', () => {
+        stopTimer();
+        remainSec = 120;
+        label.textContent = '✏️ 蓋平板寫學習單（2 分鐘）';
+        hint.textContent = '平板蓋起來，快把星星跟設計秘密記在學習單上！';
+        renderTimer();
+      });
+
+      // Slide 9 班級元素牆（Zero-XSS + localStorage）
+      const WALL_KEY = 'vc_l00_element_wall_v1';
+      let wall = {
+        fun: ['操作直覺', '音效與特效'],
+        worth: ['清楚目標', '要動腦閃躲'],
+        long: ['越玩越快', '最高分紀錄']
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(WALL_KEY) || 'null');
+        if (saved && saved.fun && saved.worth && saved.long) wall = saved;
+      } catch (e) {}
+
+      function saveWall() {
+        try { localStorage.setItem(WALL_KEY, JSON.stringify(wall)); } catch (e) {}
+      }
+
+      function renderWall() {
+        ['fun', 'worth', 'long'].forEach(col => {
+          const ul = document.getElementById(`wall_${col}`);
+          ul.textContent = '';
+          wall[col].forEach((txt, idx) => {
+            const li = document.createElement('li');
+            li.className = 'wall-chip';
+            const span = document.createElement('span');
+            span.textContent = txt;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.textContent = '×';
+            del.title = '移除';
+            del.addEventListener('click', () => {
+              wall[col].splice(idx, 1);
+              saveWall();
+              renderWall();
+            });
+            li.append(span, del);
+            ul.appendChild(li);
+          });
+        });
+      }
+
+      function addWallItem(col) {
+        const inp = document.getElementById(`in_${col}`);
+        const val = (inp.value || '').trim();
+        if (!val) return;
+        wall[col].push(val);
+        inp.value = '';
+        saveWall();
+        renderWall();
+      }
+
+      document.querySelectorAll('[data-add-wall]').forEach(btn => {
+        const col = btn.getAttribute('data-add-wall');
+        btn.addEventListener('click', () => addWallItem(col));
+        document.getElementById(`in_${col}`).addEventListener('keydown', e => {
+          if (e.key === 'Enter') addWallItem(col);
+        });
+      });
+
+      document.getElementById('copyWallBtn').addEventListener('click', async () => {
+        const txt = [
+          '🧱 本班《好遊戲黃金元素牆》',
+          `⚡ 好玩（上手與回饋）：${wall.fun.join('、')}`,
+          `🎯 值得玩（目標與動腦）：${wall.worth.join('、')}`,
+          `🔁 玩得久（想再來一局）：${wall.long.join('、')}`
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(txt);
+          alert('已複製全班元素牆文字，可直接貼到 Google Classroom！');
+        } catch (e) {
+          alert(txt);
+        }
+      });
+
+      renderWall();
+      show(0);
+    })();
+  </script>
+</body>
+</html>

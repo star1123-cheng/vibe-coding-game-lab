@@ -95,6 +95,7 @@
     }
     @media (max-width: 860px) {
       .intro-split { grid-template-columns: 1fr; }
+      .account-rules-grid { grid-template-columns: 1fr !important; }
     }
     .lesson-stat {
       font-size: 0.88rem;
@@ -142,25 +143,45 @@
   </header>
 
   <main>
-    <!-- 1. 課前第一步：登入 Google 教育帳號 ＋ 加入 Classroom -->
+    <!-- 1. 課前準備：老師發的 Google 帳號使用規定 ＋ 加入 Classroom -->
     <div class="card card-sky">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
-        <div class="sec-tag sky" style="margin:0;">🔑 第一步：登入 Google 教育帳號（臺南市 OpenID 4 步驟）</div>
-        <span style="font-size:0.9rem; color:var(--ink-muted); font-weight:700;">進 Google Classroom、Gemini、Canva、Google Sites 都要先登入喔！</span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div class="sec-tag sky" style="margin:0;">🔑 課前準備：輸入老師給的 Google 帳號規定</div>
+        <span style="font-size:0.9rem; color:var(--ink-muted); font-weight:700;">忘記登入步驟？隨時點左上角「🔑 Google 登入教學」就能看！</span>
       </div>
-      <ol class="howlist-grid">
-        <li><strong>開啟 Google 服務</strong><br>前往 <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:800;">Google Classroom</a>、<a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:800;">Google 雲端硬碟</a> 或 Gmail（也可直接連到「教育體系身分認證服務」入口）。</li>
-        <li><strong>輸入教育帳號</strong><br>輸入你的教育雲帳號（例如 <span class="hl mono">帳號.tn@go.edu.tw</span> 或學校規定的 <span class="hl mono">@go.edu.tw</span> 格式），再按「下一步」。</li>
-        <li><strong>導向 OpenID 驗證</strong><br>畫面會跳轉到「教育體系身分認證服務」，點選<strong>「使用縣市帳號登入」</strong>並選擇<strong>「臺南市」</strong>。</li>
-        <li><strong>輸入帳密與完成</strong><br>輸入你的 OpenID 帳號與密碼完成驗證；若是第一次使用，依畫面提示啟用帳號或接受條款即可！</li>
-      </ol>
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;" class="account-rules-grid">
+        <div style="background:#fff; border:2px solid #bae6fd; border-radius:14px; padding:13px 16px;">
+          <div style="font-weight:900; color:#0369a1; font-size:0.98rem; margin-bottom:4px;">1️⃣ 輸入老師發的帳號（別漏打 0！）</div>
+          <p style="margin:0; font-size:0.93rem; color:var(--ink); line-height:1.65;">
+            一律使用老師發給你的學校 Google 帳號（若畫面已登入別人帳號，請點<strong>「使用其他帳戶」</strong>）。注意 <span class="hl mono">@</span> 後面別打錯，號碼不可少打 <span class="hl mono">0</span>（要打 <span class="hl mono">zkst05</span>，不是 <span class="hl mono">zkst5</span>）！
+          </p>
+        </div>
+        <div style="background:#fff; border:2px solid #bae6fd; border-radius:14px; padding:13px 16px;">
+          <div style="font-weight:900; color:#0369a1; font-size:0.98rem; margin-bottom:4px;">2️⃣ 密碼保密 ＋ 第一次登入按「我瞭解」</div>
+          <p style="margin:0; font-size:0.93rem; color:var(--ink); line-height:1.65;">
+            輸入老師上課公布的密碼；<strong>密碼只能自己用，不要告訴別人，也不要寫在公開的地方</strong>。第一次登入看到「歡迎使用新帳戶」說明，看完按<strong>「我瞭解」</strong>就成功囉！
+          </p>
+        </div>
+        <div style="background:#fff; border:2px solid #fde68a; border-radius:14px; padding:13px 16px; background-color:#fffbeb;">
+          <div style="font-weight:900; color:#92400e; font-size:0.98rem; margin-bottom:4px;">3️⃣ 共用電腦下課前一定要登出</div>
+          <p style="margin:0; font-size:0.93rem; color:#78350f; line-height:1.65;">
+            使用學校電腦教室的電腦時，下課前記得點右上角頭像 → 按<strong>「登出」</strong>，別人才不會用到你的帳號喔！
+          </p>
+        </div>
+        <div style="background:#fff; border:2px solid #fbcfe8; border-radius:14px; padding:13px 16px; background-color:#fdf2f8;">
+          <div style="font-weight:900; color:#9d174d; font-size:0.98rem; margin-bottom:4px;">4️⃣ Classroom 交作業必附【座號＋姓名】</div>
+          <p style="margin:0; font-size:0.93rem; color:#831843; line-height:1.65;">
+            帳號名稱會顯示成 <span class="hl mono">student 01</span> 這類代號，每次在 Classroom 交作業時，請務必在<strong>「私人留言」</strong>寫上你的<strong>【座號＋姓名】</strong>（只有老師看得到），老師才找得到成績！
+          </p>
+        </div>
+      </div>
 
       <!-- 加入本課程 Google Classroom 班級引導區 -->
-      <div style="margin-top: 20px; padding: 18px 20px; background: #ecfdf5; border: 2.5px solid #6ee7b7; border-radius: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="margin-top: 16px; padding: 16px 20px; background: #ecfdf5; border: 2.5px solid #6ee7b7; border-radius: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
         <div style="flex: 1 1 360px;">
-          <div style="font-weight: 900; font-size: 1.1rem; color: #0f766e; margin-bottom: 4px;">📚 第二步：登入完成後，加入我們的 Google Classroom 班級！</div>
-          <p style="margin: 0; font-size: 0.95rem; color: #115e59; line-height: 1.65;">
-            點右邊綠色按鈕後按下<strong>「加入課程」</strong>就成功了！如果畫面要你輸入課程代碼，請填入：
+          <div style="font-weight: 900; font-size: 1.08rem; color: #0f766e; margin-bottom: 4px;">📚 登入完成後，加入我們的 Google Classroom 班級！</div>
+          <p style="margin: 0; font-size: 0.94rem; color: #115e59; line-height: 1.65;">
+            點右邊綠色按鈕後按下<strong>「加入課程」</strong>就成功了！或在 Classroom 右上角點「＋ 加入課程」，輸入課程代碼：
             <span id="classCodeBadge" class="hl mono" style="font-size: 1.05rem; letter-spacing: 0.05em;">dm5tdv3p</span>
           </p>
         </div>
@@ -301,11 +322,12 @@
         });
         el.addEventListener('change', () => {
           profile = {
-            grade: eng.cleanDigits(document.getElementById('idGrade').value, 2),
-            cls: eng.cleanDigits(document.getElementById('idClass').value, 2),
-            seat: eng.cleanDigits(document.getElementById('idStudent').value, 2),
+            grade: eng.normNumStr(eng.cleanDigits(document.getElementById('idGrade').value, 2)),
+            cls: eng.normNumStr(eng.cleanDigits(document.getElementById('idClass').value, 2)),
+            seat: eng.normNumStr(eng.cleanDigits(document.getElementById('idStudent').value, 2)),
             pin: eng.cleanDigits(document.getElementById('idPin').value, 4),
-            ownerKey: profile.ownerKey
+            ownerKey: profile.ownerKey,
+            passcode: profile.passcode || ''
           };
           const k = eng.idKeyOf(profile);
           if (k && !profile.ownerKey) profile.ownerKey = k;

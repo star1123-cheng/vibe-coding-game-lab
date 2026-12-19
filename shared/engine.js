@@ -14,14 +14,25 @@
     return String(val || '').replace(/\D/g, '').slice(0, maxLen);
   }
 
+  function normNumStr(val) {
+    const d = String(val || '').replace(/\D/g, '');
+    if (!d) return '';
+    const n = parseInt(d, 10);
+    return isNaN(n) ? '' : String(n);
+  }
+
   function isSafeHttpUrl(url) {
     if (!url) return false;
     return /^https?:\/\/[^\s]+$/i.test(String(url).trim());
   }
 
   function idKeyOf(idObj) {
-    if (!idObj || !idObj.grade || !idObj.cls || !idObj.seat) return '';
-    return `${idObj.grade}-${idObj.cls}-${idObj.seat}`;
+    if (!idObj) return '';
+    const g = normNumStr(idObj.grade);
+    const c = normNumStr(idObj.cls);
+    const s = normNumStr(idObj.seat);
+    if (!g || !c || !s) return '';
+    return `${g}-${c}-${s}`;
   }
 
   function idReadable(idObj) {
@@ -626,11 +637,12 @@
     /* ---------- 共用電腦身分防誤蓋 ---------- */
     function handleIdChange() {
       const nextProf = {
-        grade: cleanDigits($('#idGrade').value, 2),
-        cls: cleanDigits($('#idClass').value, 2),
-        seat: cleanDigits($('#idStudent').value, 2),
+        grade: normNumStr(cleanDigits($('#idGrade').value, 2)),
+        cls: normNumStr(cleanDigits($('#idClass').value, 2)),
+        seat: normNumStr(cleanDigits($('#idStudent').value, 2)),
         pin: cleanDigits($('#idPin').value, 4),
-        ownerKey: profile.ownerKey
+        ownerKey: profile.ownerKey,
+        passcode: profile.passcode || ''
       };
       $('#idGrade').value = nextProf.grade;
       $('#idClass').value = nextProf.cls;
@@ -697,9 +709,9 @@
         lessonId: opts.lessonId,
         mode,
         studentKey: idKeyOf(profile),
-        grade: profile.grade,
-        cls: profile.cls,
-        seat: profile.seat,
+        grade: normNumStr(profile.grade),
+        cls: normNumStr(profile.cls),
+        seat: normNumStr(profile.seat),
         pin: profile.pin,
         stars: starCount,
         maxStars: total,
@@ -1106,7 +1118,7 @@
   }
 
   /* ========================================================================
-   * 共用彈窗：教學生登入 Google 教育雲端帳號（臺南市 OpenID 4 步驟）
+   * 共用彈窗：教學生登入老師給的學校 Google 帳號（4 步驟 ＋ 加入 Classroom）
    * ======================================================================== */
   function showGoogleLoginGuide() {
     let backdrop = $('#modalBackdrop');
@@ -1135,7 +1147,7 @@
     head.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;';
     const h3 = document.createElement('h3');
     h3.style.cssText = 'margin:0; font-size:1.38rem; color:#0369a1; font-weight:900;';
-    h3.textContent = '🔑 怎麼登入 Google 教育帳號？（臺南市 OpenID）';
+    h3.textContent = '🔑 怎麼登入老師給的 Google 帳號？（4 步驟）';
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'btn btn-ghost btn-sm';
@@ -1146,29 +1158,29 @@
 
     const lead = document.createElement('p');
     lead.style.cssText = 'margin:0 0 12px; font-size:0.95rem; color:#475569; font-weight:600;';
-    lead.textContent = '要進 Google Classroom、Gemini AI、Google 雲端硬碟或 Google Sites，都可以照下面 4 步驟登入：';
+    lead.textContent = '進 Google Classroom、Gemini 寫遊戲、Canva 去背或 Google Sites，都要先登入老師幫你建立的學校 Google 帳號：';
     box.appendChild(lead);
 
     const steps = [
       {
         title: '步驟 1｜開啟 Google 服務',
-        text: '前往 Gmail、Google 雲端硬碟或 Google Classroom 等服務（也可直接連到「教育體系身分認證服務」入口），點右上角「登入」。'
+        text: '打開 Google Classroom（classroom.google.com）、Gmail 或 Google 雲端硬碟，點選「登入」。如果畫面上已經登入了別人的帳號，請點「使用其他帳戶」。'
       },
       {
-        title: '步驟 2｜輸入教育雲帳號',
-        text: '輸入你的教育雲帳號（例如「帳號.tn@go.edu.tw」或學校規定的 @go.edu.tw 格式），確認沒有打錯字再按「下一步」。'
+        title: '步驟 2｜輸入老師發給你的帳號',
+        text: '輸入老師發給你的學校 Google 帳號，確認 @ 後面沒有打錯字，而且號碼沒有少打 0（例如要打 zkst05，不是 zkst5），再按「下一步」。'
       },
       {
-        title: '步驟 3｜導向 OpenID 驗證（選臺南市！）',
-        text: '畫面會自動跳轉到「教育體系身分認證服務」，請點選「使用縣市帳號登入」，再選擇「臺南市」。'
+        title: '步驟 3｜輸入密碼（嚴禁外洩！）',
+        text: '輸入老師上課公布的密碼，按「下一步」。⚠️ 密碼只能自己用，不要告訴別人，也不要寫在公開的地方！'
       },
       {
-        title: '步驟 4｜輸入帳密與完成驗證',
-        text: '輸入你的 OpenID 帳號與密碼完成驗證；若是第一次使用，依畫面提示點選啟用帳號或接受條款就登入成功囉！'
+        title: '步驟 4｜第一次登入完成確認',
+        text: '第一次登入會出現「歡迎使用新帳戶」的說明，看完後按「我瞭解」，就登入成功囉！'
       },
       {
         title: '步驟 5｜加入本課程 Google Classroom 班級',
-        text: `登入成功後，點下方綠色「🚀 直接加入 Google Classroom 班級」按鈕並按「加入課程」即可！若畫面要求輸入課程代碼，請輸入「${(window.VC_CONFIG && window.VC_CONFIG.LINKS && window.VC_CONFIG.LINKS.classroomCode) || 'dm5tdv3p'}」。`
+        text: `登入成功後，點下方綠色「🚀 直接加入 Google Classroom 班級」按鈕並按「加入課程」即可！或在 Classroom 右上角點「＋ 加入課程」，輸入課程代碼「${(window.VC_CONFIG && window.VC_CONFIG.LINKS && window.VC_CONFIG.LINKS.classroomCode) || 'dm5tdv3p'}」。`
       }
     ];
 
@@ -1187,8 +1199,8 @@
     });
 
     const tip = document.createElement('div');
-    tip.style.cssText = 'background:#fffbeb; border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-size:0.92rem; font-weight:700; color:#92400e; margin-bottom:14px;';
-    tip.textContent = '💡 小提醒：最常見的失敗原因是忘了加上「.tn@go.edu.tw」，或跳轉後沒有點選「使用縣市帳號登入 → 臺南市」喔！';
+    tip.style.cssText = 'background:#fffbeb; border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-size:0.92rem; font-weight:700; color:#92400e; margin-bottom:14px; line-height:1.65;';
+    tip.textContent = '💡 小提醒：① 最常登入失敗是「@ 後面打錯」或「號碼少打 0（要打 zkst05，不是 zkst5）」。② 使用學校電腦下課前記得按右上角頭像 →「登出」。③ 交作業時帳號會顯示成 student 01 等代號，請務必在作業「私人留言」寫上【座號＋姓名】！';
     box.appendChild(tip);
 
     const actions = document.createElement('div');
@@ -1222,6 +1234,7 @@
     idKeyOf,
     idReadable,
     cleanDigits,
+    normNumStr,
     showGoogleLoginGuide
   };
 })();
