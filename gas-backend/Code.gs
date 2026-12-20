@@ -26,7 +26,7 @@ function onOpen() {
     .addItem('1. 初始化 7 張課程工作表', 'setupSheets')
     .addItem('2. 設定／修改班級通關密語（選配）', 'promptSetPasscode')
     .addItem('3. 修復既有「學生代號」日期格式問題', 'repairStudentKeyFormats')
-    .addItem('4. 清除系統壓力測試列（9 年 30 班）', 'cleanupTestRows')
+    .addItem('4. 清除系統測試列（9-30-* 與 6-20-40）', 'cleanupTestRows')
     .addToUi();
 }
 
@@ -103,7 +103,7 @@ function repairStudentKeyFormats() {
 }
 
 /**
- * 僅供老師於試算表選單手動執行：清除 9 年 30 班系統測試資料（絕不對外開放 API）
+ * 僅供老師於試算表選單手動執行：清除系統自動測試資料（9-30-* 與 6-20-40，絕不對外開放 API）
  */
 function cleanupTestRows() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -119,14 +119,15 @@ function cleanupTestRows() {
     for (let i = rows.length - 1; i >= 0; i--) {
       const g = parseInt(rows[i][1], 10);
       const c = parseInt(rows[i][2], 10);
-      if (g === 9 && c === 30) {
+      const s = parseInt(rows[i][3], 10);
+      if ((g === 9 && c === 30) || (g === 6 && c === 20 && s === 40)) {
         sh.deleteRow(i + 2);
         deleted++;
       }
     }
   });
 
-  SpreadsheetApp.getUi().alert('已清除 9 年 30 班測試資料，共刪除 ' + deleted + ' 列。');
+  SpreadsheetApp.getUi().alert('已清除系統測試資料（9-30-* 與 6-20-40），共刪除 ' + deleted + ' 列。');
 }
 
 /**
