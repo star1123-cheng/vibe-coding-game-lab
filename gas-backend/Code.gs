@@ -14,6 +14,8 @@ const VALID_LESSONS = ['L01', 'L02', 'L03', 'L04', 'L05', 'L06'];
 const OVERVIEW_SHEET = '總進度總覽';
 const MAX_PAYLOAD_LEN = 25000;
 const MAX_SUMMARY_LEN = 2000;
+const OVERVIEW_FORMATS = ['@', '0', '0', '0', '@', '@', '@', '@', '@', '@', '@', '@', '@', '@'];
+const LESSON_FORMATS = ['@', '0', '0', '0', '@', '@', '@', '@', '@'];
 
 /**
  * 試算表開啟時自動建立教師管理選單
@@ -24,6 +26,7 @@ function onOpen() {
     .addItem('1. 初始化 7 張課程工作表', 'setupSheets')
     .addItem('2. 設定／修改班級通關密語（選配）', 'promptSetPasscode')
     .addItem('3. 修復既有「學生代號」日期格式問題', 'repairStudentKeyFormats')
+    .addItem('4. 清除系統壓力測試列（9 年 30 班）', 'cleanupTestRows')
     .addToUi();
 }
 
@@ -97,6 +100,33 @@ function repairStudentKeyFormats() {
   });
 
   SpreadsheetApp.getUi().alert('已完成學生代號格式檢查，共修復 ' + fixedCount + ' 格。');
+}
+
+/**
+ * 僅供老師於試算表選單手動執行：清除 9 年 30 班系統測試資料（絕不對外開放 API）
+ */
+function cleanupTestRows() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const names = [OVERVIEW_SHEET].concat(VALID_LESSONS);
+  let deleted = 0;
+
+  names.forEach(function (name) {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) return;
+    const rows = sh.getRange(2, 1, lastRow - 1, 4).getValues();
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const g = parseInt(rows[i][1], 10);
+      const c = parseInt(rows[i][2], 10);
+      if (g === 9 && c === 30) {
+        sh.deleteRow(i + 2);
+        deleted++;
+      }
+    }
+  });
+
+  SpreadsheetApp.getUi().alert('已清除 9 年 30 班測試資料，共刪除 ' + deleted + ' 列。');
 }
 
 /**
@@ -261,11 +291,13 @@ function doGet(e) {
 
 /**
  * POST: 暫存（checkpoint）或繳交（submit）單堂課進度，並同步更新總進度總覽
+ * 併發最佳化：驗證與雜湊於鎖外完成、整列批次讀寫減少 RPC、28 秒鎖定＋釋放前強制 flush()
  */
 function doPost(e) {
+  let hasLock = false;
   const lock = LockService.getScriptLock();
   try {
-    lock.waitLock(10000);
+    // 0. 鎖外先完成 JSON 解析、欄位驗證與 PIN 雜湊，把鎖定時間壓到最短
     const bodyText = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(bodyText);
 
@@ -277,7 +309,8 @@ function doPost(e) {
     }
 
     const lessonId = String(data.lessonId || '').trim();
-    if (VALID_LESSONS.indexOf(lessonId) === -1) {
+    const lessonIdx = VALID_LESSONS.indexOf(lessonId);
+    if (lessonIdx === -1) {
       return jsonResponse({ ok: false, error: '無效的課程編號。' });
     }
 
@@ -298,63 +331,101 @@ function doPost(e) {
     const maxStars = Math.max(1, Math.min(10, parseInt(data.maxStars, 10) || 4));
     const starText = stars + '/' + maxStars;
     const nowStr = nowTaipeiString();
-
-    setupSheets();
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const overview = ss.getSheetByName(OVERVIEW_SHEET);
-    const lessonSheet = ss.getSheetByName(lessonId);
-
-    // 1. 檢查或建立「總進度總覽」列並核對 4 碼暗號
     const pinHash = hashPin(studentKey, String(data.pin));
-    let ovRow = findRowByKey(overview, studentKey);
-    if (ovRow === -1) {
-      ovRow = overview.getLastRow() + 1;
-      writeRowWithTextCols(overview, ovRow, [
-        studentKey, Number(data.grade), Number(data.cls), Number(data.seat), pinHash,
-        '', '', '', '', '', '', '', '', nowStr
-      ], [1, 5, 14]);
-    } else {
-      const existingHash = String(overview.getRange(ovRow, 5).getValue() || '').trim();
-      if (existingHash && existingHash !== pinHash) {
-        return jsonResponse({
-          ok: false,
-          error: '這組年級、班級、座號已經設定過另一組 4 碼暗號！請輸入原本的暗號，或請老師協助重設。'
-        });
-      }
-      // 順手把舊資料可能被轉成日期的 A 欄修回純文字
-      overview.getRange(ovRow, 1).setNumberFormat('@').setValue(studentKey);
-      if (!existingHash) {
-        overview.getRange(ovRow, 5).setNumberFormat('@').setValue(pinHash);
+
+    // 進入試算表寫入臨界區（最多排隊等候 28 秒，足以吸收 16~30 位學生同秒點擊）
+    hasLock = lock.tryLock(28000);
+    if (!hasLock) {
+      return jsonResponse({
+        ok: false,
+        retryable: true,
+        error: '目前同時按存檔的同學較多，系統正在排隊，請稍候自動重試。'
+      });
+    }
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let overview = ss.getSheetByName(OVERVIEW_SHEET);
+    let lessonSheet = ss.getSheetByName(lessonId);
+    if (!overview || !lessonSheet || overview.getLastRow() === 0 || lessonSheet.getLastRow() === 0) {
+      setupSheets();
+      overview = ss.getSheetByName(OVERVIEW_SHEET);
+      lessonSheet = ss.getSheetByName(lessonId);
+    }
+
+    // 1. 一次整表讀出「總進度總覽」，核對 PIN 並在記憶體組裝整列後一次寫回
+    const ovLastRow = overview.getLastRow();
+    let ovRow = -1;
+    let ovRowVals = [
+      studentKey, Number(data.grade), Number(data.cls), Number(data.seat), pinHash,
+      '', '', '', '', '', '', '', '', nowStr
+    ];
+
+    if (ovLastRow >= 2) {
+      const ovAll = overview.getRange(2, 1, ovLastRow - 1, 14).getValues();
+      for (let i = ovAll.length - 1; i >= 0; i--) {
+        const row = ovAll[i];
+        const cellA = row[0];
+        const g = parseInt(row[1], 10);
+        const c = parseInt(row[2], 10);
+        const s = parseInt(row[3], 10);
+        const directMatch = !(cellA instanceof Date) && String(cellA).trim() === studentKey;
+        const fallbackMatch = !isNaN(g) && !isNaN(c) && !isNaN(s) && (g + '-' + c + '-' + s) === studentKey;
+        if (directMatch || fallbackMatch) {
+          ovRow = i + 2;
+          const existingHash = String(row[4] || '').trim();
+          if (existingHash && existingHash !== pinHash) {
+            return jsonResponse({
+              ok: false,
+              error: '這組年級、班級、座號已經設定過另一組 4 碼暗號！請輸入原本的暗號，或請老師協助重設。'
+            });
+          }
+          ovRowVals = row.slice(0, 14);
+          ovRowVals[0] = studentKey;
+          ovRowVals[1] = Number(data.grade);
+          ovRowVals[2] = Number(data.cls);
+          ovRowVals[3] = Number(data.seat);
+          if (!existingHash) ovRowVals[4] = pinHash;
+          break;
+        }
       }
     }
 
-    // 2. 更新該堂課工作表（同學生覆寫同一列，避免重複爆列）
+    // 更新該課集星狀態、遊戲名稱、網站網址與最後更新時間
+    ovRowVals[5 + lessonIdx] = modeLabel + ' ★' + starText;
+    if (data.summary && data.summary.gameTitle) {
+      ovRowVals[11] = String(data.summary.gameTitle).slice(0, 60);
+    }
+    if (data.summary && data.summary.pubTitle) {
+      ovRowVals[11] = String(data.summary.pubTitle).slice(0, 60);
+    }
+    if (data.summary && data.summary.siteUrl && /^https:\/\/[^\s]+$/i.test(String(data.summary.siteUrl))) {
+      ovRowVals[12] = String(data.summary.siteUrl).slice(0, 300);
+    }
+    ovRowVals[13] = nowStr;
+
+    const targetOvRow = ovRow === -1 ? (ovLastRow + 1) : ovRow;
+    const ovRange = overview.getRange(targetOvRow, 1, 1, 14);
+    ovRange.setNumberFormats([OVERVIEW_FORMATS]);
+    ovRange.setValues([ovRowVals]);
+
+    // 2. 更新該堂課工作表（整列一次套用格式並寫入）
     const lessonRowVals = [
       studentKey, Number(data.grade), Number(data.cls), Number(data.seat),
       modeLabel, starText, summaryStr, payloadStr, nowStr
     ];
     const lRow = findRowByKey(lessonSheet, studentKey);
     const targetLRow = lRow === -1 ? (lessonSheet.getLastRow() + 1) : lRow;
-    writeRowWithTextCols(lessonSheet, targetLRow, lessonRowVals, [1, 6, 9]);
+    const lRange = lessonSheet.getRange(targetLRow, 1, 1, 9);
+    lRange.setNumberFormats([LESSON_FORMATS]);
+    lRange.setValues([lessonRowVals]);
 
-    // 3. 同步更新總進度總覽欄位（L01=第6欄 ... L06=第11欄）
-    const lessonCol = 6 + VALID_LESSONS.indexOf(lessonId);
-    overview.getRange(ovRow, lessonCol).setNumberFormat('@').setValue(modeLabel + ' ★' + starText);
-    if (data.summary && data.summary.gameTitle) {
-      overview.getRange(ovRow, 12).setValue(String(data.summary.gameTitle).slice(0, 60));
-    }
-    if (data.summary && data.summary.pubTitle) {
-      overview.getRange(ovRow, 12).setValue(String(data.summary.pubTitle).slice(0, 60));
-    }
-    if (data.summary && data.summary.siteUrl && /^https:\/\/[^\s]+$/i.test(String(data.summary.siteUrl))) {
-      overview.getRange(ovRow, 13).setValue(String(data.summary.siteUrl).slice(0, 300));
-    }
-    overview.getRange(ovRow, 14).setNumberFormat('@').setValue(nowStr);
+    // 釋放鎖前強制 flush，確保下一位排隊學生立即讀到最新列數不覆寫
+    SpreadsheetApp.flush();
 
     return jsonResponse({ ok: true, updatedAt: nowStr, stars: stars });
   } catch (err) {
-    return jsonResponse({ ok: false, error: '存檔時發生錯誤，請稍後再試一次。' });
+    return jsonResponse({ ok: false, retryable: true, error: '存檔時發生錯誤，請稍後再試一次。' });
   } finally {
-    lock.releaseLock();
+    if (hasLock) lock.releaseLock();
   }
 }

@@ -678,7 +678,13 @@
     }
 
     /* ---------- Google Apps Script 試算表後端通訊 ---------- */
+    let isSaving = false;
+
     async function saveToGas(mode) {
+      if (isSaving) {
+        showToast('正在幫你存檔中，請稍等一下不要連點喔！');
+        return;
+      }
       const check = validateId(true);
       if (!check.ok) {
         openFailModal('還不能存檔或繳交！', check.msg, check.focus);
@@ -719,37 +725,76 @@
         payload: JSON.stringify(state)
       };
 
+      const ckBtn = $('#ckSaveBtn');
+      const sbBtn = $('#submitBtn');
+      isSaving = true;
+      if (ckBtn) ckBtn.disabled = true;
+      if (sbBtn) sbBtn.disabled = true;
+
       try {
-        showToast(mode === 'submit' ? '正在繳交到 Google 試算表…' : '正在雲端暫存…');
-        const res = await fetch(cfg.GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(body)
-        });
-        const json = await res.json();
-        if (!json.ok) {
-          if (json.error && json.error.includes('通關密語')) {
-            const entered = window.prompt('請輸入老師黑板上的「班級通關密語」（輸入一次就會自動記住）：', profile.passcode || '');
-            if (entered !== null && entered.trim()) {
-              profile.passcode = entered.trim();
-              persist();
-              return saveToGas(mode);
-            }
+        const MAX_TRIES = 3;
+        let lastJson = null;
+        let lastErr = null;
+        for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
+          if (attempt === 1) {
+            showToast(mode === 'submit' ? '正在繳交到 Google 試算表…' : '正在雲端暫存…');
+          } else {
+            showToast(`同時交作業的人較多，正在自動重試（第 ${attempt} 次）…`);
           }
-          openFailModal('存檔沒有成功', json.error || '請檢查 4 碼暗號是否與第一次設定的相同，或舉手請老師幫忙。');
-          return;
+          try {
+            const res = await fetch(cfg.GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(body)
+            });
+            const json = await res.json();
+            lastJson = json;
+            if (json.ok) {
+              const t = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+              const okMsg = mode === 'submit'
+                ? `🎉 繳交成功！（${t}，本課收集 ★ ${starCount}／${total}，之後隨時可以重交更新）`
+                : `✓ 已於 ${t} 暫存到雲端試算表！下次用同一組年級、班級、座號、4 碼暗號就能拿回來！`;
+              const ck = $('#ckStat');
+              const sb = $('#submitStat');
+              if (ck) ck.textContent = okMsg;
+              if (sb) { sb.textContent = okMsg; sb.style.color = 'var(--teal)'; }
+              showToast(mode === 'submit' ? '本課繳交成功！' : '雲端存檔成功！');
+              return;
+            }
+            if (json.error && json.error.includes('通關密語')) {
+              const entered = window.prompt('請輸入老師黑板上的「班級通關密語」（輸入一次就會自動記住）：', profile.passcode || '');
+              if (entered !== null && entered.trim()) {
+                profile.passcode = entered.trim();
+                persist();
+                body.passcode = profile.passcode;
+                attempt--;
+                continue;
+              }
+              openFailModal('存檔沒有成功', json.error);
+              return;
+            }
+            // 若非鎖定／忙碌錯誤（例如 4 碼暗號不符），直接停止重試並回報
+            if (!json.retryable) {
+              openFailModal('存檔沒有成功', json.error || '請檢查 4 碼暗號是否與第一次設定的相同，或舉手請老師幫忙。');
+              return;
+            }
+          } catch (err) {
+            lastErr = err;
+          }
+          if (attempt < MAX_TRIES) {
+            const delayMs = 1200 + Math.floor(Math.random() * 1800) * attempt;
+            await new Promise(r => setTimeout(r, delayMs));
+          }
         }
-        const t = new Date().toLocaleTimeString('zh-TW', { hour12: false });
-        const okMsg = mode === 'submit'
-          ? `🎉 繳交成功！（${t}，本課收集 ★ ${starCount}／${total}，之後隨時可以重交更新）`
-          : `✓ 已於 ${t} 暫存到雲端試算表！下次用同一組年級、班級、座號、4 碼暗號就能拿回來！`;
-        const ck = $('#ckStat');
-        const sb = $('#submitStat');
-        if (ck) ck.textContent = okMsg;
-        if (sb) { sb.textContent = okMsg; sb.style.color = 'var(--teal)'; }
-        showToast(mode === 'submit' ? '本課繳交成功！' : '雲端存檔成功！');
-      } catch (err) {
-        openFailModal('連線失敗', '目前連不上 Google 試算表，別擔心，你的作品已經存在這台電腦，也可以先下載 .json 備份檔！');
+        if (lastJson && lastJson.error) {
+          openFailModal('存檔沒有成功', lastJson.error);
+        } else {
+          openFailModal('連線失敗', '目前連不上 Google 試算表，別擔心，你的作品已經存在這台電腦，也可以先下載 .json 備份檔！');
+        }
+      } finally {
+        isSaving = false;
+        if (ckBtn) ckBtn.disabled = false;
+        if (sbBtn) sbBtn.disabled = false;
       }
     }
 
