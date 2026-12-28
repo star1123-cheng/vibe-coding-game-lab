@@ -8,6 +8,84 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <style>
+    .upload-box {
+      background: #f0f9ff;
+      border: 2.5px dashed #7dd3fc;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .upload-warn {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      color: #9f1239;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .file-pick {
+      flex: 1 1 240px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      cursor: pointer;
+    }
+    .upload-stat {
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .upload-result {
+      margin-top: 12px;
+      background: #fff;
+      border: 2px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .upload-thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: repeating-conic-gradient(#f1f5f9 0% 25%, #fff 0% 50%) 50% / 14px 14px;
+      flex-shrink: 0;
+    }
+    .upload-meta {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .upload-url-out {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--ink-deep);
+      margin: 6px 0 8px;
+    }
+  </style>
 </head>
 <body>
   <header class="hero">
@@ -133,40 +211,53 @@
     <section class="step" data-step="4">
       <div class="card card-goal">
         <div class="goal-head">
-          <span class="step-kicker">第 2 顆星／共 4 顆 · 上傳雲端圖庫並測試圖片網址</span>
+          <span class="step-kicker">第 2 顆星／共 4 顆 · 頁內直接上傳主角圖並測試</span>
           <span class="starbadge" data-star-badge="upload1">☆ 尚未集星</span>
         </div>
-        <h2 class="card-title">把主角圖上傳到雲端，並用「測圖機」驗證！</h2>
-        <p class="card-lead">照著步驟上傳圖片取得「直接連結（Direct Link）」，貼到下面按測試，只要圖片真的顯示出來就代表成功了！</p>
+        <h2 class="card-title">直接在這裡上傳主角圖，拿到直連網址並測試！</h2>
+        <p class="card-lead">不用登入、不用離開網頁！在下面選好主角圖片上傳，拿到 <code>https://</code> 直連網址貼到測圖機，顯示出來就集星成功！</p>
       </div>
 
       <div class="card card-demo" data-demo="4">
-        <div class="sec-tag amber">👀 看老師一步一步做：拿到「圖片直連網址」</div>
+        <div class="sec-tag amber">👀 看老師一步一步做：頁內上傳 4 步驟</div>
         <ol class="howlist">
-          <li>打開老師指定的免費雲端圖庫網站（或點下方按鈕開啟 Postimages）。</li>
-          <li>點<strong>「選擇圖片（Choose images）」</strong>，從電腦選取剛改好名字的主角圖（例如 <code>hero-cat.png</code>）。</li>
-          <li>上傳完成後會出現很多行網址，找到寫著<strong>「直接連結（Direct link）」</strong>的那一行（結尾通常會是 <span class="hl">.png</span> 或 <span class="hl">.jpg</span>），點旁邊的「複製」按鈕！</li>
-          <li>回到這頁，點下面輸入框按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上，再按<strong>「🖼️ 測試圖片能不能顯示」</strong>！</li>
+          <li>點下面藍框裡的<strong>「選擇檔案」</strong>，從電腦挑出剛剛改好英文名字的主角圖片（只限 <span class="hl">.png</span> 或 <span class="hl">.jpg</span>，大小不超過 5 MB）。</li>
+          <li>按下<strong>「☁️ 上傳主角圖」</strong>，等幾秒鐘讓雲端產生專屬的公開直連網址。</li>
+          <li>畫面出現圖片與網址後，點<strong>「📋 複製網址」</strong>（或按「⬇ 直接帶入並測試」）。</li>
+          <li>貼到下方測圖機按<strong>「🖼️ 測試圖片能不能顯示」</strong>，看到主角成功出現就拿到第 2 顆星囉！</li>
         </ol>
-        <div style="margin-top:12px;">
-          <a data-link="imageHost" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">☁️ 開啟免費雲端圖庫 ↗</a>
+        <div class="upload-warn" style="margin-top:12px; margin-bottom:0;">
+          ⚠️ 重要安全規定：只能上傳自己畫的「遊戲主角與道具圖」，<strong>絕對不可以上傳自己、同學或老師的照片</strong>喔！
         </div>
       </div>
 
       <div class="opennext-wrap" data-openwrap="4">
-        <button type="button" class="btn btn-teal opennext" data-open="4">我上傳好了，來貼上並測試主角圖片網址 →</button>
+        <button type="button" class="btn btn-teal opennext" data-open="4">我看懂了，開始上傳主角圖並測試 →</button>
       </div>
 
       <div class="card card-fill hidden" data-fill="4">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：貼上主角圖片網址並測試</div>
+          <div class="sec-tag teal" style="margin:0;">✏️ 換你做：上傳主角圖 → 貼到測圖機驗證</div>
           <button type="button" class="btn btn-ghost btn-sm reviewbtn" data-review="4">↑ 再看一次上傳步驟</button>
         </div>
 
+        <div class="upload-box">
+          <div style="font-weight:900; color:#0369a1; font-size:1rem; margin-bottom:8px;">☁️ 第一步：在這裡直接上傳你的主角圖</div>
+          <div class="upload-warn">
+            ⚠️ 只能傳自己畫的主角圖，<strong>不能傳自己和同學的照片</strong>！格式限 PNG／JPG，檔案上限 5 MB。
+          </div>
+          <div class="upload-controls">
+            <input id="heroFileInput" class="file-pick" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="選擇主角圖" />
+            <button type="button" id="uploadHeroBtn" class="btn btn-amber btn-sm">☁️ 上傳主角圖</button>
+          </div>
+          <p id="heroUploadStat" class="upload-stat"></p>
+          <div id="heroUploadResult" class="upload-result hidden"></div>
+        </div>
+
         <div class="field-group">
-          <label class="field-label" for="f_heroUrl">主角雲端圖片網址（必須是 https:// 開頭的直連網址）</label>
+          <label class="field-label" for="f_heroUrl">第二步：把拿到的主角直連網址貼在這裡，並按下測試（必須是 https:// 開頭）</label>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <input id="f_heroUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://i.postimg.cc/.../hero-cat.png" data-k="heroUrl" />
+            <input id="f_heroUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://res.cloudinary.com/.../hero-cat.png" data-k="heroUrl" />
             <button type="button" id="testHeroImgBtn" class="btn btn-indigo btn-sm">🖼️ 測試圖片能不能顯示</button>
           </div>
           <div id="heroImgBox" class="img-test-box hidden"></div>
@@ -183,15 +274,28 @@
           <span class="step-kicker">第 3 顆星／共 4 顆 · 把圖片整合進遊戲程式碼！</span>
           <span class="starbadge" data-star-badge="integrate">☆ 尚未集星</span>
         </div>
-        <h2 class="card-title">貼上第 2 張圖網址，讓 AI 幫你換掉遊戲圖案！</h2>
-        <p class="card-lead">把道具或敵人的圖片也上傳並貼上網址，下方會自動組裝成一段「換圖指令」，複製給第 2 課的遊戲 AI 就能把圖全部換上！</p>
+        <h2 class="card-title">上傳第 2 張圖（道具／敵人），讓 AI 幫你換掉遊戲圖案！</h2>
+        <p class="card-lead">把道具或敵人的圖片也在這裡上傳並貼上網址，下方會自動組裝成一段「換圖指令」，複製給第 2 課的遊戲 AI 就能把圖全部換上！</p>
       </div>
 
       <div class="card card-fill">
+        <div class="upload-box">
+          <div style="font-weight:900; color:#0369a1; font-size:1rem; margin-bottom:8px;">☁️ 上傳第 2 張圖：道具或敵人圖片（選填，有做第 2 張圖就在這裡傳！）</div>
+          <div class="upload-warn">
+            ⚠️ 一樣只能傳自己畫的道具／敵人圖，<strong>不能傳自己和同學的照片</strong>！格式限 PNG／JPG，檔案上限 5 MB。
+          </div>
+          <div class="upload-controls">
+            <input id="itemFileInput" class="file-pick" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="選擇第 2 張道具或敵人圖" />
+            <button type="button" id="uploadItemBtn" class="btn btn-amber btn-sm">☁️ 上傳第 2 張圖</button>
+          </div>
+          <p id="itemUploadStat" class="upload-stat"></p>
+          <div id="itemUploadResult" class="upload-result hidden"></div>
+        </div>
+
         <div class="field-group">
           <label class="field-label" for="f_itemUrl">1. 道具或敵人的雲端圖片網址（選填或貼上第 2 張圖）</label>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <input id="f_itemUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://i.postimg.cc/.../item-apple.png" data-k="itemUrl" />
+            <input id="f_itemUrl" class="txt-input mono" style="flex:1 1 260px;" type="url" maxlength="400" placeholder="https://res.cloudinary.com/.../item-apple.png" data-k="itemUrl" />
             <button type="button" id="testItemImgBtn" class="btn btn-indigo btn-sm">🖼️ 測試第 2 張圖</button>
           </div>
           <div id="itemImgBox" class="img-test-box hidden"></div>
@@ -276,8 +380,12 @@
         <div class="sec-tag sky">🆘 第 4 課卡關急救箱</div>
         <div class="faq-list">
           <details>
-            <summary>點「測試圖片能不能顯示」一直出現紅色叉叉怎麼辦？</summary>
-            <p>最常見原因是複製錯行了！請回到圖庫網站找「<strong>直接連結（Direct link）</strong>」，網址最後面應該看得到 <code>.png</code> 或 <code>.jpg</code> 喔。</p>
+            <summary>按「上傳圖片」失敗或出現錯誤訊息怎麼辦？</summary>
+            <p>請先檢查兩件事：① 圖片格式是不是 <code>.png</code> 或 <code>.jpg</code>？② 檔案大小有沒有超過 <code>5 MB</code>？如果格式都對卻連不上，請舉手通知老師檢查教室網路喔！</p>
+          </details>
+          <details>
+            <summary>點「測試圖片能不能顯示」出現紅色叉叉怎麼辦？</summary>
+            <p>請確認貼上的網址完整無漏字、是以 <code>https://</code> 開頭的圖片直連網址，也可以直接點上傳區裡的「⬇ 帶入下方並測試」按鈕喔！</p>
           </details>
           <details>
             <summary>把圖片網址貼給 AI 後，遊戲畫面還是原本的小方塊怎麼辦？</summary>
@@ -303,6 +411,8 @@
     (function () {
       const goodNameRe = /^[a-z0-9][a-z0-9_-]{2,}\.(png|jpg|jpeg|webp|gif|svg)$/i;
       const httpsRe = /^https:\/\/[^\s]+$/i;
+      const allowedExtRe = /\.(png|jpe?g)$/i;
+      const allowedMime = ['image/png', 'image/jpeg'];
 
       function testImg(inputId, boxId, api, flagKey) {
         const url = (document.getElementById(inputId).value || '').trim();
@@ -329,11 +439,123 @@
         });
         img.addEventListener('error', () => {
           status.style.color = '#e11d48';
-          status.textContent = '✕ 圖片載入失敗！請確認複製的是「直接連結（Direct link）」，且權限有公開！';
+          status.textContent = '✕ 圖片載入失敗！請確認複製的是完整的公開直連網址！';
           img.remove();
         });
         img.src = url;
         box.append(status, img);
+      }
+
+      async function uploadToCloudinary(opts, api) {
+        const cfg = (window.VC_CONFIG && window.VC_CONFIG.CLOUDINARY) || {};
+        const fileInput = document.getElementById(opts.fileInputId);
+        const btn = document.getElementById(opts.btnId);
+        const statEl = document.getElementById(opts.statId);
+        const resBox = document.getElementById(opts.resultId);
+
+        if (!cfg.cloudName || !cfg.uploadPreset) {
+          statEl.style.color = '#e11d48';
+          statEl.textContent = '✕ 老師尚未在設定檔填入 Cloudinary 參數，請先改用手動貼上網址！';
+          return;
+        }
+
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) {
+          statEl.style.color = '#e11d48';
+          statEl.textContent = '✕ 請先點左邊「選擇檔案」挑好你的圖片，再按上傳喔！';
+          return;
+        }
+
+        const maxMB = Number(cfg.maxSizeMB) || 5;
+        const maxBytes = maxMB * 1024 * 1024;
+        const typeOk = (file.type && allowedMime.includes(file.type)) || allowedExtRe.test(file.name || '');
+        if (!typeOk) {
+          statEl.style.color = '#e11d48';
+          statEl.textContent = '✕ 格式不符！只可以上傳 .png 或 .jpg 的圖片檔案喔！';
+          return;
+        }
+        if (file.size > maxBytes) {
+          statEl.style.color = '#e11d48';
+          statEl.textContent = `✕ 檔案太大了（超過 ${maxMB} MB）！請換成較小的 PNG／JPG 圖片再上傳。`;
+          return;
+        }
+
+        btn.disabled = true;
+        statEl.style.color = '#4338ca';
+        statEl.textContent = '⏳ 正在上傳到雲端圖庫，請等幾秒鐘…';
+        resBox.classList.add('hidden');
+        resBox.textContent = '';
+
+        try {
+          const form = new FormData();
+          form.append('file', file);
+          form.append('upload_preset', cfg.uploadPreset);
+
+          const res = await fetch(
+            `https://api.cloudinary.com/v1_1/${encodeURIComponent(cfg.cloudName)}/image/upload`,
+            { method: 'POST', body: form }
+          );
+          const data = await res.json();
+          if (!res.ok || !data || !api.isSafeHttpUrl(data.secure_url)) {
+            const errMsg = (data && data.error && data.error.message) ? data.error.message : '雲端回傳格式錯誤';
+            throw new Error(errMsg);
+          }
+
+          const imageUrl = data.secure_url;
+          statEl.style.color = '#0f766e';
+          statEl.textContent = '✓ 上傳成功！請按「📋 複製網址」貼到下方測圖機（或直接按「⬇ 帶入下方並測試」）！';
+
+          const thumb = document.createElement('img');
+          thumb.className = 'upload-thumb';
+          thumb.alt = '已上傳圖片預覽';
+          thumb.src = imageUrl;
+
+          const meta = document.createElement('div');
+          meta.className = 'upload-meta';
+
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:900; color:#0f766e; font-size:0.92rem;';
+          title.textContent = '🔗 你的圖片直連網址：';
+
+          const urlInput = document.createElement('input');
+          urlInput.type = 'text';
+          urlInput.readOnly = true;
+          urlInput.className = 'upload-url-out';
+          urlInput.value = imageUrl;
+          urlInput.setAttribute('aria-label', '已上傳圖片直連網址');
+          urlInput.addEventListener('click', () => urlInput.select());
+
+          const actRow = document.createElement('div');
+          actRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px;';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-teal btn-sm';
+          copyBtn.textContent = '📋 複製網址';
+          copyBtn.addEventListener('click', () => {
+            api.copyText(imageUrl, '📋 已複製直連網址！快貼到下方輸入框並按測試！');
+          });
+
+          const fillTestBtn = document.createElement('button');
+          fillTestBtn.type = 'button';
+          fillTestBtn.className = 'btn btn-indigo btn-sm';
+          fillTestBtn.textContent = '⬇ 帶入下方並測試';
+          fillTestBtn.addEventListener('click', () => {
+            api.setField(opts.fieldKey, imageUrl);
+            testImg(opts.targetInputId, opts.testBoxId, api, opts.flagKey);
+          });
+
+          actRow.append(copyBtn, fillTestBtn);
+          meta.append(title, urlInput, actRow);
+          resBox.append(thumb, meta);
+          resBox.classList.remove('hidden');
+          api.showToast('☁️ 圖片上傳成功！');
+        } catch (err) {
+          statEl.style.color = '#e11d48';
+          statEl.textContent = `✕ 上傳沒有成功（${err && err.message ? err.message : '網路連線失敗'}），請確認檔案為 PNG／JPG 且未超過 ${maxMB} MB，或稍後再試！`;
+        } finally {
+          btn.disabled = false;
+        }
       }
 
       function buildIntegratePrompt(d) {
@@ -373,7 +595,8 @@
             { ok: goodNameRe.test(d.fileItem.trim()), text: '第 2 個素材檔名也符合英文規範（例如 item-apple.png）' }
           ],
           upload1: [
-            { ok: httpsRe.test(d.heroUrl.trim()), text: '貼上 https:// 開頭的主角雲端圖片網址' }
+            { ok: httpsRe.test(d.heroUrl.trim()), text: '上傳並貼上 https:// 開頭的主角雲端圖片網址' },
+            { ok: d.heroUrlTested === 'ok', text: '按下「🖼️ 測試圖片能不能顯示」確認主角圖片成功出現' }
           ],
           integrate: [
             { ok: d.intChecks.length >= 1, text: '勾選至少 1 項「貼換圖指令 → 遊戲中看到圖片」確認' }
@@ -399,6 +622,30 @@
           document.getElementById('integratePromptBox').textContent = buildIntegratePrompt(st.data);
         },
         onInit: api => {
+          document.getElementById('uploadHeroBtn').addEventListener('click', () => {
+            uploadToCloudinary({
+              fileInputId: 'heroFileInput',
+              btnId: 'uploadHeroBtn',
+              statId: 'heroUploadStat',
+              resultId: 'heroUploadResult',
+              fieldKey: 'heroUrl',
+              targetInputId: 'f_heroUrl',
+              testBoxId: 'heroImgBox',
+              flagKey: 'heroUrlTested'
+            }, api);
+          });
+          document.getElementById('uploadItemBtn').addEventListener('click', () => {
+            uploadToCloudinary({
+              fileInputId: 'itemFileInput',
+              btnId: 'uploadItemBtn',
+              statId: 'itemUploadStat',
+              resultId: 'itemUploadResult',
+              fieldKey: 'itemUrl',
+              targetInputId: 'f_itemUrl',
+              testBoxId: 'itemImgBox',
+              flagKey: ''
+            }, api);
+          });
           document.getElementById('testHeroImgBtn').addEventListener('click', () => testImg('f_heroUrl', 'heroImgBox', api, 'heroUrlTested'));
           document.getElementById('testItemImgBtn').addEventListener('click', () => testImg('f_itemUrl', 'itemImgBox', api, ''));
           document.getElementById('copyIntegrateBtn').addEventListener('click', () => {

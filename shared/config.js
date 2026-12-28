@@ -19,6 +19,13 @@ window.VC_CONFIG = {
   SEAT_MIN: 1,
   SEAT_MAX: 40,
 
+  // 3b. Cloudinary 免登入圖庫設定（僅放公開 Cloud Name 與 Unsigned Upload Preset，嚴禁放入 API Secret！）
+  CLOUDINARY: {
+    cloudName: 'uz2znyty',
+    uploadPreset: 'vibe_coding_class',
+    maxSizeMB: 5
+  },
+
   // 4. 課堂使用到的外部工具與 AI 助教（Gem）連結，老師可隨時替換為自己建立的公開 Gem
   LINKS: {
     googleClassroom: 'https://classroom.google.com/',
